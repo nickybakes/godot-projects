@@ -13,4 +13,4 @@ shader_parameter/emissive = 1.7999999821184
 shader_parameter/roughness = 0.27999999374144
 shader_parameter/metallic = 0.25999999418848
 shader_parameter/fresnelPower = 0.47
-shader_parameter/fresnelMultiply = 1.4020000000000001
+shader_parameter/fresnelMultiply = 1.402

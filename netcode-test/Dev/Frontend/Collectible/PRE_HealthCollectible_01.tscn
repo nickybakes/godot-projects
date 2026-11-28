@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://27ahbrovdb04"]
+
+[ext_resource type="Script" uid="uid://c38b0xjleaxvn" path="res://Dev/Frontend/Collectible/HealthCollectible.gd" id="1_7r4wr"]
+[ext_resource type="Material" uid="uid://dubh2gmh1l7dq" path="res://Art/Materials/M_HealthCollectible_01.tres" id="2_0yqi5"]
+[ext_resource type="Material" uid="uid://cbqcp0unkidov" path="res://Art/Materials/M_Sparkle_01a.tres" id="2_13msw"]
+[ext_resource type="ArrayMesh" uid="uid://yy1y6iqjagj0" path="res://Art/Models/SM_Heart_01.glb" id="2_fi1c2"]
+[ext_resource type="Material" uid="uid://b23s3gvugcel7" path="res://Art/Materials/M_Outline_01a.tres" id="3_uonrc"]
+[ext_resource type="Material" uid="uid://cjov6rspa8in0" path="res://Art/Materials/M_HealthCollectibleGlass_01.tres" id="4_7r4wr"]
+[ext_resource type="Material" uid="uid://opm3wseu0n4t" path="res://Art/Materials/M_Sparkle_03a.tres" id="6_l3mx4"]
+[ext_resource type="Material" uid="uid://ceegat5bhd1os" path="res://Art/Particles/PPM_SparklesCollecible_01.tres" id="7_13msw"]
+[ext_resource type="Script" uid="uid://bxtjk3bil3c5o" path="res://Dev/Frontend/Collectible/CollecitbleHitBox.gd" id="9_l3mx4"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bntt4"]
+properties/0/path = NodePath(".:collector")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:enabled")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_wyhev"]
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="Animation" id="Animation_udaie"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Meshes:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7r4wr"]
+resource_name = "idle"
+length = 1.6666666
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Meshes:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_udaie"]
+_data = {
+&"RESET": SubResource("Animation_udaie"),
+&"idle": SubResource("Animation_7r4wr")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2ljgr"]
+
+[node name="PRE_HealthCollectible_01" type="MultiplayerSynchronizer" unique_id=1428595583 node_paths=PackedStringArray("animationPlayer", "transform")]
+root_path = NodePath(".")
+replication_config = SubResource("SceneReplicationConfig_bntt4")
+script = ExtResource("1_7r4wr")
+animationPlayer = NodePath("Transform/AnimationPlayer")
+transform = NodePath("Transform")
+metadata/_custom_type_script = "uid://c38b0xjleaxvn"
+
+[node name="Transform" type="Node3D" parent="." unique_id=1244489679]
+
+[node name="Meshes" type="Node3D" parent="Transform" unique_id=1342243674]
+
+[node name="Heart Mesh" type="MeshInstance3D" parent="Transform/Meshes" unique_id=1275632425]
+material_override = ExtResource("2_0yqi5")
+cast_shadow = 0
+mesh = ExtResource("2_fi1c2")
+
+[node name="Glass Mesh" type="MeshInstance3D" parent="Transform/Meshes" unique_id=1517621626]
+transform = Transform3D(1.09, 0, 0, 0, 1.09, 0, 0, 0, 1.09, 0, 0, 0)
+visible = false
+material_override = ExtResource("4_7r4wr")
+cast_shadow = 0
+mesh = ExtResource("2_fi1c2")
+
+[node name="Outline Mesh" type="MeshInstance3D" parent="Transform/Meshes" unique_id=98431031]
+material_override = ExtResource("3_uonrc")
+cast_shadow = 0
+mesh = ExtResource("2_fi1c2")
+
+[node name="Particle Hearts" type="GPUParticles3D" parent="Transform/Meshes" unique_id=2092788543]
+transform = Transform3D(0.0029523887, 0, 0.2999855, 0, 0.3, 0, -0.2999855, 0, 0.0029523887, 0, 0, 0)
+visible = false
+layers = 4
+material_override = ExtResource("6_l3mx4")
+amount = 3
+lifetime = 0.36
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = ExtResource("7_13msw")
+draw_pass_1 = SubResource("QuadMesh_wyhev")
+
+[node name="Particle Sparkles" type="GPUParticles3D" parent="Transform/Meshes" unique_id=1218376857]
+transform = Transform3D(0.0029523887, 0, 0.2999855, 0, 0.3, 0, -0.2999855, 0, 0.0029523887, 0, 0, 0)
+layers = 4
+material_override = ExtResource("2_13msw")
+amount = 3
+lifetime = 0.36
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = ExtResource("7_13msw")
+draw_pass_1 = SubResource("QuadMesh_wyhev")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transform" unique_id=1372017282]
+libraries/ = SubResource("AnimationLibrary_udaie")
+
+[node name="HitBox" type="Area3D" parent="Transform" unique_id=1164937216]
+collision_layer = 2
+script = ExtResource("9_l3mx4")
+metadata/_custom_type_script = "uid://bxtjk3bil3c5o"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transform/HitBox" unique_id=266606974]
+shape = SubResource("SphereShape3D_2ljgr")

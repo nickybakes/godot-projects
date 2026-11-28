@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cjov6rspa8in0"]
+
+[ext_resource type="Shader" uid="uid://bxaq8kyw8f5i3" path="res://Art/Shaders/S_Block_01.gdshader" id="1_onlbn"]
+[ext_resource type="Texture2D" uid="uid://ckk8ykikq37oj" path="res://Art/Textures/T_Sparkles_01.png" id="2_wsals"]
+
+[resource]
+render_priority = -3
+shader = ExtResource("1_onlbn")
+shader_parameter/mainTexture = ExtResource("2_wsals")
+shader_parameter/textureScale = Vector2(1, 1)
+shader_parameter/textureScale2 = Vector2(2, 2)
+shader_parameter/scrollSpeed = Vector2(0.21, 0.422)
+shader_parameter/scrollSpeed2 = Vector2(0.543, -0.095)
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/textureAlpha = 0.999999977648
+shader_parameter/minAlpha = 0.0
+shader_parameter/alphaFadePower = 2.0
+shader_parameter/emissive = 1.8820000000000001
+shader_parameter/roughness = 0.38999999128272
+shader_parameter/metallic = 0.86999998055376
+shader_parameter/highlightPower = 14.064
+shader_parameter/highlightMultiply = 1.472
+shader_parameter/highlightAlpha = 0.999999977648
+shader_parameter/fresnelPower = 3.096
+shader_parameter/fresnelMultiply = 6.396
+shader_parameter/fresnelAlpha = 0.68999998457712

@@ -10,12 +10,15 @@ class_name HitRegion
 @export var speedScale : Curve;
 @export var electricScale : Curve;
 
+var unfilteredBallsInside : Array[BallMCC];
+
 var ballsInsideThisRegion : Array[BallMCC];
 var numBallsInside : int;
 
 var sortedBallsInsideThisRegion : Array[BallMCC];
 
 func _ready() -> void:
+	unfilteredBallsInside = [];
 	ballsInsideThisRegion = [];
 	numBallsInside = 0;
 	

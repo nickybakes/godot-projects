@@ -39,6 +39,7 @@
 [ext_resource type="Material" uid="uid://q75j7od38ghw" path="res://Art/Materials/M_Electric_01.tres" id="15_vktj5"]
 [ext_resource type="Script" uid="uid://uwmqq6cynemg" path="res://Dev/Frontend/Ball Controller/HitBox.gd" id="16_1vn2h"]
 [ext_resource type="Material" uid="uid://bqdrcvha8cgay" path="res://Art/Particles/PPM_Electric_01.tres" id="16_c74sw"]
+[ext_resource type="Script" uid="uid://72u4n8ysonkv" path="res://Dev/Frontend/Collectible/CollectibleRegion.gd" id="16_ms2wh"]
 [ext_resource type="ArrayMesh" uid="uid://ck0tlxxvnwves" path="res://Art/Models/SM_Block_01a.glb" id="17_icfwc"]
 [ext_resource type="Script" uid="uid://bajnp1ma0ic1l" path="res://Dev/Frontend/Ball Controller/HitRegion.gd" id="17_xnpby"]
 [ext_resource type="Texture2D" uid="uid://b4vs11vhj2yp6" path="res://Art/Textures/T_ShadowMask_01.png" id="18_n4m0h"]
@@ -439,6 +440,7 @@ font_size = 288
 outline_size = 100
 
 [node name="Last Ball Visual" type="Node3D" parent="Ball Visuals" unique_id=646869028]
+visible = false
 
 [node name="Label" type="Label3D" parent="Ball Visuals/Last Ball Visual" unique_id=1295894194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13155276, 0)
@@ -510,6 +512,7 @@ line_spacing = -60.0
 autowrap_mode = 2
 
 [node name="Ring Fire Visual" type="Node3D" parent="Ball Visuals" unique_id=1812432600]
+visible = false
 
 [node name="Particle" type="GPUParticles3D" parent="Ball Visuals/Ring Fire Visual" unique_id=902252550]
 transform = Transform3D(0.88121647, 0, 0, 0, 0.6634109, 0, 0, 0, 0.88121647, 0, 0.4086635, 0)
@@ -550,6 +553,16 @@ electricScale = SubResource("Curve_c74sw")
 metadata/_custom_type_script = "uid://bajnp1ma0ic1l"
 
 [node name="Shape" type="CollisionShape3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Deflect Region" unique_id=1541166338]
+visible = false
+shape = SubResource("SphereShape3D_c4qju")
+
+[node name="Collecitble Region" type="Area3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher" unique_id=676513992]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("16_ms2wh")
+metadata/_custom_type_script = "uid://72u4n8ysonkv"
+
+[node name="Shape" type="CollisionShape3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Collecitble Region" unique_id=1532522957]
 visible = false
 shape = SubResource("SphereShape3D_c4qju")
 
