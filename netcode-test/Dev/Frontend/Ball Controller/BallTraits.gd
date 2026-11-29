@@ -6,6 +6,7 @@ class_name BallTraits
 @export_range(0.0, 1.0, .01) var floorMinNormalY : float = .2;
 @export var moveSpeed : float = 5;
 @export var moveControl : float = 5;
+@export_range(0.0, 1.0, .01) var moveControlSteepnessFactor : float = 1.0;
 @export var deceleration : float = 3;
 @export var overSpeedThreshold : float = 5;
 @export var overSpeedLimitDirectionalControl : float = .5;
@@ -48,6 +49,7 @@ class_name BallTraits
 @export var blockDecelMin : float = 10;
 @export var blockDecelMax : float = 30;
 @export var blockDecelMaxSpeed : float = 40;
+@export var blockMoveSpeed : float = 3;
 @export var blockStaminaSpeedBoost : float = 0.5;
 @export var basicBounceWhileBlockingTraits : BallBounceTraits;
 @export var blockBuffer : float = 0.3;

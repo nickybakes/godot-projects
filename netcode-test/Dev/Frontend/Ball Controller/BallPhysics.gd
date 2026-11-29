@@ -119,12 +119,11 @@ func AutoAim(delta : float) -> void:
 		TurnVelocityTowardsTarget(targetBall.global_position, aimPower, delta);
 		pass;
 
-func MovementControl(delta : float):
-	var controlSurfacePower = 1.0 - GetSteepness();
+func MovementControl(delta : float, moveSpeed : float = mcc.traits.moveSpeed, moveControl : float = mcc.traits.moveControl):
+	var controlSurfacePower = 1.0 - (GetSteepness() * mcc.traits.moveControlSteepnessFactor);
 	var basicBounceControlDamp = mcc.traits.basicBounceMoveControlCooldown.sample(timeSinceBasicBounce);
 	
-	var moveControl = mcc.traits.moveControl * basicBounceControlDamp * mcc.moveCooldown;
-	var moveSpeed = mcc.traits.moveSpeed;
+	moveControl = moveControl * basicBounceControlDamp * mcc.moveCooldown;
 	
 	if mcc.requestedMoveDirection:
 		if(mcc.currentTopDownSpeed > mcc.traits.overSpeedThreshold):

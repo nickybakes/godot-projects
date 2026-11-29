@@ -23,10 +23,12 @@ func ExitState():
 	mcc.interactive = true;
 
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
 	mcc.GetPhysics().ResetSurface();
 	pass;
 	
 func ExitStatePhysics():
+	super();
 	mcc.grabCooldown.Restart();
 	mcc.autoAimCooldown = 0;
 	var bounceDirection = currentDirection;
@@ -34,7 +36,13 @@ func ExitStatePhysics():
 	mcc.GetPhysics().BounceVelocity(bounceDirection, currentSpeed, mcc.traits.grabSuccessBounce);
 	exitPhysicsParams['velocity'] = mcc.velocity;
 	
+func ExitStateVisuals():
+	super();
+	mcc.visuals.StopGrabSuccessAimVisual();
+	pass;
+	
 func StartStateVisuals(params : Dictionary = {}):
+	super(params);
 	mcc.visuals.StartGrabSuccessAimVisual();
 	
 func Process(delta : float):

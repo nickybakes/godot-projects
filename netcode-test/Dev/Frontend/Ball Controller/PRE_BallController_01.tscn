@@ -691,7 +691,7 @@ layers = 4
 material_override = ExtResource("15_vktj5")
 cast_shadow = 0
 gi_mode = 0
-amount = 24
+amount = 20
 lifetime = 0.28
 transform_align = 3
 process_material = ExtResource("16_c74sw")
@@ -1269,7 +1269,7 @@ metadata/_custom_type_script = "uid://dulfhx4ftd06"
 script = ExtResource("15_ahjyt")
 node = NodePath("../..")
 property = "lives"
-comparisonType = 2
+comparisonType = 5
 traitProperty = "zero"
 metadata/_custom_type_script = "uid://dulfhx4ftd06"
 

@@ -12,11 +12,13 @@ func StartStatePhysics(params : Dictionary = {}):
 	staminaSpent = 0;
 
 func ExitStateVisuals():
+	super();
 	mcc.visuals.StopChargeVisual();
 	mcc.visuals.ChargeStretchBall(0.0);
 	pass;
 	
 func ExitStatePhysics():
+	super();
 	mcc.chargeCooldown.Restart();
 	if(staminaSpent < mcc.traits.chargeMinStaminaCost):
 		mcc.staminaStat.Spend(max(mcc.traits.chargeMinStaminaCost - staminaSpent, 0))

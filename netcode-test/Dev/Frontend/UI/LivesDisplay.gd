@@ -17,6 +17,7 @@ var sprites : Array[Control];
 
 
 func Display(numLives : int):
+	numLives = numLives - 1;
 	if(numLives <= maxSprites):
 		spriteBased.visible = true;
 		numberBased.visible = false;

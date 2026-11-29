@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_l4eks")
 maxBounceSpeed = 23.0
-topDownSpeedScalar = 0.931
-verticalSpeedScalar = 1.591
+topDownSpeedScalar = 0.2
+verticalSpeedScalar = 1.451
 metadata/_custom_type_script = "uid://cwsqglbcgrd4x"

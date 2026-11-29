@@ -40,8 +40,8 @@ func _process(delta: float) -> void:
 		for netBall : NetBall in GameManager.Manager.balls.values():
 			var ballController : BallMCC = netBall.ballController;
 			var dist = position.distance_to(Vector2(ballController.global_position.x, ballController.global_position.z));
-			if(dist <= radius):
-				if(ballController.updatePhysics && !ballController.knockedOut):
+			if(dist <= radius && !ballController.knockedOut):
+				if(ballController.updatePhysics):
 					ballController.score += insideRingScore * delta;
 				if(ballController.updateVisuals):
 					ballController.visuals.StartSpotlightVisual();
