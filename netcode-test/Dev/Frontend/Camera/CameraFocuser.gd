@@ -38,45 +38,42 @@ func AddTarget(target : CameraTarget):
 
 func _process(delta: float) -> void:
 	
-	var center = mapCenter.global_position;
-	
-	var boundsMin = mapMax.global_position;
-	var boundsMax = mapMin.global_position;
+	var actualBoundsMin = Vector3.ONE * 9999999;
+	var actualBoundsMax = Vector3.ONE * -9999999;
 	
 	var totalStrength : float = 0.0;
 	
 	for target in targets:
 		var strength = target.GetStrength();
-		totalStrength += strength;
-		var position = target.global_position;
-		#position = clamp(position, mapMin.global_position, mapMax.global_position);
-		center += lerp(Vector3.ZERO, position, strength);
-
-		var targetBoundsMin = lerp(mapMax.global_position, position, strength);
-		var targetBoundsMax = lerp(mapMin.global_position, position, strength);
-		
-		boundsMin.x = min(targetBoundsMin.x, boundsMin.x);
-		boundsMin.y = min(targetBoundsMin.y, boundsMin.y);
-		boundsMin.z = min(targetBoundsMin.z, boundsMin.z);
-		
-		boundsMax.x = max(targetBoundsMax.x, boundsMax.x);
-		boundsMax.y = max(targetBoundsMax.y, boundsMax.y);
-		boundsMax.z = max(targetBoundsMax.z, boundsMax.z);
-		
+		if(strength >= 1.0):
+			var position = target.global_position;
+			actualBoundsMin = actualBoundsMin.min(position);
+			actualBoundsMax = actualBoundsMax.max(position);
 		pass;
 	pass
 	
-	if(totalStrength != 0):
-		center = center / totalStrength;
-
-	var boundsSize : Vector3 = abs(boundsMax - boundsMin);
+	var actualCenter = lerp(actualBoundsMin, actualBoundsMax, .5);
+	
+	var biasedBoundsMin = Vector3.ONE * 9999999;
+	var biasedBoundsMax = Vector3.ONE * -9999999;
+	for target in targets:
+		var strength = target.GetStrength();
+		totalStrength += strength;
+		var position : Vector3 = lerp(actualCenter, target.global_position, strength);
+		biasedBoundsMin = biasedBoundsMin.min(position);
+		biasedBoundsMax = biasedBoundsMax.max(position);
+		pass;
+	pass
+	
+	var biasedCenter = lerp(biasedBoundsMin, biasedBoundsMax, .5);
+	var boundsSize : Vector3 = abs(biasedBoundsMax - biasedBoundsMin);
 	boundsSize *= radiusMultiplier;
 	var radius = boundsSize.length();
 	
-	center.x = clamp(center.x, camMin.global_position.x, camMax.global_position.x);
-	center.y = clamp(center.y, camMin.global_position.y, camMax.global_position.y);
-	center.z = clamp(center.z, camMin.global_position.z, camMax.global_position.x);
-	var finalPos = Vector3(center.x, center.y, center.z);
+	biasedCenter.x = clamp(biasedCenter.x, camMin.global_position.x, camMax.global_position.x);
+	biasedCenter.y = clamp(biasedCenter.y, camMin.global_position.y, camMax.global_position.y);
+	biasedCenter.z = clamp(biasedCenter.z, camMin.global_position.z, camMax.global_position.x);
+	var finalPos = Vector3(biasedCenter.x, biasedCenter.y, biasedCenter.z);
 	var radiusPercentage = radius / mapRadius;
 	
 	

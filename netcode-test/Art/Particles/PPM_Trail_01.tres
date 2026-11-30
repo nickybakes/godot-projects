@@ -1,3 +1,35 @@
 [gd_resource type="ParticleProcessMaterial" format=3 uid="uid://c3jc4ji10p5j1"]
 
+[sub_resource type="Curve" id="Curve_guk4t"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 360), 0.0, 0.0, 0, 0, Vector2(1, 353.68423), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_w2uoj"]
+curve = SubResource("Curve_guk4t")
+
+[sub_resource type="Curve" id="Curve_xbyjf"]
+_data = [Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xbyjf"]
+curve = SubResource("Curve_xbyjf")
+
+[sub_resource type="CurveTexture" id="CurveTexture_guk4t"]
+
+[sub_resource type="Curve" id="Curve_qkurs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qkurs"]
+curve = SubResource("Curve_qkurs")
+
 [resource]
+emission_shape_offset = Vector3(1, 0, 0)
+angular_velocity_curve = SubResource("CurveTexture_w2uoj")
+orbit_velocity_min = 0.59600013
+orbit_velocity_max = 0.59600013
+orbit_velocity_curve = SubResource("CurveTexture_xbyjf")
+radial_velocity_curve = SubResource("CurveTexture_guk4t")
+gravity = Vector3(0, -1, 0)
+scale_curve = SubResource("CurveTexture_qkurs")

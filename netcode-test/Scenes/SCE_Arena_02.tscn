@@ -35,11 +35,11 @@ point_count = 3
 
 [sub_resource type="Curve" id="Curve_pl38v"]
 _limits = [-7.0, 7.0, 0.0, 1.0]
-_data = [Vector2(0.04741379, -0.5), 0.0, 0.0, 0, 0, Vector2(0.57327586, 0.66315746), 0.0, 0.0, 0, 0, Vector2(0.85560346, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.050420173, -0.30677223), 0.0, 0.0, 0, 0, Vector2(0.45798326, 1.4780879), 0.0, 0.0, 0, 0, Vector2(0.85560346, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_dofbk"]
-_limits = [0.0, 1.0, 0.0, 2.0]
+_limits = [0.0, 2.0, 0.0, 2.0]
 _data = [Vector2(1.0215517, 0), 0.0, 0.39248118, 0, 0, Vector2(2, 1), 0.94354093, 0.0, 0, 0]
 point_count = 2
 
@@ -97,7 +97,7 @@ mapMax = NodePath("../../../Map Max")
 mapMin = NodePath("../../../Map Min")
 camMax = NodePath("../../../Cam Max")
 camMin = NodePath("../../../Cam Min")
-radiusMultiplier = Vector3(1, 2, 1)
+radiusMultiplier = Vector3(1, 2, 1.635)
 zoomSizeCurve = SubResource("Curve_2j8qv")
 heightOffsetByZoomCurve = SubResource("Curve_pl38v")
 heightOffsetByTotalStrengthCurve = SubResource("Curve_dofbk")

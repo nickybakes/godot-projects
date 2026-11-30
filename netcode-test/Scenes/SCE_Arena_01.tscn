@@ -20,7 +20,9 @@
 [ext_resource type="Environment" uid="uid://dns6mdinsa4mq" path="res://Art/World/WE_WorldEnv_01.tres" id="15_gsuud"]
 [ext_resource type="Script" uid="uid://xq5gb72kdhcu" path="res://Dev/Frontend/Game/RespawnPoint.gd" id="15_p5jk2"]
 [ext_resource type="Script" uid="uid://b8ty3j0g6hpym" path="res://Dev/Frontend/Game/RingPoint.gd" id="16_ildox"]
+[ext_resource type="Material" uid="uid://c3jc4ji10p5j1" path="res://Art/Particles/PPM_Trail_01.tres" id="21_dn7fg"]
 [ext_resource type="Material" uid="uid://gtyd72pc86f4" path="res://Art/Materials/M_Sparkle_01.tres" id="21_ildox"]
+[ext_resource type="Material" uid="uid://b2acgy2l81owi" path="res://Art/Materials/M_Trail_01.tres" id="21_olv42"]
 [ext_resource type="Material" uid="uid://piyjcxavchpx" path="res://Art/Particles/PPM_Sparkles_01.tres" id="22_dn7fg"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_c5qv8"]
@@ -54,10 +56,14 @@ data = PackedVector3Array(2.6476998, 0, -3.3372998, 0, 0, 8.6228, 0, 0, -3.33729
 
 [sub_resource type="QuadMesh" id="QuadMesh_c5qv8"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfcfy"]
+[sub_resource type="Curve" id="Curve_xbyjf"]
+_data = [Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_etr8x"]
-material = SubResource("StandardMaterial3D_mfcfy")
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_2ljgr"]
+shape = 0
+size = 0.41
+curve = SubResource("Curve_xbyjf")
 
 [sub_resource type="QuadMesh" id="QuadMesh_2ljgr"]
 size = Vector2(0.415, 0.505)
@@ -301,17 +307,19 @@ cast_shadow = 0
 mesh = SubResource("QuadMesh_c5qv8")
 
 [node name="Trail Test" type="Node3D" parent="." unique_id=601802306]
-transform = Transform3D(0.1, 0, 0, 0, 1, 0, 0, 0, 0.1, 4.9963427, 1.6288302, -1.6353707)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5607047, 3.7621372, -0.9822657)
 visible = false
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Trail Test" unique_id=1739612012]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.24444234, -0.93250847)
-visible = false
-emitting = false
-one_shot = true
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.49999997, 0.49999997, 0.70710677, -0.49999997, -0.49999997, 0.70710677, 0, 0, 0)
+material_override = ExtResource("21_olv42")
+cast_shadow = 0
+amount = 6
+transform_align = 3
 trail_enabled = true
 trail_lifetime = 0.8
-draw_pass_1 = SubResource("RibbonTrailMesh_etr8x")
+process_material = ExtResource("21_dn7fg")
+draw_pass_1 = SubResource("RibbonTrailMesh_2ljgr")
 
 [node name="Sparkles 01" type="GPUParticles3D" parent="." unique_id=2094949109]
 visible = false
