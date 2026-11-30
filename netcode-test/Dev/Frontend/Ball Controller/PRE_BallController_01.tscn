@@ -40,7 +40,9 @@
 [ext_resource type="Script" uid="uid://uwmqq6cynemg" path="res://Dev/Frontend/Ball Controller/HitBox.gd" id="16_1vn2h"]
 [ext_resource type="Material" uid="uid://bqdrcvha8cgay" path="res://Art/Particles/PPM_Electric_01.tres" id="16_c74sw"]
 [ext_resource type="Script" uid="uid://72u4n8ysonkv" path="res://Dev/Frontend/Collectible/CollectibleRegion.gd" id="16_ms2wh"]
+[ext_resource type="Material" uid="uid://b2acgy2l81owi" path="res://Art/Materials/M_Trail_01.tres" id="16_u1s4l"]
 [ext_resource type="ArrayMesh" uid="uid://ck0tlxxvnwves" path="res://Art/Models/SM_Block_01a.glb" id="17_icfwc"]
+[ext_resource type="Material" uid="uid://c3jc4ji10p5j1" path="res://Art/Particles/PPM_Trail_01.tres" id="17_v8ec3"]
 [ext_resource type="Script" uid="uid://bajnp1ma0ic1l" path="res://Dev/Frontend/Ball Controller/HitRegion.gd" id="17_xnpby"]
 [ext_resource type="Texture2D" uid="uid://b4vs11vhj2yp6" path="res://Art/Textures/T_ShadowMask_01.png" id="18_n4m0h"]
 [ext_resource type="Script" uid="uid://dyuiu7ou3tkbr" path="res://Dev/Frontend/Modular Character Controller/StorageResource.gd" id="19_4jolm"]
@@ -115,6 +117,15 @@ orientation = 2
 
 [sub_resource type="QuadMesh" id="QuadMesh_e7gj5"]
 size = Vector2(0.4, 0.535)
+
+[sub_resource type="Curve" id="Curve_xbyjf"]
+_data = [Vector2(0.24833703, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_0mugg"]
+shape = 0
+size = 0.18
+curve = SubResource("Curve_xbyjf")
 
 [sub_resource type="Curve" id="Curve_qrgwy"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -324,7 +335,7 @@ script = ExtResource("51_ej7s1")
 transitionSpeed = 0.5
 metadata/_custom_type_script = "uid://fxck7cgoc485"
 
-[node name="Ball Visuals" type="Node3D" parent="." unique_id=851201941 node_paths=PackedStringArray("ballController", "shadowDecal", "cameraTarget", "header", "ballMesh", "outlineMesh", "xrayMesh", "chargeAimMesh", "blockMesh", "electricParticles", "clashVisual", "strikeVisual", "grabVisual", "grabAnimator", "grabHandMesh_l", "grabHandMesh_r", "grabHandMeshXray_l", "grabHandMeshXray_r", "grabVictimVisual", "grabVictimHandMesh_l", "grabVictimHandMesh_r", "eliminatedVisual", "knockedOutVisual", "respawningVisual", "respawningClockLabel", "lastBallVisual", "lastBallBlinkVisual", "strikePriorityVisual", "unblockableVisual", "ringFireVisual", "ringFireParticle", "ringFireMesh", "spotlightVisual", "spotlightParticle", "spinner", "pitcher", "stretcher", "roller")]
+[node name="Ball Visuals" type="Node3D" parent="." unique_id=851201941 node_paths=PackedStringArray("ballController", "shadowDecal", "cameraTarget", "header", "ballMesh", "outlineMesh", "xrayMesh", "chargeAimMesh", "blockMesh", "electricParticles", "jukeParticles", "clashVisual", "strikeVisual", "grabVisual", "grabAnimator", "grabHandMesh_l", "grabHandMesh_r", "grabHandMeshXray_l", "grabHandMeshXray_r", "grabVictimVisual", "grabVictimHandMesh_l", "grabVictimHandMesh_r", "eliminatedVisual", "knockedOutVisual", "respawningVisual", "respawningClockLabel", "lastBallVisual", "lastBallBlinkVisual", "strikePriorityVisual", "unblockableVisual", "ringFireVisual", "ringFireParticle", "ringFireMesh", "spotlightVisual", "spotlightParticle", "spinner", "pitcher", "stretcher", "roller")]
 script = ExtResource("2_3d8wc")
 ballController = NodePath("..")
 ballCustomizationDirectory = ExtResource("4_lr45t")
@@ -338,6 +349,7 @@ xrayMesh = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Visual Rolle
 chargeAimMesh = NodePath("Visual Spinner/Visual Pitcher/Charge Aim Mesh")
 blockMesh = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Visual Roller/Block Mesh")
 electricParticles = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Electric Particles")
+jukeParticles = NodePath("Juke Visual/Juke Particle")
 clashVisual = NodePath("Clash Visual")
 strikeVisual = NodePath("Visual Spinner/Visual Pitcher/Ball Strike Region/Strike Mesh")
 grabVisual = NodePath("Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual")
@@ -538,6 +550,24 @@ transform_align = 1
 transform_align_channel_filter = 1
 process_material = ExtResource("14_ee4yk")
 draw_pass_1 = SubResource("QuadMesh_e7gj5")
+
+[node name="Juke Visual" type="Node3D" parent="Ball Visuals" unique_id=581742700]
+
+[node name="Juke Particle" type="GPUParticles3D" parent="Ball Visuals/Juke Visual" unique_id=1340987713]
+transform = Transform3D(0.7071067, -0.7071067, 0, 0.4999999, 0.4999999, 0.70710677, -0.49999997, -0.49999997, 0.70710665, 0.01828146, -0.0023697615, 0)
+material_override = ExtResource("16_u1s4l")
+cast_shadow = 0
+emitting = false
+amount = 4
+one_shot = true
+speed_scale = 1.3
+explosiveness = 1.0
+local_coords = true
+transform_align = 3
+trail_enabled = true
+trail_lifetime = 0.2
+process_material = ExtResource("17_v8ec3")
+draw_pass_1 = SubResource("RibbonTrailMesh_0mugg")
 
 [node name="Visual Spinner" type="Node3D" parent="Ball Visuals" unique_id=1916116689]
 
@@ -797,7 +827,8 @@ script = ExtResource("12_g4d1v")
 startingPercent = 1.0
 maxValue = 2.7
 cooldownPerValueSpent = 2.5
-cooldownMax = 2.0
+cooldownForHittingMinValue = 1.5
+cooldownMax = 2.5
 metadata/_custom_type_script = "uid://bspbsgt6kyqhv"
 
 [node name="Health Stat" type="Node" parent="." unique_id=1311019482]
@@ -820,7 +851,6 @@ metadata/_custom_type_script = "uid://xjddwtm4q0e2"
 [node name="Invuln Stat" type="Node" parent="." unique_id=1008547764]
 script = ExtResource("19_mf80y")
 maxValue = 1.0
-depleteSpeed = 0.653
 cooldownForHittingMaxValue = 0.2
 cooldownMax = 0.0
 metadata/_custom_type_script = "uid://xjddwtm4q0e2"
@@ -829,7 +859,7 @@ metadata/_custom_type_script = "uid://xjddwtm4q0e2"
 
 [node name="Jump Cooldown" type="Node" parent="Cooldowns" unique_id=1796004397]
 script = ExtResource("14_s4hg4")
-cooldownTime = 0.4
+cooldownTime = 1.0
 metadata/_custom_type_script = "uid://nlxsi446gre7"
 
 [node name="Charge Cooldown" type="Node" parent="Cooldowns" unique_id=1241911831]
@@ -941,7 +971,7 @@ metadata/_custom_type_script = "uid://bgalco1514nhs"
 [node name="GrabSuccess" type="Node" parent="States" unique_id=1516371310 node_paths=PackedStringArray("transitions")]
 script = ExtResource("39_ih3ae")
 codeName = "grabSuccess"
-transitions = [NodePath("../../Transitions/Combat/Grab Success End Transition"), NodePath("../../Transitions/Combat/Grab Success End Failsafe Transition")]
+transitions = [NodePath("../../Transitions/Combat/Grab Success End Transition"), NodePath("../../Transitions/Combat/Grab Success No Victims End Transition"), NodePath("../../Transitions/Combat/Grab Success End Failsafe Transition")]
 metadata/_custom_type_script = "uid://dx1ga7wg4n1io"
 
 [node name="GrabVictim" type="Node" parent="States" unique_id=292581875 node_paths=PackedStringArray("transitions")]
@@ -1139,6 +1169,12 @@ metadata/_custom_type_script = "uid://bao3317lfi3tc"
 script = ExtResource("12_nefp1")
 stateTransitionTo = NodePath("../../../States/GrabRecovery")
 rules = [NodePath("../../../Combat Rules/Grab Min Time Rule"), NodePath("../../../Generic Rules/On Floor Rule")]
+metadata/_custom_type_script = "uid://bao3317lfi3tc"
+
+[node name="Grab Success No Victims End Transition" type="Node" parent="Transitions/Combat" unique_id=1957617280 node_paths=PackedStringArray("stateTransitionTo", "rules")]
+script = ExtResource("12_nefp1")
+stateTransitionTo = NodePath("../../../States/GrabRecovery")
+rules = [NodePath("../../../Combat Rules/Grab Min Time Rule"), NodePath("../../../Combat Rules/No Victims Grabbed Rule")]
 metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
 [node name="Grab Success End Failsafe Transition" type="Node" parent="Transitions/Combat" unique_id=1352856464 node_paths=PackedStringArray("stateTransitionTo", "rules")]
@@ -1366,6 +1402,12 @@ metadata/_custom_type_script = "uid://buyurpcnosj5a"
 script = ExtResource("33_5bk1e")
 node = NodePath("../../States/GrabVictim")
 property = "parentIsDoneGrabbing"
+metadata/_custom_type_script = "uid://buyurpcnosj5a"
+
+[node name="No Victims Grabbed Rule" type="Node" parent="Combat Rules" unique_id=316627337 node_paths=PackedStringArray("node")]
+script = ExtResource("33_5bk1e")
+node = NodePath("../../States/GrabVictim")
+property = "noVictimsGrabbed"
 metadata/_custom_type_script = "uid://buyurpcnosj5a"
 
 [node name="Cooldown Rules" type="Node" parent="." unique_id=239466743]

@@ -20,6 +20,9 @@ var ballHubElement : BallHubElement;
 @export_category("Electric")
 @export var electricParticles : GPUParticles3D;
 
+@export_category("Juke")
+@export var jukeParticles : GPUParticles3D;
+
 @export_category("Clash")
 @export var clashVisual : Node3D;
 
@@ -240,6 +243,9 @@ func StartSpotlightVisual():
 	
 func StopSpotlightVisual():
 	spotlightParticle.emitting = false;
+	
+func StartJukeVisual():
+	jukeParticles.restart();
 	
 func HideMessages():
 	respawningVisual.visible = false;

@@ -39,12 +39,12 @@ point_count = 3
 
 [sub_resource type="Curve" id="Curve_pl38v"]
 _limits = [-7.0, 7.0, 0.0, 1.0]
-_data = [Vector2(0.04741379, -0.5), 0.0, 0.0, 0, 0, Vector2(0.57327586, 0.66315746), 0.0, 0.0, 0, 0, Vector2(0.85560346, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.054621853, -1.3665333), 0.0, 0.0, 0, 0, Vector2(0.57327586, 0.66315746), 0.0, 0.0, 0, 0, Vector2(0.85560346, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_dofbk"]
 _limits = [0.0, 1.0, 0.0, 2.0]
-_data = [Vector2(1.0215517, 0), 0.0, 0.39248118, 0, 0, Vector2(2, 1), 0.94354093, 0.0, 0, 0]
+_data = [Vector2(1.0504202, 0), 0.0, 0.39248118, 0, 0, Vector2(2, 1), 0.94354093, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_dofbk"]
@@ -56,14 +56,14 @@ data = PackedVector3Array(2.6476998, 0, -3.3372998, 0, 0, 8.6228, 0, 0, -3.33729
 
 [sub_resource type="QuadMesh" id="QuadMesh_c5qv8"]
 
-[sub_resource type="Curve" id="Curve_xbyjf"]
-_data = [Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_olv42"]
+_data = [Vector2(0.2572062, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_2ljgr"]
 shape = 0
-size = 0.41
-curve = SubResource("Curve_xbyjf")
+size = 0.28
+curve = SubResource("Curve_olv42")
 
 [sub_resource type="QuadMesh" id="QuadMesh_2ljgr"]
 size = Vector2(0.415, 0.505)
@@ -112,7 +112,7 @@ radiusMultiplier = Vector3(1, 2, 1)
 zoomSizeCurve = SubResource("Curve_2j8qv")
 heightOffsetByZoomCurve = SubResource("Curve_pl38v")
 heightOffsetByTotalStrengthCurve = SubResource("Curve_dofbk")
-singleTargetHeightOffset = -2.053
+singleTargetHeightOffset = 2.007
 metadata/_custom_type_script = "uid://m3l5b2c2wr0k"
 
 [node name="Camera Shaker" type="Node3D" parent="CameraManager/Camera Rotation/Camera Focuser" unique_id=1471909736]
@@ -137,7 +137,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.69, 0.638, -11.473)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.536, 50, 11.25)
 
 [node name="Cam Min" type="Node3D" parent="." unique_id=1283171268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.758, 6.046, -35.385)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.758, 5.636, -35.385)
 
 [node name="Gamer View" type="Control" parent="." unique_id=1179506821 node_paths=PackedStringArray("hub")]
 layout_mode = 3
@@ -311,13 +311,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5607047, 3.7621372, -0.982
 visible = false
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Trail Test" unique_id=1739612012]
-transform = Transform3D(0.70710677, -0.70710677, 0, 0.49999997, 0.49999997, 0.70710677, -0.49999997, -0.49999997, 0.70710677, 0, 0, 0)
+transform = Transform3D(0.7071067, -0.7071067, 0, 0.4999999, 0.4999999, 0.70710677, -0.49999997, -0.49999997, 0.70710665, 1.249387, 0.85022426, 0)
 material_override = ExtResource("21_olv42")
 cast_shadow = 0
-amount = 6
+emitting = false
+amount = 7
+one_shot = true
+explosiveness = 1.0
+local_coords = true
 transform_align = 3
 trail_enabled = true
-trail_lifetime = 0.8
+trail_lifetime = 0.2
 process_material = ExtResource("21_dn7fg")
 draw_pass_1 = SubResource("RibbonTrailMesh_2ljgr")
 

@@ -50,7 +50,6 @@ func Evaluate():
 						if(!clashVictims.has(possibleClash.activator)):
 							clashVictims.push_back(possibleClash.activator);
 							
-			
 	for victim in clashVictims:
 		if(GameManager.Manager.balls[victim].ballController.updatePhysics):
 			GameManager.Manager.balls[victim].ballController.clash = true;
@@ -79,9 +78,7 @@ func Evaluate():
 			return;
 		
 		var activatorController = GameManager.Manager.balls[activator].ballController;
-		
-		if(activatorController.updatePhysics):
-			activatorController.ForceSetState("grabSuccess");
+		var actualVictims : Array[BallMCC] = [];
 			
 		for i in victims.size():
 			if(!clashVictims.has(victims[i])):
@@ -94,6 +91,8 @@ func Evaluate():
 						victimController.visuals.ShowUnblockableMessage();
 						pass;
 					pass;	
+					
+				actualVictims.push_back(victimController);
 				
 				victimController.grabParent = activatorController;
 				victimController.grabParentElectric = activatorElectric;
@@ -104,15 +103,21 @@ func Evaluate():
 					victimController.ForceSetState("grabVictim");
 					pass;
 				pass;
+		
+		if(actualVictims.size() == 0):
+			return;	
 				
-
+		if(activatorController.updatePhysics):
+			activatorController.grabVictims = actualVictims;
+			activatorController.ForceSetState("grabSuccess");
 
 func StartGrabVictimVisual():
 	if(clashVictims.size() > 0 || outPrioritied):
 		return;
 	for i in victims.size():
 		var victimController = GameManager.Manager.balls[victims[i]].ballController;
-		victimController.visuals.StartGrabVictimVisual(activator);
+		if(victimController.invulnStat.value == 0):
+			victimController.visuals.StartGrabVictimVisual(activator);
 	pass;
 	
 func StopGrabVictimVisual():

@@ -35,7 +35,7 @@ point_count = 3
 
 [sub_resource type="Curve" id="Curve_pl38v"]
 _limits = [-7.0, 7.0, 0.0, 1.0]
-_data = [Vector2(0.050420173, -0.30677223), 0.0, 0.0, 0, 0, Vector2(0.45798326, 1.4780879), 0.0, 0.0, 0, 0, Vector2(0.85560346, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.050420165, 0.8615384), 0.0, 0.0, 0, 0, Vector2(0.45798326, 1.4780879), 0.0, 0.0, 0, 0, Vector2(0.85560346, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_dofbk"]
@@ -101,7 +101,7 @@ radiusMultiplier = Vector3(1, 2, 1.635)
 zoomSizeCurve = SubResource("Curve_2j8qv")
 heightOffsetByZoomCurve = SubResource("Curve_pl38v")
 heightOffsetByTotalStrengthCurve = SubResource("Curve_dofbk")
-singleTargetHeightOffset = -2.053
+singleTargetHeightOffset = 2.287
 metadata/_custom_type_script = "uid://m3l5b2c2wr0k"
 
 [node name="Camera Shaker" type="Node3D" parent="CameraManager/Camera Rotation/Camera Focuser" unique_id=1471909736]
@@ -120,13 +120,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4109545, 0.32803583)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.880678, 14.362809, 10.781652)
 
 [node name="Map Min" type="Node3D" parent="." unique_id=424086057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.647275, 0.638, -14.151638)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.647, 0.108, -14.152)
 
 [node name="Cam Max" type="Node3D" parent="." unique_id=1585978797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.40173, 50, 11.25)
 
 [node name="Cam Min" type="Node3D" parent="." unique_id=1283171268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.418743, 6.046, -35.385)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.419, 5.44, -35.385)
 
 [node name="Gamer View" type="Control" parent="." unique_id=1179506821 node_paths=PackedStringArray("hub")]
 layout_mode = 3

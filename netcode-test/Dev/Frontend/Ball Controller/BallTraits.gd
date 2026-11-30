@@ -27,6 +27,10 @@ class_name BallTraits
 @export var jumpInitialStaminaCost : float = 1;
 @export var jumpHoverStaminaCost : float = 1;
 @export var maxJumpTime : float = 1;
+@export var jukeInvulnTime : float = .5;
+@export var jukeBounceTraits : BallBounceTraits;
+@export var jumpStaminaCooldownThreshold = .1;
+@export var jumpStaminaCooldownMultiplier = 2.0;
 
 @export_category("Bounce")
 @export_range(0.0, 1.0, .01) var basicBounceMinDotProduct : float = .3;

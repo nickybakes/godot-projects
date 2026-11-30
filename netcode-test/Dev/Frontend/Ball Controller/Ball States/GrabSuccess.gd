@@ -9,6 +9,8 @@ var aiming : bool;
 var currentDirection : Vector3;
 var currentSpeed : float;
 
+var noVictimsGrabbed : bool = false;
+
 
 func StartState(params : Dictionary = {}):
 	super(params);
@@ -71,6 +73,11 @@ func ProcessVisuals(delta : float):
 
 func ProcessPhysics(delta : float):
 	super(delta);
+	
+	noVictimsGrabbed = true;
+	for victim in mcc.grabVictims:
+		if(victim.currentState is GrabVictim && victim.grabParent == mcc):
+			noVictimsGrabbed = false;
 	
 	var speed = mcc.traits.grabVerticalSpeedOverTime.sample(timeInState);
 	var aimPower = mcc.traits.grabAimPowerOverTime.sample(timeInState);

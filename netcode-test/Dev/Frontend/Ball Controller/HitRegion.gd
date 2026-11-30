@@ -69,14 +69,8 @@ func OnBallEnteredThis(area : Area3D):
 	if(hitbox.ballController.playerNumber == ballController.playerNumber):
 		return;
 		
-	if(filterOutInvulnerableBalls && hitbox.ballController.invulnStat.value > 0):
-		return;
-		
-	if(!hitbox.ballController.interactive):
-		return;
-		
-	ballsInsideThisRegion.push_back(hitbox.ballController);
-	numBallsInside = ballsInsideThisRegion.size();
+	unfilteredBallsInside.push_back(hitbox.ballController);
+	UpdateFilteredBalls();
 
 func OnBallExitedThis(area : Area3D):
 	if(!ballController.updatePhysics):
@@ -90,19 +84,19 @@ func OnBallExitedThis(area : Area3D):
 	if(hitbox.ballController.playerNumber == ballController.playerNumber):
 		return;
 		
-	if(!ballsInsideThisRegion.has(hitbox.ballController)):
-		return;
-		
-	ballsInsideThisRegion.erase(hitbox.ballController);
-	numBallsInside = ballsInsideThisRegion.size();
+	unfilteredBallsInside.erase(hitbox.ballController);
+	UpdateFilteredBalls();
 	
-func _process(delta: float) -> void:
-	var ballsToRemove : Array[BallMCC] = [];
-	for ball in ballsInsideThisRegion:
+func _physics_process(delta: float) -> void:
+	UpdateFilteredBalls();
+
+func UpdateFilteredBalls():
+	ballsInsideThisRegion = unfilteredBallsInside.duplicate();
+	for ball in unfilteredBallsInside:
 		if(!ball.interactive):
-			ballsToRemove.push_back(ball);
-			
-	for ball in ballsToRemove:
-		ballsInsideThisRegion.erase(ball);
-		
+			ballsInsideThisRegion.erase(ball);
+		elif(filterOutInvulnerableBalls && ball.invulnStat.value > 0):
+			ballsInsideThisRegion.erase(ball);
+	
 	numBallsInside = ballsInsideThisRegion.size();
+	pass;

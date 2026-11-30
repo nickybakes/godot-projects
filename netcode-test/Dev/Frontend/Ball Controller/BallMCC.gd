@@ -51,6 +51,7 @@ var successfulBlock : bool;
 
 var mostRecentDamageDealerId : int = -1;
 
+var grabVictims : Array[BallMCC];
 var grabParent : BallMCC;
 var grabParentElectric : float;
 var grabVictimIndex : int;

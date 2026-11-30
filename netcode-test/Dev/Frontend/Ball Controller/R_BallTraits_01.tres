@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://guelj1v3mjj1" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Strike Blocker.tres" id="6_qwdnp"]
 [ext_resource type="Resource" uid="uid://bc6sotp2nmysj" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Strike Failed.tres" id="7_gmawk"]
 [ext_resource type="Resource" uid="uid://chrxu443y0mng" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Grab Victim.tres" id="7_pnx74"]
+[ext_resource type="Resource" uid="uid://bksr6i433l3er" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Juke.tres" id="8_37wd0"]
 [ext_resource type="Resource" uid="uid://byxlk58ch56k7" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Strike Success.tres" id="8_pnx74"]
 [ext_resource type="Resource" uid="uid://bt1byfh6780lb" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Strike Victim.tres" id="9_37wd0"]
 
@@ -57,11 +58,13 @@ basicBounceMoveControlCooldown = SubResource("Curve_pqr02")
 autoAimPowerBySpeedCurve = SubResource("Curve_qrgwy")
 autoAimCooldown = SubResource("Curve_c74sw")
 electricBuildUpBySpeed = SubResource("Curve_mf80y")
-jumpForce = 8.0
-jumpHover = 1.0
-jumpInitialStaminaCost = 0.55
-jumpHoverStaminaCost = 0.5
-maxJumpTime = 1.5
+jumpForce = 15.0
+jumpHover = 15.0
+jumpInitialStaminaCost = 0.695
+jumpHoverStaminaCost = 0.645
+maxJumpTime = 0.5
+jukeBounceTraits = ExtResource("8_37wd0")
+jumpStaminaCooldownMultiplier = 2.5
 basicBounceMinDotProduct = 0.85
 basicBounceTraits = ExtResource("1_iceax")
 chargeDeceleration = 10.0
@@ -71,7 +74,7 @@ maxLaunchSpeed = 38.0
 blockDecelMin = 6.0
 blockDecelMax = 20.0
 blockDecelMaxSpeed = 18.724
-blockStaminaSpeedBoost = 0.55
+blockStaminaSpeedBoost = 0.75
 basicBounceWhileBlockingTraits = ExtResource("2_lfl6j")
 deflectBounceTraits = ExtResource("4_eb804")
 maxNumOfStrikedBalls = 8

@@ -1,12 +1,12 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://b2acgy2l81owi"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b2acgy2l81owi"]
 
-[ext_resource type="Shader" uid="uid://dbh2hebla7dag" path="res://Art/Shaders/S_BasicTexture_01.gdshader" id="1_1icq5"]
 [ext_resource type="Texture2D" uid="uid://b4vs11vhj2yp6" path="res://Art/Textures/T_ShadowMask_01.png" id="2_1icq5"]
 
 [resource]
-render_priority = 0
-shader = ExtResource("1_1icq5")
-shader_parameter/mainTexture = ExtResource("2_1icq5")
-shader_parameter/emissive = 1.0
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/alpha = 0.999999977648
+transparency = 4
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_1icq5")
+disable_receive_shadows = true
+grow_amount = 2.761
+use_particle_trails = true

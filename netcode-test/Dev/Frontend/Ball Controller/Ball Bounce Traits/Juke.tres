@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BallBounceTraits" format=3 uid="uid://bksr6i433l3er"]
+
+[ext_resource type="Script" uid="uid://cwsqglbcgrd4x" path="res://Dev/Frontend/Ball Controller/BallBounceTraits.gd" id="1_6g1ch"]
+
+[resource]
+script = ExtResource("1_6g1ch")
+minBounceSpeed = 0.0
+maxBounceSpeed = 30.0
+topDownSpeedScalar = 0.6
+verticalSpeedScalar = 1.0
+metadata/_custom_type_script = "uid://cwsqglbcgrd4x"
