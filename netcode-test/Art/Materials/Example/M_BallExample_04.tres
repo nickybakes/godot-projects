@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dopvm0je6gcjw"]
+
+[ext_resource type="Shader" uid="uid://s2fyajxg2852" path="res://Art/Shaders/S_Ball_01.gdshader" id="1_qvaqy"]
+[ext_resource type="Texture2D" uid="uid://btdty6y1b3s8f" path="res://Art/Textures/T_Checker_01.png" id="2_g1j11"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qvaqy")
+shader_parameter/mainTexture = ExtResource("2_g1j11")
+shader_parameter/textureScale = 1.5
+shader_parameter/color = Color(0, 0.7372549, 0.14509805, 1)
+shader_parameter/emissive = 1.7999999821184
+shader_parameter/roughness = 0.27999999374144
+shader_parameter/metallic = 0.25999999418848
+shader_parameter/fresnelPower = 0.47
+shader_parameter/fresnelMultiply = 1.402
