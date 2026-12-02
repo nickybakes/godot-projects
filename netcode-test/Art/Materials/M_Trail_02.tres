@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c22yepmnq071o"]
+
+[ext_resource type="Texture2D" uid="uid://b4vs11vhj2yp6" path="res://Art/Textures/T_ShadowMask_01.png" id="1_2wnnc"]
+
+[resource]
+transparency = 4
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_2wnnc")
+disable_receive_shadows = true
+grow_amount = 2.761
+use_particle_trails = true

@@ -4,6 +4,7 @@
 
 [resource]
 transparency = 4
+cull_mode = 2
 shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("2_1icq5")

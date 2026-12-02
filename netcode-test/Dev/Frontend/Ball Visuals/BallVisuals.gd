@@ -18,6 +18,10 @@ var ballHubElement : BallHubElement;
 @export var xrayMesh : MeshInstance3D;
 @export var chargeAimMesh : MeshInstance3D;
 @export var blockMesh : MeshInstance3D;
+@export var trailParticles : Array[GPUParticles3D];
+
+var trailShowing : bool = true;
+
 
 @export_category("Electric")
 @export var electricParticles : GPUParticles3D;
@@ -114,7 +118,14 @@ func Setup(playerNumber : int):
 	ringFireVisual.visible = true;
 	spotlightVisual.visible = true;
 	
-	arrowColoredDecal.modulate = cursorCustomizationDirectory.cursorColors[ballController.playerToken.customization.colorIndex];
+	var color2D = cursorCustomizationDirectory.cursorColors[ballController.playerToken.customization.colorIndex];
+	
+	arrowColoredDecal.modulate = color2D;
+	
+	var trailMateral = trailParticles[0].material_override.duplicate() as StandardMaterial3D;
+	trailMateral.albedo_color = color2D;
+	for trail in trailParticles:
+		trail.material_override = trailMateral;
 	
 	StopChargeVisual();
 	StopBlockVisual();
@@ -291,6 +302,17 @@ func ShowUnblockableMessage():
 	messageTime = profile.unblockableMessageTime;
 	HideMessages();
 	unblockableVisual.visible = true;
+	
+func UpdateTrail(speed : float):
+	if(speed >= profile.trailSpeedThreshold && !trailShowing):
+		trailShowing = true;
+		for trail in trailParticles:
+			trail.restart();
+	elif(speed < profile.trailSpeedThreshold && trailShowing):
+		trailShowing = false;
+		for trail in trailParticles:
+			trail.emitting = false;
+	pass;
 	
 func HideBall():
 	spinner.visible = false;

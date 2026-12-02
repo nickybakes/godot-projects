@@ -8,6 +8,7 @@ class_name BallVisualProfile
 @export var rollStretchSpeedScalar : float;
 @export var maxRollStretch : float;
 @export var rollMinThin : float;
+@export var trailSpeedThreshold : float = 1.0;
 
 @export_category("Electric")
 @export var electricRollSpeedScalar : float;

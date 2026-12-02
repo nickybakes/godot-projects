@@ -198,6 +198,7 @@ func _process(delta: float) -> void:
 			#visuals.ballHubElement.UpdateInvertChargeAim(playerToken.customization.invertChargeAim);
 		visuals.UpdateElectricVisuals(electricStat.percent, delta);
 		visuals.UpdateInvulnVisuals(invulnStat.value, delta);
+		visuals.UpdateTrail(currentSpeed);
 		currentState.ProcessVisuals(delta);
 		
 		var trackerLineMaxAlphaMultiply = visuals.profile.trackerLineSpeedAlphaMultiplyMaxPerAlivePlayers[min(GameManager.Manager.numPlayersAlive, visuals.profile.trackerLineSpeedAlphaMultiplyMaxPerAlivePlayers.size())];
