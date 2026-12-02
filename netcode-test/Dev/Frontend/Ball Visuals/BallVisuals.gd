@@ -3,8 +3,10 @@ class_name BallVisuals;
 
 @export var ballController : BallMCC;
 @export var ballCustomizationDirectory : BallCustomizationDirectory;
+@export var cursorCustomizationDirectory : CursorCustomizationDirectory;
 @export var profile : BallVisualProfile;
 @export var shadowDecal : Decal;
+@export var arrowColoredDecal : Decal;
 @export var cameraTarget : CameraTarget;
 @export var header : BallHeader;
 
@@ -111,6 +113,8 @@ func Setup(playerNumber : int):
 	
 	ringFireVisual.visible = true;
 	spotlightVisual.visible = true;
+	
+	arrowColoredDecal.modulate = cursorCustomizationDirectory.cursorColors[ballController.playerToken.customization.colorIndex];
 	
 	StopChargeVisual();
 	StopBlockVisual();

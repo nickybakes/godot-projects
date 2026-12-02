@@ -52,11 +52,6 @@ data = PackedVector3Array(2.6476998, 0, -3.3372998, 0, 0, 8.6228, 0, 0, -3.33729
 
 [sub_resource type="QuadMesh" id="QuadMesh_c5qv8"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfcfy"]
-
-[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_etr8x"]
-material = SubResource("StandardMaterial3D_mfcfy")
-
 [node name="SCE_Arena_01" type="Node3D" unique_id=1067432091]
 script = ExtResource("1_wc73x")
 metadata/_custom_type_script = "uid://cot4hd21yd7ka"
@@ -126,7 +121,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.647, 0.108, -14.152)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.40173, 50, 11.25)
 
 [node name="Cam Min" type="Node3D" parent="." unique_id=1283171268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.419, 5.44, -35.385)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.419, 5.261, -35.385)
 
 [node name="Gamer View" type="Control" parent="." unique_id=1179506821 node_paths=PackedStringArray("hub")]
 layout_mode = 3
@@ -297,16 +292,3 @@ transform = Transform3D(-7.467756e-08, -0.92616636, 0.3771152, -1.8340249e-07, 0
 material_override = ExtResource("19_hnfsf")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_c5qv8")
-
-[node name="Trail Test" type="Node3D" parent="." unique_id=601802306]
-transform = Transform3D(0.1, 0, 0, 0, 1, 0, 0, 0, 0.1, 4.9963427, 1.6288302, -1.6353707)
-visible = false
-
-[node name="GPUParticles3D" type="GPUParticles3D" parent="Trail Test" unique_id=1739612012]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.24444234, -0.93250847)
-visible = false
-emitting = false
-one_shot = true
-trail_enabled = true
-trail_lifetime = 0.8
-draw_pass_1 = SubResource("RibbonTrailMesh_etr8x")

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://u6oslcx36ah4" path="res://Dev/Frontend/UI/PRE_BallHeader_01.tscn" id="4_qrgwy"]
 [ext_resource type="Resource" uid="uid://b3ori3ghnplsq" path="res://Dev/Frontend/Ball Visuals/R_BallVisualProfile_01.tres" id="5_6873s"]
 [ext_resource type="Material" uid="uid://ltb43n3t3x1i" path="res://Art/Materials/M_ChargeAim_01.tres" id="5_icp2y"]
+[ext_resource type="Resource" uid="uid://dpwawajn4ovhe" path="res://Dev/Frontend/Customization/R_CursorCustomizationDirectory_01.tres" id="6_sdlyd"]
 [ext_resource type="Animation" uid="uid://cg223axxpxyr" path="res://Art/Animations/A_GrabAttempt_01.tres" id="7_bjlbd"]
 [ext_resource type="Script" uid="uid://cbhbr4ha54spr" path="res://Dev/Frontend/Ball Controller/BallPhysics.gd" id="7_jioly"]
 [ext_resource type="Material" uid="uid://d4i6d6wxg2j5m" path="res://Art/Materials/M_HitRegion_01.tres" id="7_l67tw"]
@@ -44,10 +45,12 @@
 [ext_resource type="ArrayMesh" uid="uid://ck0tlxxvnwves" path="res://Art/Models/SM_Block_01a.glb" id="17_icfwc"]
 [ext_resource type="Material" uid="uid://c3jc4ji10p5j1" path="res://Art/Particles/PPM_Trail_01.tres" id="17_v8ec3"]
 [ext_resource type="Script" uid="uid://bajnp1ma0ic1l" path="res://Dev/Frontend/Ball Controller/HitRegion.gd" id="17_xnpby"]
+[ext_resource type="Texture2D" uid="uid://dnq4rvrkww4qr" path="res://Art/Textures/T_Arrow_02.png" id="18_0mugg"]
 [ext_resource type="Texture2D" uid="uid://b4vs11vhj2yp6" path="res://Art/Textures/T_ShadowMask_01.png" id="18_n4m0h"]
 [ext_resource type="Script" uid="uid://dyuiu7ou3tkbr" path="res://Dev/Frontend/Modular Character Controller/StorageResource.gd" id="19_4jolm"]
 [ext_resource type="Script" uid="uid://xjddwtm4q0e2" path="res://Dev/Frontend/Ball Controller/StatFill.gd" id="19_mf80y"]
 [ext_resource type="Script" uid="uid://b3ldpufefysau" path="res://Dev/Frontend/Ball Controller/Ball States/Bounce.gd" id="19_s4hg4"]
+[ext_resource type="Texture2D" uid="uid://djctofk458dyb" path="res://Art/Textures/T_Arrow_03.png" id="19_sdlyd"]
 [ext_resource type="Resource" uid="uid://c30op58wvx74q" path="res://Dev/Frontend/Interaction/R_InteractionTraits_01.tres" id="20_tcg3y"]
 [ext_resource type="Material" uid="uid://dpd7d5hbges2w" path="res://Art/Particles/PPM_EmberPlayer_01.tres" id="22_bxr6a"]
 [ext_resource type="Script" uid="uid://bahf8h0o6ombf" path="res://Dev/Frontend/Ball Controller/Ball States/Block.gd" id="22_g6j7v"]
@@ -328,6 +331,7 @@ strikeCooldown = NodePath("Cooldowns/Strike Cooldown")
 deflectCooldown = NodePath("Cooldowns/Deflect Cooldown")
 grabCooldown = NodePath("Cooldowns/Grab Cooldown")
 statesParent = NodePath("States")
+velocityZeroThreshold = 0.025
 metadata/_custom_type_script = "uid://cmlx0uqgnib0r"
 
 [node name="CameraTarget" type="Node3D" parent="." unique_id=1656971311]
@@ -335,12 +339,14 @@ script = ExtResource("51_ej7s1")
 transitionSpeed = 0.5
 metadata/_custom_type_script = "uid://fxck7cgoc485"
 
-[node name="Ball Visuals" type="Node3D" parent="." unique_id=851201941 node_paths=PackedStringArray("ballController", "shadowDecal", "cameraTarget", "header", "ballMesh", "outlineMesh", "xrayMesh", "chargeAimMesh", "blockMesh", "electricParticles", "jukeParticles", "clashVisual", "strikeVisual", "grabVisual", "grabAnimator", "grabHandMesh_l", "grabHandMesh_r", "grabHandMeshXray_l", "grabHandMeshXray_r", "grabVictimVisual", "grabVictimHandMesh_l", "grabVictimHandMesh_r", "eliminatedVisual", "knockedOutVisual", "respawningVisual", "respawningClockLabel", "lastBallVisual", "lastBallBlinkVisual", "strikePriorityVisual", "unblockableVisual", "ringFireVisual", "ringFireParticle", "ringFireMesh", "spotlightVisual", "spotlightParticle", "spinner", "pitcher", "stretcher", "roller")]
+[node name="Ball Visuals" type="Node3D" parent="." unique_id=851201941 node_paths=PackedStringArray("ballController", "shadowDecal", "arrowColoredDecal", "cameraTarget", "header", "ballMesh", "outlineMesh", "xrayMesh", "chargeAimMesh", "blockMesh", "electricParticles", "jukeParticles", "clashVisual", "strikeVisual", "grabVisual", "grabAnimator", "grabHandMesh_l", "grabHandMesh_r", "grabHandMeshXray_l", "grabHandMeshXray_r", "grabVictimVisual", "grabVictimHandMesh_l", "grabVictimHandMesh_r", "eliminatedVisual", "knockedOutVisual", "respawningVisual", "respawningClockLabel", "lastBallVisual", "lastBallBlinkVisual", "strikePriorityVisual", "unblockableVisual", "ringFireVisual", "ringFireParticle", "ringFireMesh", "spotlightVisual", "spotlightParticle", "spinner", "pitcher", "stretcher", "roller")]
 script = ExtResource("2_3d8wc")
 ballController = NodePath("..")
 ballCustomizationDirectory = ExtResource("4_lr45t")
+cursorCustomizationDirectory = ExtResource("6_sdlyd")
 profile = ExtResource("5_6873s")
 shadowDecal = NodePath("Shadow Decal")
+arrowColoredDecal = NodePath("Visual Spinner/Arrow Decal White/Arrow Decal Color")
 cameraTarget = NodePath("../CameraTarget")
 header = NodePath("../PRE_BallHeader_01")
 ballMesh = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Visual Roller/Ball Mesh")
@@ -570,6 +576,26 @@ process_material = ExtResource("17_v8ec3")
 draw_pass_1 = SubResource("RibbonTrailMesh_0mugg")
 
 [node name="Visual Spinner" type="Node3D" parent="Ball Visuals" unique_id=1916116689]
+
+[node name="Arrow Decal White" type="Decal" parent="Ball Visuals/Visual Spinner" unique_id=1092474141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6469234, -1.0491233)
+layers = 2
+sorting_offset = 0.2
+size = Vector3(1.5, 2.2863698, 1.5)
+texture_albedo = ExtResource("18_0mugg")
+albedo_mix = 0.28
+upper_fade = 0.033797033
+lower_fade = 0.8784514
+cull_mask = 1
+
+[node name="Arrow Decal Color" type="Decal" parent="Ball Visuals/Visual Spinner/Arrow Decal White" unique_id=212983821]
+layers = 2
+size = Vector3(1.5, 2.286, 1.5)
+texture_albedo = ExtResource("19_sdlyd")
+modulate = Color(1, 0, 0, 1)
+upper_fade = 0.033797033
+lower_fade = 0.8784514
+cull_mask = 1
 
 [node name="Visual Pitcher" type="Node3D" parent="Ball Visuals/Visual Spinner" unique_id=1647844798]
 

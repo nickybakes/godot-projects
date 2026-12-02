@@ -2,6 +2,8 @@
 
 @export var statesParent : Node;
 
+@export var velocityZeroThreshold : float = .01;
+
 @abstract func SetupStates();
 @abstract func GetDefaultState() -> MCCState;
 @abstract func GetDefaultPhysics() -> MCCPhysics;
@@ -35,11 +37,17 @@ var currentSpeed : float;
 var currentTopDownDirection : Vector2;
 var currentTopDownDirection3D : Vector3 = Vector3.ZERO;
 var currentFacingDirection : Vector3 = Vector3.FORWARD;
+var currentFacingDirection2D : Vector2 = Vector2.UP;
 var lastNonZeroTopDownDirection3D : Vector3 = Vector3.FORWARD;
+var lastNonZeroTopDownDirection2D : Vector2 = Vector2.UP;
 var currentDirection : Vector3;
 
 func CalculateBasicStats(delta : float):
 	CalculateRequestedMoveDirection(delta);
+	
+	for i in 3:
+		if(abs(velocity[i]) < velocityZeroThreshold):
+			velocity[i] = 0.0;
 		
 	currentSpeed = velocity.length();
 	velocityX = velocity.x;
@@ -81,3 +89,8 @@ func CalculateBasicStats(delta : float):
 		currentFacingDirection.z = lastNonZeroTopDownDirection3D.z;
 		currentFacingDirection = currentFacingDirection.normalized();
 		
+	currentFacingDirection2D.x = currentFacingDirection.x;
+	currentFacingDirection2D.y = currentFacingDirection.z;
+	
+	lastNonZeroTopDownDirection2D.x = lastNonZeroTopDownDirection3D.x;
+	lastNonZeroTopDownDirection2D.y = lastNonZeroTopDownDirection3D.z;

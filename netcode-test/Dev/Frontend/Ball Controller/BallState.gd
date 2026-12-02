@@ -20,6 +20,8 @@ func ProcessVisuals(delta : float):
 		mcc.visuals.StartStrikeVisual();
 	else:
 		mcc.visuals.StopStrikeVisual();
-	if(mcc.currentTopDownDirection && mcc.currentTopDownSpeed > mcc.visuals.profile.spinFaceMinSpeed):
-		mcc.visuals.SpinFaceDirection(mcc.currentTopDownDirection);
+	#if(mcc.currentTopDownDirection && mcc.currentTopDownSpeed > mcc.visuals.profile.spinFaceMinSpeed):
+		#mcc.visuals.SpinFaceDirection(mcc.currentTopDownDirection);
+	mcc.visuals.SpinFaceDirection(mcc.lastNonZeroTopDownDirection2D);
+	
 	super(delta);

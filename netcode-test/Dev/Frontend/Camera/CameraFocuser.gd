@@ -12,6 +12,8 @@ class_name CameraFocuser
 
 @export var radiusMultiplier : Vector3 = Vector3(1.0, 1.667, 1.0);
 
+@export var depthHeightOffsetMultiplier : float = 1.0;
+
 @export var zoomSizeCurve : Curve;
 @export var heightOffsetByZoomCurve : Curve;
 @export var heightOffsetByTotalStrengthCurve : Curve;

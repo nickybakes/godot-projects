@@ -20,10 +20,8 @@
 [ext_resource type="Environment" uid="uid://dns6mdinsa4mq" path="res://Art/World/WE_WorldEnv_01.tres" id="15_gsuud"]
 [ext_resource type="Script" uid="uid://xq5gb72kdhcu" path="res://Dev/Frontend/Game/RespawnPoint.gd" id="15_p5jk2"]
 [ext_resource type="Script" uid="uid://b8ty3j0g6hpym" path="res://Dev/Frontend/Game/RingPoint.gd" id="16_ildox"]
-[ext_resource type="Material" uid="uid://c3jc4ji10p5j1" path="res://Art/Particles/PPM_Trail_01.tres" id="21_dn7fg"]
-[ext_resource type="Material" uid="uid://gtyd72pc86f4" path="res://Art/Materials/M_Sparkle_01.tres" id="21_ildox"]
-[ext_resource type="Material" uid="uid://b2acgy2l81owi" path="res://Art/Materials/M_Trail_01.tres" id="21_olv42"]
-[ext_resource type="Material" uid="uid://piyjcxavchpx" path="res://Art/Particles/PPM_Sparkles_01.tres" id="22_dn7fg"]
+[ext_resource type="Texture2D" uid="uid://dnq4rvrkww4qr" path="res://Art/Textures/T_Arrow_02.png" id="21_ildox"]
+[ext_resource type="Texture2D" uid="uid://djctofk458dyb" path="res://Art/Textures/T_Arrow_03.png" id="22_dn7fg"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_c5qv8"]
 top_radius = 1.0
@@ -55,18 +53,6 @@ data = PackedVector3Array(2.6476998, 0, -3.3372998, 0, 0, 8.6228, 0, 0, -3.33729
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_vny3c"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_c5qv8"]
-
-[sub_resource type="Curve" id="Curve_olv42"]
-_data = [Vector2(0.2572062, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_2ljgr"]
-shape = 0
-size = 0.28
-curve = SubResource("Curve_olv42")
-
-[sub_resource type="QuadMesh" id="QuadMesh_2ljgr"]
-size = Vector2(0.415, 0.505)
 
 [node name="SCE_Arena_01" type="Node3D" unique_id=1067432091]
 script = ExtResource("1_0hxaj")
@@ -137,7 +123,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.69, 0.638, -11.473)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.536, 50, 11.25)
 
 [node name="Cam Min" type="Node3D" parent="." unique_id=1283171268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.758, 5.636, -35.385)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.758, 5.261, -25.75)
 
 [node name="Gamer View" type="Control" parent="." unique_id=1179506821 node_paths=PackedStringArray("hub")]
 layout_mode = 3
@@ -306,29 +292,23 @@ material_override = ExtResource("9_h3ruc")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_c5qv8")
 
-[node name="Trail Test" type="Node3D" parent="." unique_id=601802306]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5607047, 3.7621372, -0.9822657)
+[node name="Arrow Decal" type="Decal" parent="." unique_id=1466773784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12751067, 0)
 visible = false
+layers = 2
+sorting_offset = 0.2
+size = Vector3(1.5, 1.2475443, 1.5)
+texture_albedo = ExtResource("21_ildox")
+albedo_mix = 0.56
+upper_fade = 0.033797033
+lower_fade = 0.8784514
+cull_mask = 1
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="Trail Test" unique_id=1739612012]
-transform = Transform3D(0.7071067, -0.7071067, 0, 0.4999999, 0.4999999, 0.70710677, -0.49999997, -0.49999997, 0.70710665, 1.249387, 0.85022426, 0)
-material_override = ExtResource("21_olv42")
-cast_shadow = 0
-emitting = false
-amount = 7
-one_shot = true
-explosiveness = 1.0
-local_coords = true
-transform_align = 3
-trail_enabled = true
-trail_lifetime = 0.2
-process_material = ExtResource("21_dn7fg")
-draw_pass_1 = SubResource("RibbonTrailMesh_2ljgr")
-
-[node name="Sparkles 01" type="GPUParticles3D" parent="." unique_id=2094949109]
-visible = false
-material_override = ExtResource("21_ildox")
-transform_align = 1
-transform_align_channel_filter = 1
-process_material = ExtResource("22_dn7fg")
-draw_pass_1 = SubResource("QuadMesh_2ljgr")
+[node name="Arrow Decal2" type="Decal" parent="Arrow Decal" unique_id=543778125]
+layers = 2
+size = Vector3(1.5, 1.2475443, 1.5)
+texture_albedo = ExtResource("22_dn7fg")
+modulate = Color(1, 0, 0, 1)
+upper_fade = 0.033797033
+lower_fade = 0.8784514
+cull_mask = 1
