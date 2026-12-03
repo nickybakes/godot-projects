@@ -123,14 +123,14 @@ orientation = 2
 [sub_resource type="QuadMesh" id="QuadMesh_e7gj5"]
 size = Vector2(0.4, 0.535)
 
-[sub_resource type="Curve" id="Curve_xbyjf"]
+[sub_resource type="Curve" id="Curve_qm613"]
 _data = [Vector2(0.24833703, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_0mugg"]
 shape = 0
 size = 0.18
-curve = SubResource("Curve_xbyjf")
+curve = SubResource("Curve_qm613")
 
 [sub_resource type="Curve" id="Curve_rsfep"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]

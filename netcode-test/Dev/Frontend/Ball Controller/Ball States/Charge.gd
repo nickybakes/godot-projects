@@ -7,6 +7,7 @@ var staminaSpent : float;
 
 func StartStateVisuals(params : Dictionary = {}):
 	mcc.visuals.StartChargeVisual();
+	mcc.visuals.StopStrikeVisual();
 	
 func StartStatePhysics(params : Dictionary = {}):
 	staminaSpent = 0;

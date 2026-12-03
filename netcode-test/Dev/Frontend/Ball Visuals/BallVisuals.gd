@@ -307,10 +307,12 @@ func UpdateTrail(speed : float):
 	if(speed >= profile.trailSpeedThreshold && !trailShowing):
 		trailShowing = true;
 		for trail in trailParticles:
+			trail.visible = true;
 			trail.restart();
 	elif(speed < profile.trailSpeedThreshold && trailShowing):
 		trailShowing = false;
 		for trail in trailParticles:
+			trail.visible = false;
 			trail.emitting = false;
 	pass;
 	

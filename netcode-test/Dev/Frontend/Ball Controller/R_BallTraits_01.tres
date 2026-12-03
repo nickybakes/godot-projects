@@ -31,7 +31,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_mf80y"]
 _limits = [0.0, 9.0, 0.0, 40.0]
-_data = [Vector2(16.160458, 0), 0.0, 0.0, 0, 0, Vector2(27.965614, 5.673913), 0.0, 0.0, 0, 0]
+_data = [Vector2(16.160458, 0), 0.0, 0.0, 0, 0, Vector2(28.067226, 4.123506), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_qwdnp"]
