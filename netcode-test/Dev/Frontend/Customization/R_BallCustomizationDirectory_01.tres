@@ -3,15 +3,17 @@
 [ext_resource type="Material" uid="uid://di1to8x2plpx" path="res://Art/Materials/M_Ball_01.tres" id="1_2a82k"]
 [ext_resource type="Script" uid="uid://ddnmljwlmar2c" path="res://Dev/Frontend/Customization/BallCustomizationDirectory.gd" id="1_uj00y"]
 [ext_resource type="Material" uid="uid://clerrjhlukxmf" path="res://Art/Materials/M_Outline_01.tres" id="2_y8lo0"]
+[ext_resource type="Material" uid="uid://cc5tt50g7ssvt" path="res://Art/Materials/M_Outline_01b.tres" id="3_t2djn"]
 [ext_resource type="Material" uid="uid://ltb43n3t3x1i" path="res://Art/Materials/M_ChargeAim_01.tres" id="4_2a82k"]
 [ext_resource type="Material" uid="uid://dqrlfdt0mxo4s" path="res://Art/Materials/M_Xray_01.tres" id="4_t2djn"]
 
 [resource]
 script = ExtResource("1_uj00y")
-ballColors = Array[Color]([Color(1, 0.110000014, 0.110000014, 1), Color(0.06666667, 0.23921569, 1, 1), Color(1, 0.9647059, 0.03529412, 1), Color(0, 0.7372549, 0.14509805, 1), Color(0.98039216, 0.3764706, 0, 1), Color(0.39607844, 0.05490196, 0.61960787, 1), Color(1, 0, 0.7019608, 1), Color(0.007843138, 0.79607844, 0.92156863, 1), Color(0.45882353, 0.18431373, 0, 1), Color(1, 1, 1, 1), Color(0.5132329, 0.5132329, 0.5132329, 1), Color(0.20152658, 0.20152658, 0.20152658, 1)])
-ballElectricColors = Array[Color]([Color(2.055, 0, 0.222, 1), Color(0.20336056, 0.23038486, 1.8247963, 1), Color(1.8247963, 1.2261125, 0.3280865, 1), Color(0.66662776, 1.8247963, 0, 1), Color(2.454, 0.832, 0.242, 1), Color(2.027, 0.623, 2.454, 1), Color(2.454, 0.385, 1.213, 1), Color(0, 1.082381, 1.8247963, 1), Color(1.913, 0.757, 0, 1), Color(1.353256, 1.353256, 1.353256, 1), Color(1.1638972, 1.1638972, 1.1638972, 1), Color(1.1638972, 1.1638972, 1.1638972, 1)])
+ballColors = Array[Color]([Color(1, 0.110000014, 0.110000014, 1), Color(0.06666667, 0.23921569, 1, 1), Color(1, 0.9647059, 0.03529412, 1), Color(0, 0.7372549, 0.14509805, 1), Color(0.98039216, 0.3764706, 0, 1), Color(0.39607844, 0.05490196, 0.61960787, 1), Color(1, 0, 0.7019608, 1), Color(0.007843138, 0.79607844, 0.92156863, 1), Color(0.45882353, 0.18431373, 0, 1), Color(0.92, 0.92, 0.92, 1), Color(0.5132329, 0.5132329, 0.5132329, 1), Color(0.20152658, 0.20152658, 0.20152658, 1)])
+ballElectricColors = Array[Color]([Color(1.6687808, 0, 0.17102523, 1), Color(0.18191768, 0.20669909, 1.6687808, 1), Color(1.6687808, 1.1197853, 0.29629186, 1), Color(0.6067356, 1.6687808, 0, 1), Color(1.9365749, 0.64913017, 0.18096855, 1), Color(1.5974089, 0.48300835, 1.9365749, 1), Color(1.9365749, 0.2942335, 0.9511702, 1), Color(0, 0.9879829, 1.6687808, 1), Color(1.8247963, 0.7260212, 0, 1), Color(1.25516, 1.25516, 1.25516, 1), Color(1.1291975, 1.1291975, 1.1291975, 1), Color(1.1291975, 1.1291975, 1.1291975, 1)])
 ballMaterialBasic = ExtResource("1_2a82k")
 outlineMaterial = ExtResource("2_y8lo0")
+outlineBlockMaterial = ExtResource("3_t2djn")
 xrayMaterial = ExtResource("4_t2djn")
 chargeAimMaterial = ExtResource("4_2a82k")
 metadata/_custom_type_script = "uid://ddnmljwlmar2c"

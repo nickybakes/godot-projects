@@ -156,7 +156,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.865908, 14.362809, 8.38432
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.69, 0.638, -11.473)
 
 [node name="Cam Max" type="Node3D" parent="." unique_id=1585978797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.536, 50, 11.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.536, 50, 1)
 
 [node name="Cam Min" type="Node3D" parent="." unique_id=1283171268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.758, 3.751, -9.31)
@@ -204,7 +204,9 @@ environment = ExtResource("15_gsuud")
 transform = Transform3D(0.34883052, 0.8482588, 0.39846498, -0.5129993, -0.18299304, 0.83865684, 0.78431433, -0.4969613, 0.3713227, 0, 0, 0)
 light_bake_mode = 0
 shadow_enabled = true
+shadow_opacity = 0.58
 shadow_caster_mask = 4294967289
+directional_shadow_mode = 0
 
 [node name="Respawn Points" type="Node3D" parent="." unique_id=66973233]
 

@@ -7,6 +7,7 @@ class_name BallCustomizationDirectory
 
 @export var ballMaterialBasic : ShaderMaterial;
 @export var outlineMaterial : ShaderMaterial;
+@export var outlineBlockMaterial : ShaderMaterial;
 @export var xrayMaterial : ShaderMaterial;
 @export var chargeAimMaterial : ShaderMaterial;
 

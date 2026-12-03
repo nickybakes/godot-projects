@@ -80,15 +80,17 @@ var messageTime : float = 0.0;
 var invulnBlinkTimer : float = 0.0;
 var lastBallBlinkTimer : float = 0.0;
 
-var ballMaterial : Material;
-var outlineMaterial : Material;
-var xrayMaterial : Material;
-var chargeAimMaterial : Material;
+var ballMaterial : ShaderMaterial;
+var outlineMaterial : ShaderMaterial;
+var outlineBlockMaterial : ShaderMaterial;
+var xrayMaterial : ShaderMaterial;
+var chargeAimMaterial : ShaderMaterial;
 
 func Setup(playerNumber : int):
 	var color = ballCustomizationDirectory.ballColors[ballController.playerToken.customization.colorIndex];
 	ballMaterial = ballCustomizationDirectory.ballMaterialBasic.duplicate();
-	outlineMaterial = ballCustomizationDirectory.outlineMaterial.duplicate();
+	outlineMaterial = ballCustomizationDirectory.outlineMaterial;
+	outlineBlockMaterial = ballCustomizationDirectory.outlineBlockMaterial;
 	xrayMaterial = ballCustomizationDirectory.xrayMaterial.duplicate();
 	chargeAimMaterial = ballCustomizationDirectory.chargeAimMaterial.duplicate();
 	ballMaterial.set_shader_parameter("color", color);
@@ -196,9 +198,11 @@ func StopChargeVisual():
 	
 func StartBlockVisual():
 	blockMesh.visible = true;
+	outlineMesh.material_override = outlineBlockMaterial;
 	
 func StopBlockVisual():
 	blockMesh.visible = false;
+	outlineMesh.material_override = outlineMaterial;
 	
 func StartClashVisual():
 	clashVisual.visible = true;

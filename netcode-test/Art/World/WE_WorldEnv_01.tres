@@ -8,7 +8,12 @@ sky_material = SubResource("ProceduralSkyMaterial_0hxaj")
 [resource]
 background_mode = 2
 sky = SubResource("Sky_etr8x")
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.56, 0.56, 1)
 glow_enabled = true
 glow_levels/2 = 0.4
 glow_intensity = 0.34
 glow_strength = 1.69
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.15

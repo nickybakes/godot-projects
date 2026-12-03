@@ -163,8 +163,6 @@ _limits = [1.0, 2.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1.1714284), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="SphereMesh" id="SphereMesh_wvtf1"]
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vn2h"]
 radius = 0.5888672
 height = 1.5279236
@@ -310,6 +308,8 @@ cap_bottom = false
 [sub_resource type="QuadMesh" id="QuadMesh_s282h"]
 size = Vector2(0.602, 1.266)
 
+[sub_resource type="SphereMesh" id="SphereMesh_wvtf1"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_c5qv8"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_mf80y"]
@@ -370,7 +370,7 @@ trailParticles = [NodePath("Node3D/Trail Particle"), NodePath("Node3D/Trail Part
 electricParticles = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Electric Particles")
 jukeParticles = NodePath("Juke Visual/Juke Particle")
 clashVisual = NodePath("Clash Visual")
-strikeVisual = NodePath("Visual Spinner/Visual Pitcher/Ball Strike Region/Strike Mesh")
+strikeVisual = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Strike Mesh")
 grabVisual = NodePath("Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual")
 grabAnimator = NodePath("Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual/Grab Animator")
 grabHandMesh_l = NodePath("Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual/Grab Hand L/Grab Hand L Mesh")
@@ -676,13 +676,6 @@ speedScale = SubResource("Curve_vktj5")
 electricScale = SubResource("Curve_xkg10")
 metadata/_custom_type_script = "uid://bajnp1ma0ic1l"
 
-[node name="Strike Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Strike Region" unique_id=1953670642]
-transform = Transform3D(1.102, 0, 0, 0, -6.145821e-08, -1.102, 0, 1.406, -4.816995e-08, 0, 0, 0.08306098)
-layers = 2
-material_override = ExtResource("11_qrgwy")
-cast_shadow = 0
-mesh = SubResource("SphereMesh_wvtf1")
-
 [node name="Shape" type="CollisionShape3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Strike Region" unique_id=444436944]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.873555e-09, -0.36668152)
 visible = false
@@ -796,6 +789,13 @@ lifetime = 0.28
 transform_align = 3
 process_material = ExtResource("16_c74sw")
 draw_pass_1 = SubResource("QuadMesh_s282h")
+
+[node name="Strike Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Visual Stretcher" unique_id=1953670642]
+transform = Transform3D(1.367, 0, 0, 0, -6.521739e-08, -1.367, 0, 1.492, -5.975347e-08, 0, 0, 0.08306098)
+layers = 2
+material_override = ExtResource("11_qrgwy")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_wvtf1")
 
 [node name="Ring Of Fire Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Visual Stretcher" unique_id=744338014]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
