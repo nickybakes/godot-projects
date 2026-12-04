@@ -319,9 +319,10 @@ radius = 0.6
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_84w8q")
+traits = ExtResource("2_1er7t")
+velocityZeroThreshold = 0.025
 visuals = NodePath("Ball Visuals")
 defaultPhysics = NodePath("Physics/BallPhysics")
-traits = ExtResource("2_1er7t")
 defaultState = NodePath("States/Roll")
 currentPhysicsStorage = NodePath("Current Storage/Current Physics")
 currentStateStorage = NodePath("Current Storage/Current State")
@@ -343,7 +344,6 @@ strikeCooldown = NodePath("Cooldowns/Strike Cooldown")
 deflectCooldown = NodePath("Cooldowns/Deflect Cooldown")
 grabCooldown = NodePath("Cooldowns/Grab Cooldown")
 statesParent = NodePath("States")
-velocityZeroThreshold = 0.025
 metadata/_custom_type_script = "uid://cmlx0uqgnib0r"
 
 [node name="CameraTarget" type="Node3D" parent="." unique_id=1656971311]

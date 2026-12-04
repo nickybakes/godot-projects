@@ -61,12 +61,18 @@ func _process(delta: float) -> void:
 			ballController.DoStateTransitionByIndex(stateIndex);
 		
 		ballController.staminaStat.value = lerp(ballController.staminaStat.value, stamina, .5);
+		if(is_zero_approx(stamina)):
+			ballController.staminaStat.value = 0;
 		ballController.staminaStat.CalcPercent();
 		
 		ballController.healthStat.value = lerp(ballController.healthStat.value, health, .5);
+		if(is_zero_approx(health)):
+			ballController.healthStat.value = 0;
 		ballController.healthStat.CalcPercent();
 		
 		ballController.electricStat.value = lerp(ballController.electricStat.value, electric, .5);
+		if(is_zero_approx(electric)):
+			ballController.electricStat.value = 0;
 		ballController.electricStat.CalcPercent();
 		
 		ballController.invulnStat.value = lerp(ballController.invulnStat.value, invuln, .5);

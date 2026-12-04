@@ -64,6 +64,7 @@ jumpInitialStaminaCost = 0.695
 jumpHoverStaminaCost = 0.645
 maxJumpTime = 0.5
 jukeBounceTraits = ExtResource("8_37wd0")
+jumpStaminaCooldownThreshold = 0.0
 jumpStaminaCooldownMultiplier = 2.5
 basicBounceMinDotProduct = 0.85
 basicBounceTraits = ExtResource("1_iceax")

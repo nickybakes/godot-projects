@@ -192,7 +192,7 @@ func _process(delta: float) -> void:
 	autoAimRegion.ScaleRegion(currentSpeed, electricStat.percent);
 	if(updateVisuals):
 		visuals.ballHubElement.DisplayStamina(staminaStat.percent);
-		visuals.header.DisplayStamina(staminaStat.percent);
+		visuals.header.DisplayStamina(staminaStat);
 		visuals.ballHubElement.DisplayHealth(healthStat.percent);
 		#if(playerToken):
 			#visuals.ballHubElement.UpdateInvertChargeAim(playerToken.customization.invertChargeAim);

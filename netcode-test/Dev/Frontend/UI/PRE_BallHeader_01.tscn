@@ -5,10 +5,24 @@
 [ext_resource type="Texture2D" uid="uid://cykj1daogk7s7" path="res://Art/Textures/T_StaminaBar_Under.png" id="3_c332p"]
 [ext_resource type="Texture2D" uid="uid://c4l74s0gjl3ho" path="res://Art/Textures/T_StaminaBar_Fill_02.png" id="4_c332p"]
 [ext_resource type="Texture2D" uid="uid://ckx7d68rt4fyr" path="res://Art/Textures/T_StaminaBar_Over.png" id="4_ctju4"]
+[ext_resource type="FontFile" uid="uid://lgdr3l7q2pks" path="res://Art/Fonts/Montserrat-Black.ttf" id="6_ctju4"]
 
 [sub_resource type="Curve" id="Curve_c332p"]
 _data = [Vector2(0.28291318, 1), 0.0, 0.0, 0, 0, Vector2(0.68907565, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="FontVariation" id="FontVariation_y7o2t"]
+base_font = ExtResource("6_ctju4")
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ljgr"]
+line_spacing = -10.25
+font = SubResource("FontVariation_y7o2t")
+font_size = 21
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0, 2.24)
 
 [sub_resource type="FontVariation" id="FontVariation_etr8x"]
 variation_embolden = 0.87
@@ -24,7 +38,7 @@ font_size = 14
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
-[node name="PRE_BallHeader_01" type="Control" unique_id=889174517 node_paths=PackedStringArray("healthLabel", "staminaBar")]
+[node name="PRE_BallHeader_01" type="Control" unique_id=889174517 node_paths=PackedStringArray("healthLabel", "staminaBar", "noStamLabel")]
 layout_mode = 3
 anchor_left = -0.009375
 anchor_top = -0.016666668
@@ -37,6 +51,7 @@ size_flags_vertical = 4
 script = ExtResource("1_spphl")
 healthLabel = NodePath("Health Label")
 staminaBar = NodePath("Stamina Bar")
+noStamLabel = NodePath("No Stam Label")
 staminaBarAlpha = SubResource("Curve_c332p")
 metadata/_custom_type_script = "uid://cmr56bniks0aw"
 metadata/_edit_use_anchors_ = true
@@ -61,6 +76,20 @@ texture_under = ExtResource("3_c332p")
 texture_over = ExtResource("4_ctju4")
 texture_progress = ExtResource("4_c332p")
 texture_progress_offset = Vector2(0, 40)
+
+[node name="No Stam Label" type="Label" parent="." unique_id=1957861931]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -2.0
+offset_right = 66.0
+offset_bottom = 42.0
+rotation = -0.097253315
+scale = Vector2(1.064, 1.064)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "NO
+STAM"
+label_settings = SubResource("LabelSettings_2ljgr")
+horizontal_alignment = 1
 
 [node name="Stamina Label" type="Label" parent="." unique_id=257224673]
 visible = false
