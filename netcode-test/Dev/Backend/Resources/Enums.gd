@@ -18,7 +18,7 @@ enum InputAction
 enum Map
 {
 	Arena_01,
-	Arena_02,
+	Arena_01_Lg,
 	Random = 9999,
 }
 

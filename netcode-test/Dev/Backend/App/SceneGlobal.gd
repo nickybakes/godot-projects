@@ -17,7 +17,7 @@ enum SCENE{
 	BaseScene,
 	LobbyScene,
 	ArenaScene_01,
-	ArenaScene_02,
+	ArenaScene_01_Lg,
 }
 
 func _ready() -> void:
