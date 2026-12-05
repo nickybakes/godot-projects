@@ -6,6 +6,7 @@
 [ext_resource type="ArrayMesh" uid="uid://yy1y6iqjagj0" path="res://Art/Models/SM_Heart_01.glb" id="2_fi1c2"]
 [ext_resource type="Material" uid="uid://b23s3gvugcel7" path="res://Art/Materials/M_Outline_01a.tres" id="3_uonrc"]
 [ext_resource type="Material" uid="uid://cjov6rspa8in0" path="res://Art/Materials/M_HealthCollectibleGlass_01.tres" id="4_7r4wr"]
+[ext_resource type="Material" uid="uid://cj2r6danctwk5" path="res://Art/Materials/M_XrayRainbow_01.tres" id="4_otx1t"]
 [ext_resource type="Material" uid="uid://opm3wseu0n4t" path="res://Art/Materials/M_Sparkle_03a.tres" id="6_l3mx4"]
 [ext_resource type="Material" uid="uid://ceegat5bhd1os" path="res://Art/Particles/PPM_SparklesCollecible_01.tres" id="7_13msw"]
 [ext_resource type="Script" uid="uid://bxtjk3bil3c5o" path="res://Dev/Frontend/Collectible/CollectibleHitRegion.gd" id="9_l3mx4"]
@@ -285,6 +286,12 @@ visible = false
 [node name="Heart Mesh" type="MeshInstance3D" parent="Transform/Meshes" unique_id=1275632425]
 layers = 2
 material_override = ExtResource("2_0yqi5")
+cast_shadow = 0
+mesh = ExtResource("2_fi1c2")
+
+[node name="Xray Mesh" type="MeshInstance3D" parent="Transform/Meshes" unique_id=2108101362]
+layers = 2
+material_override = ExtResource("4_otx1t")
 cast_shadow = 0
 mesh = ExtResource("2_fi1c2")
 

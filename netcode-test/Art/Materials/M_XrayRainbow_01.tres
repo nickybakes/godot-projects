@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cj2r6danctwk5"]
+
+[ext_resource type="Shader" uid="uid://dxdiyx5ekscea" path="res://Art/Shaders/S_Xray_01.gdshader" id="1_ycx87"]
+[ext_resource type="Texture2D" uid="uid://b77a3wpwlw8pj" path="res://Art/Textures/T_Rainbow_04a.png" id="2_rjdc1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ycx87")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/brightness = 0.999999977648
+shader_parameter/fresnelPower = 1.197
+shader_parameter/fresnelMultiply = 0.954
+shader_parameter/mainTexture = ExtResource("2_rjdc1")
+shader_parameter/emissive = 1.19
+shader_parameter/textureScale = Vector2(1, 0.3)
+shader_parameter/textureScroll = Vector2(0, 0.925)
+shader_parameter/textureRotation = 0.393

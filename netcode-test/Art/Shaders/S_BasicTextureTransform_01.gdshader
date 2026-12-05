@@ -20,12 +20,7 @@ void vertex() {
 
 void fragment() {
 	vec2 uvs = (UV * textureScale) + (TIME * textureScroll);
-	uvs += vec2(.5);
-	float si = sin(textureRotation);
-	float co = sin(textureRotation);
-	uvs.x = (uvs.x * co) - (uvs.y + si);
-	uvs.y = (uvs.x * si) + (uvs.y + co);
-	uvs -= vec2(.5);
+	uvs = rotate(uvs, vec2(.5), textureRotation);
 	vec4 sample = texture(mainTexture, uvs);
 	
 	float fresnel = dot(NORMAL, VIEW);
