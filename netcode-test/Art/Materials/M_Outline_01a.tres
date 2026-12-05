@@ -7,4 +7,5 @@ render_priority = 0
 shader = ExtResource("1_jttki")
 shader_parameter/color = Color(0, 0, 0, 1)
 shader_parameter/brightness = 0.0
+shader_parameter/colorSubtraction = 0.75
 shader_parameter/outlineThickness = 0.044

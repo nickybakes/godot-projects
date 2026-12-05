@@ -4,6 +4,7 @@ class_name HitRegion
 @export var ballController : BallMCC;
 
 @export var filterOutInvulnerableBalls : bool;
+@export var filterOutNonOwnedBalls : bool;
 
 @export var angleScaleForSort : float = 5.0;
 
@@ -58,7 +59,7 @@ func SortByDistanceAndDirection(direction : Vector3) -> Array[BallMCC]:
 
 
 func OnBallEnteredThis(area : Area3D):
-	if(!ballController.updatePhysics):
+	if(ballController && !ballController.updatePhysics):
 		return;
 		
 	if(area is not HitBox):
@@ -66,14 +67,14 @@ func OnBallEnteredThis(area : Area3D):
 		
 	var hitbox = area as HitBox;
 	
-	if(hitbox.ballController.playerNumber == ballController.playerNumber):
+	if(ballController && hitbox.ballController.playerNumber == ballController.playerNumber):
 		return;
 		
 	unfilteredBallsInside.push_back(hitbox.ballController);
 	UpdateFilteredBalls();
 
 func OnBallExitedThis(area : Area3D):
-	if(!ballController.updatePhysics):
+	if(ballController && !ballController.updatePhysics):
 		return;
 		
 	if(area is not HitBox):
@@ -81,7 +82,7 @@ func OnBallExitedThis(area : Area3D):
 		
 	var hitbox = area as HitBox;
 	
-	if(hitbox.ballController.playerNumber == ballController.playerNumber):
+	if(ballController && hitbox.ballController.playerNumber == ballController.playerNumber):
 		return;
 		
 	unfilteredBallsInside.erase(hitbox.ballController);
@@ -96,6 +97,8 @@ func UpdateFilteredBalls():
 		if(!ball.interactive):
 			ballsInsideThisRegion.erase(ball);
 		elif(filterOutInvulnerableBalls && ball.invulnStat.value > 0):
+			ballsInsideThisRegion.erase(ball);
+		elif(filterOutNonOwnedBalls && !ball.updatePhysics):
 			ballsInsideThisRegion.erase(ball);
 	
 	numBallsInside = ballsInsideThisRegion.size();

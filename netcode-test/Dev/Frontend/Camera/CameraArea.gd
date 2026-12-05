@@ -9,9 +9,9 @@ enum Shape{
 @export var shape : Shape = Shape.Box;
 
 @export var minHeightOffset : float = 0.0;
-@export var heightOffsetTransitionTime : float = 1.0;
+#@export var heightOffsetTransitionTime : float = 1.0;
 
-var currentHeightOffset : float = 0.0;
+#var currentHeightOffset : float = 0.0;
 
 func _ready() -> void:
 	#if(visible):
@@ -36,9 +36,9 @@ func PointInsideArea(point : Vector3) -> bool:
 	#print(min, ", ", max, ", ", point, ", ", inside);
 	return inside;
 
-func UpdateHeightOffset(delta: float, inside: bool):
-	var goal = 0;
-	if(inside):
-		goal = minHeightOffset;
-	currentHeightOffset = move_toward(currentHeightOffset, goal, (minHeightOffset/ heightOffsetTransitionTime) * delta);
-	pass;
+#func UpdateHeightOffset(delta: float, inside: bool):
+	#var goal = 0;
+	#if(inside):
+		#goal = minHeightOffset;
+	#currentHeightOffset = move_toward(currentHeightOffset, goal, (minHeightOffset/ heightOffsetTransitionTime) * delta);
+	#pass;

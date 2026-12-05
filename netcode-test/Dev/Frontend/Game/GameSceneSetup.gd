@@ -11,18 +11,23 @@ static var GSS : GameSceneSetup;
 @export var battleRoyaleRingStartRadius : float = 50.0;
 @export var ringPointsParent : Node3D;
 
+@export var healthCollectibleSpawnPointsParent : Node3D;
+
 @export var mapMax : Node3D;
 @export var mapMin : Node3D;
 
 
 var respawnPoints : Array[RespawnPoint];
 var ringPoints : Array[RingPoint];
+var healthCollectibleSpawnPoints : Array[CollectibleSpawnPoint];
+var availableCollectibleSpawnPoints : Array[CollectibleSpawnPoint];
 
 func _ready() -> void:
 	GSS = self;
 	spawnCircle.visible = false;
 	GatherRespawnPoints();
 	GatherRingPoints();
+	GatherHealthCollectibleSpawnPoints();
 
 func GatherRespawnPoints():
 	respawnPoints = [];
@@ -38,6 +43,14 @@ func GatherRingPoints():
 	for child in ringPointsParent.get_children():
 		if(child is RingPoint):
 			ringPoints.push_back(child as RingPoint);
+			
+func GatherHealthCollectibleSpawnPoints():
+	healthCollectibleSpawnPoints = [];
+	availableCollectibleSpawnPoints = [];
+	for child in healthCollectibleSpawnPointsParent.get_children():
+		if(child is CollectibleSpawnPoint):
+			healthCollectibleSpawnPoints.push_back(child as CollectibleSpawnPoint);
+			availableCollectibleSpawnPoints.push_back(child as CollectibleSpawnPoint);
 			
 func GetRandomRingPoint() -> RingPoint:
 	return ringPoints.pick_random();

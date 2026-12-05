@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://yo6rxndy4onq"]
+
+[ext_resource type="Script" uid="uid://ctid1uns144ma" path="res://Dev/Frontend/Collectible/CollectibleSpawnPoint.gd" id="1_xlfh8"]
+[ext_resource type="Texture2D" uid="uid://dbv1sm6g3s8tj" path="res://Art/Sprites/SPR_Heart_01.png" id="2_y57a3"]
+
+[node name="Collectible Spawn 01" type="Node3D" unique_id=2076473202]
+script = ExtResource("1_xlfh8")
+metadata/_custom_type_script = "uid://ctid1uns144ma"
+
+[node name="Collectible Icon" type="Sprite3D" parent="." unique_id=262171184]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+billboard = 1
+texture = ExtResource("2_y57a3")

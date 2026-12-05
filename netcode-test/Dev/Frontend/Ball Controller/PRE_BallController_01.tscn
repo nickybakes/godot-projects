@@ -319,10 +319,9 @@ radius = 0.6
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_84w8q")
-traits = ExtResource("2_1er7t")
-velocityZeroThreshold = 0.025
 visuals = NodePath("Ball Visuals")
 defaultPhysics = NodePath("Physics/BallPhysics")
+traits = ExtResource("2_1er7t")
 defaultState = NodePath("States/Roll")
 currentPhysicsStorage = NodePath("Current Storage/Current Physics")
 currentStateStorage = NodePath("Current Storage/Current State")
@@ -344,6 +343,7 @@ strikeCooldown = NodePath("Cooldowns/Strike Cooldown")
 deflectCooldown = NodePath("Cooldowns/Deflect Cooldown")
 grabCooldown = NodePath("Cooldowns/Grab Cooldown")
 statesParent = NodePath("States")
+velocityZeroThreshold = 0.025
 metadata/_custom_type_script = "uid://cmlx0uqgnib0r"
 
 [node name="CameraTarget" type="Node3D" parent="." unique_id=1656971311]
@@ -366,7 +366,7 @@ outlineMesh = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Visual Ro
 xrayMesh = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Visual Roller/Xray Mesh")
 chargeAimMesh = NodePath("Visual Spinner/Visual Pitcher/Charge Aim Mesh")
 blockMesh = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Visual Roller/Block Mesh")
-trailParticles = [NodePath("Node3D/Trail Particle"), NodePath("Node3D/Trail Particle 2")]
+trailParticles = [NodePath("Trail Visual/Trail Particle"), NodePath("Trail Visual/Trail Particle 2")]
 electricParticles = NodePath("Visual Spinner/Visual Pitcher/Visual Stretcher/Electric Particles")
 jukeParticles = NodePath("Juke Visual/Juke Particle")
 clashVisual = NodePath("Clash Visual")
@@ -589,9 +589,9 @@ trail_lifetime = 0.2
 process_material = ExtResource("17_v8ec3")
 draw_pass_1 = SubResource("RibbonTrailMesh_0mugg")
 
-[node name="Node3D" type="Node3D" parent="Ball Visuals" unique_id=1849122224]
+[node name="Trail Visual" type="Node3D" parent="Ball Visuals" unique_id=1849122224]
 
-[node name="Trail Particle" type="GPUParticles3D" parent="Ball Visuals/Node3D" unique_id=398507473]
+[node name="Trail Particle" type="GPUParticles3D" parent="Ball Visuals/Trail Visual" unique_id=398507473]
 layers = 4
 material_override = ExtResource("34_rsfep")
 transparency = 0.74
@@ -604,7 +604,7 @@ trail_lifetime = 0.25
 process_material = ExtResource("35_rsfep")
 draw_pass_1 = SubResource("RibbonTrailMesh_eo8bg")
 
-[node name="Trail Particle 2" type="GPUParticles3D" parent="Ball Visuals/Node3D" unique_id=544279377]
+[node name="Trail Particle 2" type="GPUParticles3D" parent="Ball Visuals/Trail Visual" unique_id=544279377]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 layers = 4
 material_override = ExtResource("34_rsfep")
@@ -906,6 +906,8 @@ script = ExtResource("12_g4d1v")
 startingPercent = 1.0
 maxValue = 35.0
 fillSpeed = 0.25
+overMaxValue = 45.0
+overMaxDecaySpeed = 0.6
 cooldownPerValueSpent = 8.0
 cooldownMax = 20.0
 metadata/_custom_type_script = "uid://bspbsgt6kyqhv"

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dvss6411d67np"]
 
 [ext_resource type="Script" uid="uid://dwjf48i5tqrx3" path="res://Dev/Frontend/Game/GameManager.gd" id="1_afbyq"]
+[ext_resource type="Script" uid="uid://ckmskxx1hqyhh" path="res://Dev/Frontend/Collectible/CollectibleManager.gd" id="2_dw35e"]
 [ext_resource type="FontFile" uid="uid://lgdr3l7q2pks" path="res://Art/Fonts/Montserrat-Black.ttf" id="2_o6qb5"]
 [ext_resource type="Script" uid="uid://dal6b4sn6707l" path="res://Dev/Frontend/UI/ResultsView.gd" id="3_dw35e"]
 [ext_resource type="Resource" uid="uid://dpwawajn4ovhe" path="res://Dev/Frontend/Customization/R_CursorCustomizationDirectory_01.tres" id="4_x3i67"]
@@ -25,7 +26,7 @@ shadow_size = 52
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(12, 12)
 
-[node name="GameManager" type="Node" unique_id=1593738528 node_paths=PackedStringArray("gameFinishedMessage", "resultsView")]
+[node name="GameManager" type="Node" unique_id=1593738528 node_paths=PackedStringArray("collectibleManager", "gameFinishedMessage", "resultsView")]
 script = ExtResource("1_afbyq")
 gameModeControllersDict = Dictionary[int, String]({
 0: "uid://ochytfucmwmu",
@@ -34,9 +35,16 @@ gameModeControllersDict = Dictionary[int, String]({
 3: "uid://cgdj7l5vxa3p",
 4: "uid://cgdj7l5vxa3p"
 })
+collectibleManager = NodePath("CollectibleManager")
 gameFinishedMessage = NodePath("UI/Game Finished Message")
 resultsView = NodePath("UI/Results View")
 metadata/_custom_type_script = "uid://dwjf48i5tqrx3"
+
+[node name="CollectibleManager" type="Node" parent="." unique_id=628420892]
+script = ExtResource("2_dw35e")
+collectiblePrefabUID = "uid://27ahbrovdb04"
+collectibleSpawnTime = 6
+metadata/_custom_type_script = "uid://ckmskxx1hqyhh"
 
 [node name="UI" type="Control" parent="." unique_id=208182385]
 layout_mode = 3

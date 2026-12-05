@@ -21,6 +21,7 @@
 [ext_resource type="Environment" uid="uid://dns6mdinsa4mq" path="res://Art/World/WE_WorldEnv_01.tres" id="15_gsuud"]
 [ext_resource type="Script" uid="uid://xq5gb72kdhcu" path="res://Dev/Frontend/Game/RespawnPoint.gd" id="15_p5jk2"]
 [ext_resource type="Script" uid="uid://b8ty3j0g6hpym" path="res://Dev/Frontend/Game/RingPoint.gd" id="16_ildox"]
+[ext_resource type="PackedScene" uid="uid://yo6rxndy4onq" path="res://Dev/Frontend/Collectible/Collectible Spawn Point.tscn" id="18_ildox"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_c5qv8"]
 top_radius = 1.0
@@ -59,12 +60,13 @@ data = PackedVector3Array(2.6476998, 0, -3.3372998, 0, 0, 8.6228, 0, 0, -3.33729
 script = ExtResource("1_0hxaj")
 metadata/_custom_type_script = "uid://cot4hd21yd7ka"
 
-[node name="GameSceneSetup" type="Node3D" parent="." unique_id=312988255 node_paths=PackedStringArray("spawnCircle", "respawnPointsParent", "ringPointsParent", "mapMax", "mapMin")]
+[node name="GameSceneSetup" type="Node3D" parent="." unique_id=312988255 node_paths=PackedStringArray("spawnCircle", "respawnPointsParent", "ringPointsParent", "healthCollectibleSpawnPointsParent", "mapMax", "mapMin")]
 script = ExtResource("4_8lxd5")
 spawnCircle = NodePath("../Spawn Circle")
 respawnPointsParent = NodePath("../Respawn Points")
 battleRoyaleRingStartRadius = 25.0
 ringPointsParent = NodePath("../Ring Points")
+healthCollectibleSpawnPointsParent = NodePath("../Health Collectible Spawn Points")
 mapMax = NodePath("../Map Max")
 mapMin = NodePath("../Map Min")
 metadata/_custom_type_script = "uid://lomqln3v0xvt"
@@ -146,6 +148,17 @@ transparency = 0.77
 cast_shadow = 0
 mesh = SubResource("BoxMesh_2ljgr")
 
+[node name="Camera Area 04" type="Node3D" parent="Camera Areas" unique_id=1478719338]
+transform = Transform3D(13.042, 0, 0, 0, 4.525754, 0, 0, 0, 22.337776, 0, 5.2733126, 3.2103157)
+script = ExtResource("8_vny3c")
+minHeightOffset = 2.0
+metadata/_custom_type_script = "uid://cwv5b666gse2q"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera Areas/Camera Area 04" unique_id=1158826302]
+transparency = 0.77
+cast_shadow = 0
+mesh = SubResource("BoxMesh_2ljgr")
+
 [node name="Map Center" type="Node3D" parent="." unique_id=1010154502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4109545, 0.32803583)
 
@@ -156,7 +169,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.865908, 14.362809, 8.38432
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.69, 0.638, -11.473)
 
 [node name="Cam Max" type="Node3D" parent="." unique_id=1585978797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.536, 50, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.536, 50, 3.205)
 
 [node name="Cam Min" type="Node3D" parent="." unique_id=1283171268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.758, 3.751, -9.31)
@@ -249,6 +262,26 @@ metadata/_custom_type_script = "uid://xq5gb72kdhcu"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33060932, 8.205985, -7.4127374)
 script = ExtResource("15_p5jk2")
 metadata/_custom_type_script = "uid://xq5gb72kdhcu"
+
+[node name="Health Collectible Spawn Points" type="Node3D" parent="." unique_id=122303162]
+
+[node name="Collectible Spawn 01" parent="Health Collectible Spawn Points" unique_id=2076473202 instance=ExtResource("18_ildox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.7150173, 1.9667778)
+
+[node name="Collectible Spawn 02" parent="Health Collectible Spawn Points" unique_id=1709082172 instance=ExtResource("18_ildox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4060845, 6.0223913, 1.9667778)
+
+[node name="Collectible Spawn 03" parent="Health Collectible Spawn Points" unique_id=1602748772 instance=ExtResource("18_ildox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.283246, 6.0223913, 1.9667778)
+
+[node name="Collectible Spawn 04" parent="Health Collectible Spawn Points" unique_id=1607971051 instance=ExtResource("18_ildox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.054049, -11.161888)
+
+[node name="Collectible Spawn 05" parent="Health Collectible Spawn Points" unique_id=815175015 instance=ExtResource("18_ildox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4060845, 8.361423, -11.161888)
+
+[node name="Collectible Spawn 06" parent="Health Collectible Spawn Points" unique_id=883833730 instance=ExtResource("18_ildox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.283246, 8.361423, -11.161888)
 
 [node name="Ring Points" type="Node3D" parent="." unique_id=1923481840]
 

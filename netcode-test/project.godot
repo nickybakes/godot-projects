@@ -154,7 +154,7 @@ fullscreentoggle={
 3d_physics/layer_3="Ball Hitbox"
 3d_physics/layer_4="Ball Hit Region"
 3d_physics/layer_5="Ember Surface"
-3d_physics/layer_6="Collectible Hitbox"
+3d_physics/layer_6="Collectible"
 
 [physics]
 

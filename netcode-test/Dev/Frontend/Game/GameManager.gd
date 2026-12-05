@@ -9,6 +9,8 @@ var balls : Dictionary[int, NetBall];
 
 @export var gameModeControllersDict : Dictionary[Enums.GameMode, String];
 
+@export var collectibleManager : CollectibleManager;
+
 var gameModeController : GameModeController;
 
 var gameTime : float;
@@ -36,6 +38,7 @@ func _ready() -> void:
 	gameFinishedMessage.visible = false;
 	resultsView.visible = false;
 	if(Network.currentLobby.isHost):
+		collectibleManager.SpawnInitialPool();
 		SpawnGameModeController();
 	else:
 		rpc_id(1, "RequestLogSync", Network.myId);
@@ -79,6 +82,7 @@ func RequestEndGame():
 	if(gameModeController):
 		GameNetManager.GameNet.netObjectManager.DestroyNetObject(gameModeController.id);
 	GameManager.Manager.DestroyAllGameMechanics();
+	GameManager.Manager.collectibleManager.DestroyAllCollectibles();
 	GameManager.Manager.DestroyAllBalls();
 	LobbyManager.Lobby.ReturnToLobby.rpc();
 	GameNetManager.GameNet.netSceneManager.SwitchScene(SceneManager.SCENE.LobbyScene);

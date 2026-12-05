@@ -39,7 +39,16 @@ static func NewGrabAttempt(activatorController : BallMCC, victimControllers : Ar
 	
 	return interaction;
 	pass;
+
+static func NewCollectAttempt(activatorController : BallMCC, collectible : Collectible) -> ICollectAttempt:
+	var interaction : ICollectAttempt = ICollectAttempt.new(NewBasic());
+	interaction.type = 'collectAttempt';
+	interaction.activator = activatorController.playerNumber;
+	interaction.collectible = collectible.id;
 	
+	return interaction;
+	pass;
+
 #static func NewClash(victims : Array[int]) -> IClash:
 	#var interaction = IClash.new(NewBasic());
 	#interaction.type = 'clash';
