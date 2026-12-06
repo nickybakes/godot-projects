@@ -69,7 +69,7 @@ func OnBallEnteredThis(area : Area3D):
 	
 	if(ballController && hitbox.ballController.playerNumber == ballController.playerNumber):
 		return;
-		
+	
 	unfilteredBallsInside.push_back(hitbox.ballController);
 	UpdateFilteredBalls();
 

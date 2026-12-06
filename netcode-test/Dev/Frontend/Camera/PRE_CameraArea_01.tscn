@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://nuhdor1eneuk"]
+
+[ext_resource type="Script" uid="uid://cwv5b666gse2q" path="res://Dev/Frontend/Camera/CameraArea.gd" id="1_fpion"]
+[ext_resource type="Material" uid="uid://f3yhsr6a4svv" path="res://Art/Materials/M_CameraArea_01.tres" id="2_jpo2w"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ljgr"]
+
+[node name="Camera Area 01" type="Node3D" unique_id=1513741236]
+script = ExtResource("1_fpion")
+minHeightOffset = 3.0
+metadata/_custom_type_script = "uid://cwv5b666gse2q"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1141348476]
+material_override = ExtResource("2_jpo2w")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_2ljgr")

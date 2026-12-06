@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://f3yhsr6a4svv"]
+
+[ext_resource type="Shader" uid="uid://d1kjpmg3ej4ff" path="res://Art/Shaders/S_DevArea_01.gdshader" id="1_iyq0f"]
+[ext_resource type="Texture2D" uid="uid://b7t6jedaj33qm" path="res://Art/Textures/T_CameraArea_01.png" id="2_iyq0f"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_iyq0f")
+shader_parameter/mainTexture = ExtResource("2_iyq0f")
+shader_parameter/color = Color(1, 0.64, 0.96399987, 1)
+shader_parameter/textureScale = 0.36
+shader_parameter/alpha = 0.85999998077728
+shader_parameter/bgColor = Color(1, 0.18, 0.8496666, 1)
+shader_parameter/bgAlpha = 0.06999999843536

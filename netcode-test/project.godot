@@ -190,6 +190,7 @@ fullscreentoggle={
 3d_physics/layer_4="Ball Hit Region"
 3d_physics/layer_5="Ember Surface"
 3d_physics/layer_6="Collectible"
+3d_physics/layer_7="Trigger"
 
 [physics]
 

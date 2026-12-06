@@ -4,7 +4,7 @@ render_mode unshaded;
 uniform sampler2D mainTexture : filter_linear_mipmap;
 uniform float emissive = 1.0;
 uniform vec3 color : source_color = vec3(1, 1, 1);
-uniform float alpha : hint_range(0.0, 1.0, .01) = .01;
+uniform float alpha : hint_range(0.0, 1.0, .01) = 1.0;
 
 void vertex() {
 	// Called for every vertex the material is visible on.
