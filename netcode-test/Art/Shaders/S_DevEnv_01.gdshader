@@ -32,7 +32,7 @@ void fragment() {
 	vec3 absNormal = abs(WORLD_NORMAL);
 	vec3 blendWeights = pow(absNormal, vec3(100.0));
 	blendWeights = normalize(blendWeights);
-	vec2 WORLD_UV = (blendWeights.x * WORLD_POS.yz) + (blendWeights.y * WORLD_POS.xz) + (blendWeights.z * WORLD_POS.xy);
+	vec2 WORLD_UV = (blendWeights.x * WORLD_POS.yz * vec2(1, -1)) + (blendWeights.y * WORLD_POS.xz) + (blendWeights.z * WORLD_POS.xy * vec2(1, -1));
 	
 	float sampledValue = texture(devTexture, WORLD_UV * textureScale).r;
 	vec3 adjustedColor = mix(COLOR.rgb, vec3(sampledValue), 1.0 - saturation) * brightness;

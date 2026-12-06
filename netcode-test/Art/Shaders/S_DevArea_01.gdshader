@@ -19,7 +19,7 @@ void fragment() {
 	vec3 absNormal = abs(WORLD_NORMAL);
 	vec3 blendWeights = pow(absNormal, vec3(100.0));
 	blendWeights = normalize(blendWeights);
-	vec2 WORLD_UV = (blendWeights.x * WORLD_POS.yz) + (blendWeights.y * WORLD_POS.xz) + (blendWeights.z * WORLD_POS.xy);
+	vec2 WORLD_UV = (blendWeights.x * WORLD_POS.zy * vec2(1, -1)) + (blendWeights.y * WORLD_POS.xz) + (blendWeights.z * WORLD_POS.xy * vec2(1, -1));
 	
 	vec4 sample = texture(mainTexture, WORLD_UV * textureScale);
 	
