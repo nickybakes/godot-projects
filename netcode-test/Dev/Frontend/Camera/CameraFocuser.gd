@@ -12,10 +12,9 @@ class_name CameraFocuser
 
 @export var radiusMultiplier : Vector3 = Vector3(1.0, 1.667, 1.0);
 
-@export var heightOffsetTransitionTime : float = 2.5;
-#
-#@export var minHeightOffsetForX : Curve;
-#@export var minHeightOffsetForZ : Curve;
+@export var finalPositionMultiplier : Vector3 = Vector3(1.0, 1.2, 1.0);
+
+@export var heightOffsetTransitionTime : Curve;
 
 @export var zoomSizeCurve : Curve;
 @export var heightOffsetByZoomCurve : Curve;
@@ -84,9 +83,6 @@ func _process(delta: float) -> void:
 	biasedCenter.x = clamp(biasedCenter.x, camMin.global_position.x, camMax.global_position.x);
 	biasedCenter.z = clamp(biasedCenter.z, camMin.global_position.z, camMax.global_position.z);
 	
-	#var normalizedX = (biasedCenter.x - camMin.global_position.x)/abs(camMin.global_position.x - camMax.global_position.x);
-	#var normalizedZ = (biasedCenter.z - camMin.global_position.z)/abs(camMin.global_position.z - camMax.global_position.z);
-	
 	var camMinHeight = camMin.global_position.y;
 	var newAreaHeightOffset : float = 0.0;
 	
@@ -94,15 +90,14 @@ func _process(delta: float) -> void:
 		if(area.PointInsideArea(biasedCenter)):
 			newAreaHeightOffset = area.minHeightOffset;
 			pass;
-		#area.UpdateHeightOffset(delta, area.PointInsideArea(biasedCenter));
-		#newAreaHeightOffset += area.currentHeightOffset;
 	
-	currentHeightOffset = move_toward(currentHeightOffset, newAreaHeightOffset, heightOffsetTransitionTime * delta);		
+	var diff = abs(newAreaHeightOffset - currentHeightOffset);
+	currentHeightOffset = move_toward(currentHeightOffset, newAreaHeightOffset, heightOffsetTransitionTime.sample(diff) * delta);		
 	camMinHeight += currentHeightOffset;
-	#var camMinHeight = camMin.global_position.y + minHeightOffsetForX.sample(normalizedX) + minHeightOffsetForZ.sample(normalizedZ);
 	biasedCenter.y = clamp(biasedCenter.y, camMinHeight, camMax.global_position.y);
 	
 	var finalPos = Vector3(biasedCenter.x, biasedCenter.y, biasedCenter.z);
+	finalPos *= finalPositionMultiplier;
 	var radiusPercentage = radius / mapRadius;
 	
 	var zoom = zoomSizeCurve.sample(radiusPercentage);
@@ -110,7 +105,6 @@ func _process(delta: float) -> void:
 	position.z = zoom;
 	var heightOffset = heightOffsetByZoomCurve.sample(radiusPercentage);
 	heightOffset = lerp(singleTargetHeightOffset, heightOffset, heightOffsetByTotalStrengthCurve.sample(totalStrength));
-	#heightOffset += boundsSize.z * depthHeightOffsetMultiplier;
 	finalPos.y += heightOffset;
 	
 	cameraRotation.position = lerp(cameraRotation.position, finalPos, .5);

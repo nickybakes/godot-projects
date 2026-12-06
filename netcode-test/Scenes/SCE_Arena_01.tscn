@@ -36,6 +36,11 @@ height = 0.2
 radial_segments = 32
 rings = 1
 
+[sub_resource type="Curve" id="Curve_3vinj"]
+_limits = [2.5, 12.0, 0.0, 8.0]
+_data = [Vector2(0, 3.359756), 0.0, 0.0, 0, 0, Vector2(4.9116282, 11.533483), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="Curve" id="Curve_2j8qv"]
 _limits = [-20.0, 37.43, 0.0, 1.0]
 _data = [Vector2(0, -5.189106), 0.0, 0.0, 0, 0, Vector2(0.1788793, -0.655159), 54.269005, 54.269005, 0, 0, Vector2(1, 20.252277), 0.0, 0.0, 0, 0]
@@ -106,7 +111,7 @@ mapMin = NodePath("../../../Map Min")
 camMax = NodePath("../../../Cam Max")
 camMin = NodePath("../../../Cam Min")
 radiusMultiplier = Vector3(1, 2, 1)
-heightOffsetTransitionTime = 3.5
+heightOffsetTransitionTime = SubResource("Curve_3vinj")
 zoomSizeCurve = SubResource("Curve_2j8qv")
 heightOffsetByZoomCurve = SubResource("Curve_pl38v")
 heightOffsetByTotalStrengthCurve = SubResource("Curve_dofbk")
@@ -122,31 +127,30 @@ current = true
 fov = 28.6
 
 [node name="Camera Areas" type="Node3D" parent="." unique_id=1805026643]
-visible = false
 
 [node name="Camera Area 01" parent="Camera Areas" unique_id=1513741236 instance=ExtResource("8_vbxp2")]
 transform = Transform3D(9.277893, 0, 0, 0, 7.588006, 0, 0, 0, 27.649, -13.842017, 3.544526, -1.38)
-minHeightOffset = 4.04
+minHeightOffset = 2.86
 
 [node name="Camera Area 02" parent="Camera Areas" unique_id=485022644 instance=ExtResource("8_vbxp2")]
 transform = Transform3D(9.277893, 0, 0, 0, 7.588006, 0, 0, 0, 27.649, 13.842, 3.545, -1.38)
-minHeightOffset = 4.04
+minHeightOffset = 2.86
 
 [node name="Camera Area 03" parent="Camera Areas" unique_id=1800498759 instance=ExtResource("8_vbxp2")]
 transform = Transform3D(18.52618, 0, 0, 0, 9.324, 0, 0, 0, 9.830614, 0, 3.545, -11.188192)
-minHeightOffset = 3.175
+minHeightOffset = 2.41
 
 [node name="Camera Area 04" parent="Camera Areas" unique_id=28523017 instance=ExtResource("8_vbxp2")]
 transform = Transform3D(19.36438, 0, 0, 0, 5.1648045, 0, 0, 0, 22.337776, 0, 4.9463406, 3.2103157)
-minHeightOffset = 2.5
+minHeightOffset = 2.635
 
 [node name="Camera Area 05" parent="Camera Areas" unique_id=749364767 instance=ExtResource("8_vbxp2")]
-transform = Transform3D(11.742883, 0, 0, 0, 7.588006, 0, 0, 0, 11.301364, 16.207863, 11.781597, -11.4345875)
-minHeightOffset = 9.0
+transform = Transform3D(11.742883, 0, 0, 0, 8.899866, 0, 0, 0, 11.301364, 16.207863, 11.781597, -11.4345875)
+minHeightOffset = 7.0
 
 [node name="Camera Area 06" parent="Camera Areas" unique_id=1110909960 instance=ExtResource("8_vbxp2")]
-transform = Transform3D(11.742883, 0, 0, 0, 7.588006, 0, 0, 0, 11.301364, -16.208, 11.782, -11.435)
-minHeightOffset = 9.0
+transform = Transform3D(11.742883, 0, 0, 0, 8.899866, 0, 0, 0, 11.301364, -16.208, 11.782, -11.435)
+minHeightOffset = 7.0
 
 [node name="Map Center" type="Node3D" parent="." unique_id=1010154502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4109545, -1.1970015)
