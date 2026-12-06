@@ -106,10 +106,10 @@ mapMin = NodePath("../../../Map Min")
 camMax = NodePath("../../../Cam Max")
 camMin = NodePath("../../../Cam Min")
 radiusMultiplier = Vector3(1, 2, 1)
+heightOffsetTransitionTime = 3.5
 zoomSizeCurve = SubResource("Curve_2j8qv")
 heightOffsetByZoomCurve = SubResource("Curve_pl38v")
 heightOffsetByTotalStrengthCurve = SubResource("Curve_dofbk")
-singleTargetHeightOffset = 2.007
 metadata/_custom_type_script = "uid://m3l5b2c2wr0k"
 
 [node name="Camera Shaker" type="Node3D" parent="CameraManager/Camera Rotation/Camera Focuser" unique_id=1471909736]
@@ -142,11 +142,11 @@ minHeightOffset = 2.5
 
 [node name="Camera Area 05" parent="Camera Areas" unique_id=749364767 instance=ExtResource("8_vbxp2")]
 transform = Transform3D(11.742883, 0, 0, 0, 7.588006, 0, 0, 0, 11.301364, 16.207863, 11.781597, -11.4345875)
-minHeightOffset = 6.0
+minHeightOffset = 9.0
 
 [node name="Camera Area 06" parent="Camera Areas" unique_id=1110909960 instance=ExtResource("8_vbxp2")]
 transform = Transform3D(11.742883, 0, 0, 0, 7.588006, 0, 0, 0, 11.301364, -16.208, 11.782, -11.435)
-minHeightOffset = 6.0
+minHeightOffset = 9.0
 
 [node name="Map Center" type="Node3D" parent="." unique_id=1010154502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4109545, -1.1970015)

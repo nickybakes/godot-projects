@@ -38,7 +38,7 @@ rings = 1
 
 [sub_resource type="Curve" id="Curve_2j8qv"]
 _limits = [-20.0, 37.43, 0.0, 1.0]
-_data = [Vector2(0, -5.189106), 0.0, 0.0, 0, 0, Vector2(0.1788793, -0.655159), 54.269005, 54.269005, 0, 0, Vector2(0.9978449, 17.782894), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, -4.1041946), 0.0, 0.0, 0, 0, Vector2(0.17715618, 1.5362511), 54.269005, 54.269005, 0, 0, Vector2(0.9978449, 17.782894), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_pl38v"]
@@ -108,10 +108,10 @@ mapMin = NodePath("../../../Map Min")
 camMax = NodePath("../../../Cam Max")
 camMin = NodePath("../../../Cam Min")
 radiusMultiplier = Vector3(1, 2, 1.635)
+heightOffsetTransitionTime = 3.5
 zoomSizeCurve = SubResource("Curve_2j8qv")
 heightOffsetByZoomCurve = SubResource("Curve_pl38v")
 heightOffsetByTotalStrengthCurve = SubResource("Curve_dofbk")
-singleTargetHeightOffset = 2.007
 metadata/_custom_type_script = "uid://m3l5b2c2wr0k"
 
 [node name="Camera Shaker" type="Node3D" parent="CameraManager/Camera Rotation/Camera Focuser" unique_id=1471909736]
@@ -144,11 +144,11 @@ minHeightOffset = 2.5
 
 [node name="Camera Area 05" parent="Camera Areas" unique_id=1353358488 instance=ExtResource("8_hobmr")]
 transform = Transform3D(11.742883, 0, 0, 0, 7.588006, 0, 0, 0, 11.301364, 15.103, 11.782, -11.435)
-minHeightOffset = 6.0
+minHeightOffset = 10.0
 
 [node name="Camera Area 06" parent="Camera Areas" unique_id=92916372 instance=ExtResource("8_hobmr")]
 transform = Transform3D(11.742883, 0, 0, 0, 7.588006, 0, 0, 0, 11.301364, -15.103, 11.782, -11.435)
-minHeightOffset = 6.0
+minHeightOffset = 10.0
 
 [node name="Map Center" type="Node3D" parent="." unique_id=1010154502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4109545, 0.32803583)
@@ -320,22 +320,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4060845, 8.086117, -12.9052
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.283246, 8.086117, -12.905243)
 
 [node name="Collectible Spawn 07" parent="Node3D/Health Collectible Spawn Points" unique_id=905402006 instance=ExtResource("19_r0l7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.12701, 10.57005, -13.200727)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.12701, 9.880008, -13.200728)
 
 [node name="Collectible Spawn 08" parent="Node3D/Health Collectible Spawn Points" unique_id=2012342028 instance=ExtResource("19_r0l7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.844109, 10.57005, -10.974438)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.844109, 9.880008, -10.974438)
 
 [node name="Collectible Spawn 09" parent="Node3D/Health Collectible Spawn Points" unique_id=1320238983 instance=ExtResource("19_r0l7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.153961, 10.57005, -11.070556)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.153961, 9.880008, -11.070556)
 
 [node name="Collectible Spawn 10" parent="Node3D/Health Collectible Spawn Points" unique_id=1399382679 instance=ExtResource("19_r0l7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.043983, 10.5342455, -11.382801)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.043983, 9.844203, -11.382801)
 
 [node name="Collectible Spawn 11" parent="Node3D/Health Collectible Spawn Points" unique_id=251571544 instance=ExtResource("19_r0l7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.817692, 10.5342455, -11.099899)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.817692, 9.844203, -11.099899)
 
 [node name="Collectible Spawn 12" parent="Node3D/Health Collectible Spawn Points" unique_id=870240408 instance=ExtResource("19_r0l7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.91381, 10.5342455, -13.409752)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.91381, 9.844203, -13.409752)
 
 [node name="Arena Mesh2" type="MeshInstance3D" parent="Node3D" unique_id=469498827]
 material_override = ExtResource("20_468y8")
