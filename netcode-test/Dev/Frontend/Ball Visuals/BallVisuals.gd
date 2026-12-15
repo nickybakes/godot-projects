@@ -86,8 +86,11 @@ var outlineBlockMaterial : ShaderMaterial;
 var xrayMaterial : ShaderMaterial;
 var chargeAimMaterial : ShaderMaterial;
 
+var colorIndex : int = 0;
+
 func Setup(playerNumber : int):
-	var color = ballCustomizationDirectory.ballColors[ballController.playerToken.customization.colorIndex];
+	colorIndex = ballController.playerToken.customization.colorIndex;
+	var color = ballCustomizationDirectory.ballColors[colorIndex];
 	ballMaterial = ballCustomizationDirectory.ballMaterialBasic.duplicate();
 	outlineMaterial = ballCustomizationDirectory.outlineMaterial;
 	outlineBlockMaterial = ballCustomizationDirectory.outlineBlockMaterial;
@@ -111,7 +114,7 @@ func Setup(playerNumber : int):
 	grabVictimHandMesh_l.material_override = ballMaterial.duplicate();
 	grabVictimHandMesh_r.material_override = grabVictimHandMesh_l.material_override;
 	
-	var electricColor = ballCustomizationDirectory.ballElectricColors[ballController.playerToken.customization.colorIndex];
+	var electricColor = ballCustomizationDirectory.ballElectricColors[colorIndex];
 	electricParticles.material_override = electricParticles.material_override.duplicate();
 	electricParticles.material_override.set_shader_parameter("color", electricColor);
 	
@@ -120,7 +123,7 @@ func Setup(playerNumber : int):
 	ringFireVisual.visible = true;
 	spotlightVisual.visible = true;
 	
-	var color2D = cursorCustomizationDirectory.cursorColors[ballController.playerToken.customization.colorIndex];
+	var color2D = cursorCustomizationDirectory.cursorColors[colorIndex];
 	
 	arrowColoredDecal.modulate = color2D;
 	
@@ -234,7 +237,7 @@ func StartGrabVictimVisual(_grabberPlayerNumber : int):
 	grabVictimVisual.visible = true;
 	grabberPlayerNumber = _grabberPlayerNumber;
 	var grabberPlayer = GameManager.Manager.balls[grabberPlayerNumber].ballController;
-	var color = ballCustomizationDirectory.ballColors[grabberPlayer.playerToken.customization.colorIndex];
+	var color = ballCustomizationDirectory.ballColors[grabberPlayer.visuals.colorIndex];
 	grabVictimHandMesh_l.material_override.set_shader_parameter("color", color);
 	grabVictimVisualTime = 0.0;
 	

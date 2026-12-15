@@ -9,6 +9,8 @@ var activatorElectric : float;
 
 var alreadyActivated : bool = false;
 
+var firstEvalDone : bool = false;
+
 var clashVictims : Array[int] = [];
 
 func _init(params : Dictionary) -> void:
@@ -68,6 +70,10 @@ func Evaluate():
 		if(GameManager.Manager.balls[victim].ballController.updatePhysics):
 			GameManager.Manager.balls[victim].ballController.clash = true;
 	
+	if(!firstEvalDone):
+		firstEvalDone = true;
+		PlayStrikeVFX();
+	
 	if(GetLifeTime() > InteractionManager.Manager.traits.strikeBuffer):
 		alreadyActivated = true;
 		
@@ -124,3 +130,13 @@ func Evaluate():
 			#print("total hit: ", totalHit);
 			activatorController.GetPhysics().BounceVerlocityLerpTraits(totalDirection.normalized(), activatorSpeed, activatorController.traits.strikeFailedBounceTraits, activatorController.traits.strikeSuccessBounceTraits, (totalHit as float)/(totalVictims as float));
 			activatorController.ForceSetState("strikeRecovery");
+
+func PlayStrikeVFX():
+	var activatorController = GameManager.Manager.balls[activator].ballController;
+	for i in victims.size():
+		var victimController = GameManager.Manager.balls[victims[i]].ballController;
+		if(victimController.invulnStat.value == 0 && !victimController.blocking && victimController.blockBuffer == 0):
+			var transform = Transform3D();
+			transform.origin = activatorController.global_position.lerp(victimController.global_position, 1.0);
+			VFXManager.Manager.Play('burst', transform, {'colorIndex': activatorController.visuals.colorIndex});
+	pass;

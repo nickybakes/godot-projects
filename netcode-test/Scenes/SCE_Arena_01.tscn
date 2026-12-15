@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://bsw5rk11juyn3" path="res://Dev/Frontend/UI/Hub.gd" id="9_2j8qv"]
 [ext_resource type="Material" uid="uid://dusafwqyxu7f8" path="res://Art/Materials/M_BoostPanel_01.tres" id="9_h3ruc"]
 [ext_resource type="PackedScene" uid="uid://dvss6411d67np" path="res://Dev/Frontend/Game/PRE_GameManager_01.tscn" id="12_vbxp2"]
+[ext_resource type="PackedScene" uid="uid://3ldxskqbv7e8" path="res://Dev/Frontend/VFX/PRE_VFXManager_01.tscn" id="13_spc8p"]
 [ext_resource type="Environment" uid="uid://dns6mdinsa4mq" path="res://Art/World/WE_WorldEnv_01.tres" id="15_gsuud"]
 [ext_resource type="Script" uid="uid://xq5gb72kdhcu" path="res://Dev/Frontend/Game/RespawnPoint.gd" id="15_p5jk2"]
 [ext_resource type="Script" uid="uid://b8ty3j0g6hpym" path="res://Dev/Frontend/Game/RingPoint.gd" id="16_ildox"]
@@ -195,6 +196,8 @@ alignment = 1
 script = ExtResource("9_2j8qv")
 hubElementPrefab = NodePath("../Ball Hub Element")
 hubProfile = ExtResource("7_4puxp")
+
+[node name="PRE_VFXManager_01" parent="." unique_id=946094486 instance=ExtResource("13_spc8p")]
 
 [node name="PRE_GameManager_01" parent="." unique_id=1593738528 instance=ExtResource("12_vbxp2")]
 

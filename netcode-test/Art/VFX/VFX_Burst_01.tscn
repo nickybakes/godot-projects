@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cxg5wgq3hea2g"]
+
+[ext_resource type="Script" uid="uid://cyum1j8y8tei0" path="res://Dev/Frontend/VFX/VisualEffect.gd" id="1_forlh"]
+[ext_resource type="Material" uid="uid://bqb7fkk2ysr06" path="res://Art/Materials/M_Burst_02.tres" id="2_forlh"]
+[ext_resource type="ArrayMesh" uid="uid://cqydaqp1wqthn" path="res://Art/Models/SM_Burst_01.glb" id="3_k3sbs"]
+
+[sub_resource type="Animation" id="Animation_spc8p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mesh:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dt4n5"]
+resource_name = "spawn"
+length = 0.36666667
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mesh:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.18333334, 0.26666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(2.961, 2.961, 2.961), Vector3(2.402, 2.402, 2.402), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tub6l"]
+_data = {
+&"RESET": SubResource("Animation_spc8p"),
+&"spawn": SubResource("Animation_dt4n5")
+}
+
+[node name="Burst VFX" type="Node3D" unique_id=697077317 node_paths=PackedStringArray("animationPlayers", "meshesToTint")]
+transform = Transform3D(0.9194353, -0.2808732, -0.27522483, 0.36024272, 0.8822437, 0.30310237, 0.15768206, -0.37783077, 0.9123487, 0, 0, 0)
+script = ExtResource("1_forlh")
+codename = "burst"
+animationPlayers = [NodePath("AnimationPlayer")]
+meshesToTint = [NodePath("Mesh")]
+colors = Array[Color]([Color(1, 0.120000005, 0.120000005, 1), Color(0.40573454, 0.5468708, 1.1755697, 1), Color(1, 0.9647059, 0.03529412, 1), Color(0, 0.7372549, 0.14509805, 1), Color(1.1998783, 0.4671587, 0, 1), Color(0.5877888, 0.091035336, 0.9189579, 1), Color(1, 0, 0.7019608, 1), Color(0.007843138, 0.79607844, 0.92156863, 1), Color(0.6694546, 0.27635923, 0, 1), Color(0.86, 0.86, 0.86, 1), Color(0.5132329, 0.5132329, 0.5132329, 1), Color(0.25, 0.25, 0.25, 1)])
+randomizeRotation = true
+metadata/_custom_type_script = "uid://cyum1j8y8tei0"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1505580560]
+material_override = ExtResource("2_forlh")
+cast_shadow = 0
+mesh = ExtResource("3_k3sbs")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1623095425]
+libraries/ = SubResource("AnimationLibrary_tub6l")

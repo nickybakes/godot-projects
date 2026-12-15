@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cei3r45kfrks"]
+
+[ext_resource type="Shader" uid="uid://b3tiuhnvpvec" path="res://Art/Shaders/S_Burst_01.gdshader" id="1_dmuwd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_dmuwd")
+shader_parameter/baseColor = Color(1, 1, 1, 1)
+shader_parameter/fresnelColor = Color(1, 0, 0.20784314, 1)
+shader_parameter/gradientColor = Color(1, 1, 0, 1)
+shader_parameter/emissive = 1.0
+shader_parameter/fresnelPower = 1.0
+shader_parameter/fresnelMultiply = 1.887
+shader_parameter/fresnelTransitionPower = 3.29
+shader_parameter/fresnelTransitionOffset = 0.206
+shader_parameter/gradientTransitionPower = 2.21
+shader_parameter/gradientTransitionOffset = 0.014

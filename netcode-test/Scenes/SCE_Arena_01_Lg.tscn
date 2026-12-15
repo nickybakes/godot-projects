@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bsw5rk11juyn3" path="res://Dev/Frontend/UI/Hub.gd" id="11_ordd2"]
 [ext_resource type="Resource" uid="uid://dxbmthys0ijbe" path="res://Dev/Frontend/UI/R_HubProfile_01.tres" id="12_gtyc7"]
 [ext_resource type="PackedScene" uid="uid://dvss6411d67np" path="res://Dev/Frontend/Game/PRE_GameManager_01.tscn" id="13_nxq20"]
+[ext_resource type="PackedScene" uid="uid://3ldxskqbv7e8" path="res://Dev/Frontend/VFX/PRE_VFXManager_01.tscn" id="13_oqk46"]
 [ext_resource type="Script" uid="uid://cyp11trxkh8nd" path="res://Dev/Frontend/Interaction/InteractionManager.gd" id="14_d3quy"]
 [ext_resource type="Resource" uid="uid://c30op58wvx74q" path="res://Dev/Frontend/Interaction/R_InteractionTraits_01.tres" id="15_645fh"]
 [ext_resource type="Environment" uid="uid://dns6mdinsa4mq" path="res://Art/World/WE_WorldEnv_01.tres" id="16_77hel"]
@@ -199,6 +200,8 @@ alignment = 1
 script = ExtResource("11_ordd2")
 hubElementPrefab = NodePath("../Ball Hub Element")
 hubProfile = ExtResource("12_gtyc7")
+
+[node name="PRE_VFXManager_01" parent="." unique_id=946094486 instance=ExtResource("13_oqk46")]
 
 [node name="PRE_GameManager_01" parent="." unique_id=1593738528 instance=ExtResource("13_nxq20")]
 
