@@ -54,7 +54,7 @@ func DoSpawnParams():
 func _process(delta: float) -> void:
 	if(isDummy):
 		ballController.position = lerp(ballController.position, position, .5);
-		ballController.velocity = lerp(ballController.velocity, velocity, .5);
+		ballController.velocity = velocity;
 		ballController.requestedMoveDirection = lerp(ballController.requestedMoveDirection, requestedMoveDirection, .5)
 		if(currentStateIndex != stateIndex):
 			currentStateIndex = stateIndex;
