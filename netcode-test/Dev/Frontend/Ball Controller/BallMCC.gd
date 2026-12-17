@@ -33,6 +33,7 @@ class_name BallMCC
 @export var deflectCooldown : Cooldown;
 @export var grabCooldown : Cooldown;
 @export var slamCooldown : Cooldown;
+@export var stickyBounceCooldown : Cooldown;
 
 var interactive : bool = true;
 

@@ -18,6 +18,11 @@ func StartStatePhysics(params : Dictionary = {}):
 	mcc.invulnStat.Add(1.0);
 	mcc.strikeCooldown.Restart();
 	mcc.deflectCooldown.Restart();
+	mcc.stickyBounceCooldown.Restart();
+	
+func ExitStatePhysics():
+	super();
+	mcc.stickyBounceCooldown.Restart();
 	
 func ProcessPhysics(delta : float):
 	super(delta);

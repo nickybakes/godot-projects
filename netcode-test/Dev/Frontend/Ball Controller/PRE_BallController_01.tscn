@@ -325,7 +325,7 @@ size = Vector2(0.602, 1.266)
 [sub_resource type="SphereShape3D" id="SphereShape3D_mf80y"]
 radius = 0.6
 
-[node name="PRE_BallController_01" type="CharacterBody3D" unique_id=2124224045 node_paths=PackedStringArray("visuals", "defaultPhysics", "defaultState", "currentPhysicsStorage", "currentStateStorage", "staminaStat", "healthStat", "electricStat", "invulnStat", "hitbox", "deflectRegion", "strikeRegion", "grabRegion", "slamRegion", "autoAimRegion", "jumpCooldown", "chargeCooldown", "blockCooldown", "removeBlockCooldown", "strikeCooldown", "deflectCooldown", "grabCooldown", "slamCooldown", "statesParent")]
+[node name="PRE_BallController_01" type="CharacterBody3D" unique_id=2124224045 node_paths=PackedStringArray("visuals", "defaultPhysics", "defaultState", "currentPhysicsStorage", "currentStateStorage", "staminaStat", "healthStat", "electricStat", "invulnStat", "hitbox", "deflectRegion", "strikeRegion", "grabRegion", "slamRegion", "autoAimRegion", "jumpCooldown", "chargeCooldown", "blockCooldown", "removeBlockCooldown", "strikeCooldown", "deflectCooldown", "grabCooldown", "slamCooldown", "stickyBounceCooldown", "statesParent")]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_84w8q")
@@ -353,6 +353,7 @@ strikeCooldown = NodePath("Cooldowns/Strike Cooldown")
 deflectCooldown = NodePath("Cooldowns/Deflect Cooldown")
 grabCooldown = NodePath("Cooldowns/Grab Cooldown")
 slamCooldown = NodePath("Cooldowns/Slam Cooldown")
+stickyBounceCooldown = NodePath("Cooldowns/Sticky Bounce Cooldown")
 statesParent = NodePath("States")
 velocityZeroThreshold = 0.025
 metadata/_custom_type_script = "uid://cmlx0uqgnib0r"
@@ -730,16 +731,19 @@ transform = Transform3D(0.5165771, 0, 0.8562409, 0, 1, 0, -0.8562409, 0, 0.51657
 visible = false
 
 [node name="Grab Hand L Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual/Grab Hand L" unique_id=1027882142]
+layers = 2
 material_override = ExtResource("2_i0e7p")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
 
 [node name="Grab Hand L Xray Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual/Grab Hand L" unique_id=1747165742]
+layers = 2
 material_override = ExtResource("8_m53x3")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
 
 [node name="Outline" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual/Grab Hand L" unique_id=1812907719]
+layers = 2
 material_override = ExtResource("13_vktj5")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
@@ -749,16 +753,19 @@ transform = Transform3D(-0.6507743, 5.6892496e-08, -0.75927126, 8.742278e-08, 1,
 visible = false
 
 [node name="Grab Hand R Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual/Grab Hand R" unique_id=555342478]
+layers = 2
 material_override = ExtResource("2_i0e7p")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
 
 [node name="Grab Hand R Xray Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual/Grab Hand R" unique_id=55385150]
+layers = 2
 material_override = ExtResource("8_m53x3")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
 
 [node name="Outline" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Ball Grab Region/Grab Visual/Grab Hand R" unique_id=2037750356]
+layers = 2
 material_override = ExtResource("13_vktj5")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
@@ -822,11 +829,13 @@ mesh = ExtResource("13_n4m0h")
 transform = Transform3D(-1.0036472, 0, 0.61674654, 0, 1.178, 0, -0.61674654, 0, -1.0036472, -0.5009865, 2.7595507e-07, 0.829439)
 
 [node name="Grab Hand Victim L Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Visual Stretcher/Grab Hand Victim Visual/Grab Hand Victim L" unique_id=1511229655]
+layers = 2
 material_override = ExtResource("2_i0e7p")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
 
 [node name="Outline" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Visual Stretcher/Grab Hand Victim Visual/Grab Hand Victim L" unique_id=1320546552]
+layers = 2
 material_override = ExtResource("13_vktj5")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
@@ -835,11 +844,13 @@ mesh = ExtResource("12_c74sw")
 transform = Transform3D(1.0295112, -1.5545189e-07, -0.57253003, 1.7787306e-07, 1.178, -7.274037e-15, -0.57253003, 8.644967e-08, -1.0295112, 0.5676737, 0, 0.75491804)
 
 [node name="Grab Hand Victim R Mesh" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Visual Stretcher/Grab Hand Victim Visual/Grab Hand Victim R" unique_id=1920655904]
+layers = 2
 material_override = ExtResource("2_i0e7p")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
 
 [node name="Outline" type="MeshInstance3D" parent="Ball Visuals/Visual Spinner/Visual Pitcher/Visual Stretcher/Grab Hand Victim Visual/Grab Hand Victim R" unique_id=1032381743]
+layers = 2
 material_override = ExtResource("13_vktj5")
 cast_shadow = 0
 mesh = ExtResource("12_c74sw")
@@ -979,12 +990,17 @@ script = ExtResource("14_s4hg4")
 cooldownTime = 3.0
 metadata/_custom_type_script = "uid://nlxsi446gre7"
 
+[node name="Sticky Bounce Cooldown" type="Node" parent="Cooldowns" unique_id=1957218228]
+script = ExtResource("14_s4hg4")
+cooldownTime = 1.179
+metadata/_custom_type_script = "uid://nlxsi446gre7"
+
 [node name="States" type="Node" parent="." unique_id=1727491952]
 
 [node name="Roll" type="Node" parent="States" unique_id=1070377533 node_paths=PackedStringArray("transitions")]
 script = ExtResource("12_84w8q")
 codeName = "roll"
-transitions = [NodePath("../../Transitions/Movement/Charge Transition"), NodePath("../../Transitions/Movement/Jump Transition"), NodePath("../../Transitions/Movement/Block Start Transition"), NodePath("../../Transitions/Combat/Grab Attempt Start Transition"), NodePath("../../Transitions/Combat/Strike Attempt Transition"), NodePath("../../Transitions/Movement/Deflect Start Transition"), NodePath("../../Transitions/Knocked Out Transition"), NodePath("../../Transitions/Movement/Slam Start Transition")]
+transitions = [NodePath("../../Transitions/Movement/Charge Transition"), NodePath("../../Transitions/Movement/Jump Transition"), NodePath("../../Transitions/Movement/Block Start Transition"), NodePath("../../Transitions/Combat/Grab Attempt Start Transition"), NodePath("../../Transitions/Combat/Strike Attempt Transition"), NodePath("../../Transitions/Movement/Deflect Start Transition"), NodePath("../../Transitions/Knocked Out Transition"), NodePath("../../Transitions/Movement/Sticky Bounce Start Transition")]
 metadata/_custom_type_script = "uid://decpb0lh7o7qx"
 
 [node name="Jump" type="Node" parent="States" unique_id=547728586 node_paths=PackedStringArray("transitions")]
@@ -1005,10 +1021,10 @@ codeName = "launch"
 transitions = [NodePath("../../Transitions/Movement/Roll Transition")]
 metadata/_custom_type_script = "uid://bya8tt6ubw05d"
 
-[node name="Basic Bounce" type="Node" parent="States" unique_id=72472889 node_paths=PackedStringArray("transitions")]
+[node name="Sticky Bounce" type="Node" parent="States" unique_id=72472889 node_paths=PackedStringArray("transitions")]
 script = ExtResource("19_s4hg4")
-codeName = "basicBounce"
-transitions = [NodePath("../../Transitions/Movement/Roll Transition")]
+codeName = "stickyBounce"
+transitions = [NodePath("../../Transitions/Movement/Sticky Bounce End Transition")]
 metadata/_custom_type_script = "uid://b3ldpufefysau"
 
 [node name="Slam" type="Node" parent="States" unique_id=581017979 node_paths=PackedStringArray("transitions")]
@@ -1185,12 +1201,6 @@ stateTransitionTo = NodePath("../../../States/Deflect")
 rules = [NodePath("../../../Generic Rules/Is Deflect Rule"), NodePath("../../../Cooldown Rules/Deflect Cooled Down")]
 metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
-[node name="Basic Bounce Start Transition" type="Node" parent="Transitions/Movement" unique_id=1784409794 node_paths=PackedStringArray("stateTransitionTo", "rules")]
-script = ExtResource("12_nefp1")
-stateTransitionTo = NodePath("../../../States/Deflect")
-rules = [NodePath("../../../Generic Rules/Is Basic Bounce Rule")]
-metadata/_custom_type_script = "uid://bao3317lfi3tc"
-
 [node name="Slam Start Transition" type="Node" parent="Transitions/Movement" unique_id=1427067989 node_paths=PackedStringArray("stateTransitionTo", "rules")]
 script = ExtResource("12_nefp1")
 stateTransitionTo = NodePath("../../../States/Slam")
@@ -1201,6 +1211,18 @@ metadata/_custom_type_script = "uid://bao3317lfi3tc"
 script = ExtResource("12_nefp1")
 stateTransitionTo = NodePath("../../../States/Roll")
 rules = [NodePath("../../../Generic Rules/Is Slam Done Time Rule")]
+metadata/_custom_type_script = "uid://bao3317lfi3tc"
+
+[node name="Sticky Bounce Start Transition" type="Node" parent="Transitions/Movement" unique_id=1784409794 node_paths=PackedStringArray("stateTransitionTo", "rules")]
+script = ExtResource("12_nefp1")
+stateTransitionTo = NodePath("../../../States/Sticky Bounce")
+rules = [NodePath("../../../Generic Rules/Is Sticky Bounce Rule"), NodePath("../../../Generic Rules/Is Not Blocking"), NodePath("../../../Cooldown Rules/Sticky Bounce Cooled Down")]
+metadata/_custom_type_script = "uid://bao3317lfi3tc"
+
+[node name="Sticky Bounce End Transition" type="Node" parent="Transitions/Movement" unique_id=542389074 node_paths=PackedStringArray("stateTransitionTo", "rules")]
+script = ExtResource("12_nefp1")
+stateTransitionTo = NodePath("../../../States/Roll")
+rules = [NodePath("../../../Generic Rules/Is Sticky Bounce Done Time Rule")]
 metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
 [node name="Combat" type="Node" parent="Transitions" unique_id=802108804]
@@ -1282,7 +1304,7 @@ metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
 [node name="Grab Success End Transition" type="Node" parent="Transitions/Combat" unique_id=416284296 node_paths=PackedStringArray("stateTransitionTo", "rules")]
 script = ExtResource("12_nefp1")
-stateTransitionTo = NodePath("../../../States/Slam")
+stateTransitionTo = NodePath("../../../States/GrabRecovery")
 rules = [NodePath("../../../Combat Rules/Grab Min Time Rule"), NodePath("../../../Generic Rules/On Floor Rule")]
 metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
@@ -1372,10 +1394,11 @@ node = NodePath("../../Current Storage/Current Physics")
 property = "isDeflect"
 metadata/_custom_type_script = "uid://buyurpcnosj5a"
 
-[node name="Is Basic Bounce Rule" type="Node" parent="Generic Rules" unique_id=939296463 node_paths=PackedStringArray("node")]
+[node name="Is Not Blocking" type="Node" parent="Generic Rules" unique_id=1633609907 node_paths=PackedStringArray("node")]
 script = ExtResource("33_5bk1e")
-node = NodePath("../../Current Storage/Current Physics")
-property = "isBasicBounce"
+node = NodePath("../..")
+property = "blocking"
+invert = true
 metadata/_custom_type_script = "uid://buyurpcnosj5a"
 
 [node name="Is Slam Rule" type="Node" parent="Generic Rules" unique_id=1748882080 node_paths=PackedStringArray("node")]
@@ -1391,6 +1414,21 @@ property = "timeInState"
 comparisonType = 1
 traitProperty = "slamTime"
 metadata/_custom_type_script = "uid://dulfhx4ftd06"
+
+[node name="Is Sticky Bounce Rule" type="Node" parent="Generic Rules" unique_id=939296463 node_paths=PackedStringArray("node")]
+script = ExtResource("33_5bk1e")
+node = NodePath("../../Current Storage/Current Physics")
+property = "isStickyBounce"
+metadata/_custom_type_script = "uid://buyurpcnosj5a"
+
+[node name="Is Sticky Bounce Done Time Rule" type="Node" parent="Generic Rules" unique_id=1942539411 node_paths=PackedStringArray("node", "node2")]
+script = ExtResource("35_o2kvp")
+node = NodePath("../../Current Storage/Current State")
+property = "timeInState"
+comparisonType = 1
+node2 = NodePath("../../States/Sticky Bounce")
+property2 = "bounceTimeLimit"
+metadata/_custom_type_script = "uid://iw8oc28ys4uf"
 
 [node name="Is Strike Attempt Rule" type="Node" parent="Generic Rules" unique_id=381531913 node_paths=PackedStringArray("node")]
 script = ExtResource("33_5bk1e")
@@ -1585,6 +1623,11 @@ metadata/_custom_type_script = "uid://cer4nd24f3oe8"
 [node name="Slam Cooled Down" type="Node" parent="Cooldown Rules" unique_id=272648439 node_paths=PackedStringArray("cooldown")]
 script = ExtResource("23_thta1")
 cooldown = NodePath("../../Cooldowns/Slam Cooldown")
+metadata/_custom_type_script = "uid://cer4nd24f3oe8"
+
+[node name="Sticky Bounce Cooled Down" type="Node" parent="Cooldown Rules" unique_id=1451556144 node_paths=PackedStringArray("cooldown")]
+script = ExtResource("23_thta1")
+cooldown = NodePath("../../Cooldowns/Sticky Bounce Cooldown")
 metadata/_custom_type_script = "uid://cer4nd24f3oe8"
 
 [node name="Input Rules" type="Node" parent="." unique_id=1738338588]

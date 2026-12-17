@@ -9,6 +9,7 @@ func StartStatePhysics(params : Dictionary = {}):
 	super(params);
 	mcc.GetPhysics().canBasicBounce = true;
 	mcc.GetPhysics().isSlam = false;
+	mcc.GetPhysics().isStickyBounce = false;
 	mcc.GetPhysics().isBasicBounce = false;
 	pass;
 

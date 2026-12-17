@@ -13,6 +13,7 @@ func StartStatePhysics(params : Dictionary = {}):
 	subState = SubState.new([mcc.traits.slamCheckDelay, mcc.traits.slamCheckDuration]);
 	mcc.GetPhysics().canBasicBounce = false;
 	mcc.GetPhysics().isSlam = false;
+	mcc.GetPhysics().isStickyBounce = false;
 	mcc.velocity = mcc.GetPhysics().slamVelocity;
 	slamScale = mcc.slamRegion.ScaleRegion(mcc.GetPhysics().slamSpeed, mcc.electricStat.value);
 	mcc.deflectCooldown.Restart();

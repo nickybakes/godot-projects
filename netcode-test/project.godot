@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Netcode Test"
+config/name="Competitive Ball Tournament"
 run/main_scene="uid://cqemrtackwhnb"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"

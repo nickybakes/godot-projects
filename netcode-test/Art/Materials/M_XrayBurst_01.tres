@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c64mhh1n48da4"]
+
+[ext_resource type="Shader" uid="uid://dxdiyx5ekscea" path="res://Art/Shaders/S_Xray_01.gdshader" id="1_2blff"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2blff")
+shader_parameter/color = Color(1, 0.2, 0, 1)
+shader_parameter/brightness = 0.76999998278896
+shader_parameter/fresnelPower = 1.197
+shader_parameter/fresnelMultiply = 0.929
+shader_parameter/emissive = 1.73
+shader_parameter/textureScale = Vector2(1, 1)
+shader_parameter/textureScroll = Vector2(0, 0)
+shader_parameter/textureRotation = 0.0

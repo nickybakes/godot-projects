@@ -35,6 +35,8 @@ class_name BallTraits
 @export_category("Bounce")
 @export_range(0.0, 1.0, .01) var basicBounceMinDotProduct : float = .8;
 @export var basicBounceRequiredMinSpeed : float = 4;
+@export var stickyBounceRequiredMinSpeed : float = 10;
+@export var basicBounceStickTimeForSpeed : Curve;
 @export var basicBounceTraits : BallBounceTraits;
 
 @export_category("Slam")
@@ -132,7 +134,7 @@ class_name BallTraits
 @export var grabAimPowerOverTime : Curve;
 @export var grabSuccessDeceleration : float = 10.0;
 @export var grabAimingTime : float;
-@export_range(-1, 1, .01) var grabDirectionMaxY : float = 0;
+@export_range(-1, 0, .01) var grabDirectionMaxY : float = 0;
 @export var grabMinTime : float;
 @export var grabSuccessBounce : BallBounceTraits;
 @export var grabSuccessMaxTimeFailsafe : float = 5.0;

@@ -10,6 +10,9 @@ func StartStateVisuals(params : Dictionary = {}):
 		mcc.visuals.ballHubElement.trackerLine.alphaMultiply = mcc.visuals.profile.trackerLineGrabAlphaMultiply;
 		CameraManager.CM.shaker.Shake(mcc.visuals.profile.grabCameraShake);
 
+func ExitStatePhysics():
+	super();
+	mcc.stickyBounceCooldown.Restart();
 
 func StartStatePhysics(params : Dictionary = {}):
 	super(params);
@@ -17,6 +20,7 @@ func StartStatePhysics(params : Dictionary = {}):
 		velocity = params['velocity'];
 	velocitySet = false;
 	mcc.deflectCooldown.Restart();
+	mcc.stickyBounceCooldown.Restart();
 
 
 func ProcessPhysics(delta : float):

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyum1j8y8tei0" path="res://Dev/Frontend/VFX/VisualEffect.gd" id="1_forlh"]
 [ext_resource type="Material" uid="uid://bqb7fkk2ysr06" path="res://Art/Materials/M_Burst_02.tres" id="2_forlh"]
 [ext_resource type="ArrayMesh" uid="uid://cqydaqp1wqthn" path="res://Art/Models/SM_Burst_01.glb" id="3_k3sbs"]
+[ext_resource type="Material" uid="uid://c64mhh1n48da4" path="res://Art/Materials/M_XrayBurst_01.tres" id="4_p4ocu"]
 
 [sub_resource type="Animation" id="Animation_spc8p"]
 length = 0.001
@@ -47,7 +48,7 @@ transform = Transform3D(0.9194353, -0.2808732, -0.27522483, 0.36024272, 0.882243
 script = ExtResource("1_forlh")
 codename = "burst"
 animationPlayers = [NodePath("AnimationPlayer")]
-meshesToTint = [NodePath("Mesh")]
+meshesToTint = [NodePath("Mesh"), NodePath("Mesh/Xray Mesh")]
 colors = Array[Color]([Color(1, 0.120000005, 0.120000005, 1), Color(0.19577962, 0.3754076, 1.1755697, 1), Color(1, 0.9647059, 0.03529412, 1), Color(0, 0.7372549, 0.14509805, 1), Color(1.1998783, 0.4671587, 0, 1), Color(0.5877888, 0.091035336, 0.9189579, 1), Color(1, 0, 0.7019608, 1), Color(0.007843138, 0.79607844, 0.92156863, 1), Color(0.6694546, 0.27635923, 0, 1), Color(0.86, 0.86, 0.86, 1), Color(0.5132329, 0.5132329, 0.5132329, 1), Color(0.25, 0.25, 0.25, 1)])
 randomizeRotation = true
 metadata/_custom_type_script = "uid://cyum1j8y8tei0"
@@ -55,6 +56,13 @@ metadata/_custom_type_script = "uid://cyum1j8y8tei0"
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1505580560]
 layers = 4
 material_override = ExtResource("2_forlh")
+cast_shadow = 0
+mesh = ExtResource("3_k3sbs")
+
+[node name="Xray Mesh" type="MeshInstance3D" parent="Mesh" unique_id=321964623]
+transform = Transform3D(1.0000001, -7.450581e-09, 0, -2.2351742e-08, 1.0000001, -2.9802322e-08, -1.4901161e-08, 2.9802322e-08, 1, 0, 0, 0)
+layers = 4
+material_override = ExtResource("4_p4ocu")
 cast_shadow = 0
 mesh = ExtResource("3_k3sbs")
 

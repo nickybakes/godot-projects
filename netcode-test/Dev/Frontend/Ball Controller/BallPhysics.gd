@@ -17,10 +17,13 @@ var isDeflect : bool;
 var isStrikeAttempt : bool;
 
 var canBasicBounce : bool = true;
+var basicBounceSpeed : float;
 
 var isBasicBounce : bool;
+var isStickyBounce : bool;
 var isSlam : bool;
 
+var basicBounceNormal : Vector3;
 var basicBounceVelocity : Vector3;
 var slamVelocity : Vector3;
 var slamPosition : Vector3;
@@ -34,6 +37,7 @@ var timeSinceBasicBounce : float = 5.0;
 func MoveAndCollide(delta : float):
 	isBasicBounce = false;
 	isSlam = false;
+	isStickyBounce = false;
 	var collided = mcc.move_and_slide();
 	onFloor = false;
 	if(collided):
@@ -66,6 +70,10 @@ func MoveAndCollide(delta : float):
 				pass;
 				
 			if(canBasicBounce && collisionDotProduct > mcc.traits.basicBounceMinDotProduct && mcc.currentSpeed >= mcc.traits.basicBounceRequiredMinSpeed):
+				basicBounceSpeed = mcc.currentSpeed;
+				if(mcc.currentSpeed > mcc.traits.stickyBounceRequiredMinSpeed):
+					isStickyBounce = true;
+				basicBounceNormal = currentSurfaceNormal;
 				if(mcc.blocking):
 					BounceVelocity(collisionReflection, mcc.currentSpeed, mcc.traits.basicBounceWhileBlockingTraits);
 				else:

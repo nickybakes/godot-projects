@@ -13,6 +13,7 @@ func StartStatePhysics(params : Dictionary = {}):
 	mcc.GetPhysics().isStrikeAttempt = false;
 	mcc.GetPhysics().isDeflect = false;
 	mcc.GetPhysics().isSlam = false;
+	mcc.GetPhysics().isStickyBounce = false;
 	mcc.slamCooldown.Restart();
 
 	activatorSpeed = mcc.currentSpeed;
@@ -38,6 +39,7 @@ func ExitStatePhysics():
 	mcc.GetPhysics().isStrikeAttempt = false;
 	mcc.GetPhysics().isDeflect = false;
 	mcc.GetPhysics().isSlam = false;
+	mcc.GetPhysics().isStickyBounce = false;
 	mcc.clash = false;
 
 func ProcessPhysics(delta : float):
