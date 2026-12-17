@@ -8,6 +8,7 @@ class_name NetBall
 @export var requestedMoveDirection : Vector3;
 @export var stateIndex : int;
 @export var stamina : float;
+@export var staminaCooldown : float;
 @export var health : float;
 @export var electric : float;
 @export var invuln : float;
@@ -65,6 +66,10 @@ func _process(delta: float) -> void:
 			ballController.staminaStat.value = 0;
 		ballController.staminaStat.CalcPercent();
 		
+		ballController.staminaStat.cooldown = lerp(ballController.staminaStat.cooldown, staminaCooldown, .5);
+		if(is_zero_approx(staminaCooldown)):
+			ballController.staminaStat.cooldown = 0;
+		
 		ballController.healthStat.value = lerp(ballController.healthStat.value, health, .5);
 		if(is_zero_approx(health)):
 			ballController.healthStat.value = 0;
@@ -99,6 +104,7 @@ func _process(delta: float) -> void:
 		requestedMoveDirection = ballController.requestedMoveDirection;
 		stateIndex = ballController.currentState.stateIndex;
 		stamina = ballController.staminaStat.value;
+		staminaCooldown = ballController.staminaStat.cooldown;
 		health = ballController.healthStat.value;
 		electric = ballController.electricStat.value;
 		invuln = ballController.invulnStat.value;
