@@ -15,6 +15,7 @@ func StartState(params : Dictionary = {}):
 	currentDirection = Vector3.UP;
 
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
 	mcc.deflectCooldown.Restart();
 	
 	

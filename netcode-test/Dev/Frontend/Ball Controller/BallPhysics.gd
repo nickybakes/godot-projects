@@ -11,13 +11,29 @@ var collision : KinematicCollision3D;
 var currentSurfaceNormal := Vector3.UP;
 var collisionDotProduct : float;
 var collisionReflection : Vector3;
+var collisionPosition : Vector3;
 
 var isDeflect : bool;
 var isStrikeAttempt : bool;
 
+var canBasicBounce : bool = true;
+
+var isBasicBounce : bool;
+var isSlam : bool;
+
+var basicBounceVelocity : Vector3;
+var slamVelocity : Vector3;
+var slamPosition : Vector3;
+var slamRotation : Vector3;
+var slamNormal : Vector3;
+var slamReflection : Vector3;
+var slamSpeed : float;
+
 var timeSinceBasicBounce : float = 5.0;
 
 func MoveAndCollide(delta : float):
+	isBasicBounce = false;
+	isSlam = false;
 	var collided = mcc.move_and_slide();
 	onFloor = false;
 	if(collided):
@@ -30,14 +46,26 @@ func MoveAndCollide(delta : float):
 					
 		mcc.slamRegion.rotation.z = -collision.get_normal().x * MAX_ANGLE;
 		mcc.slamRegion.rotation.x = collision.get_normal().z * MAX_ANGLE;
+		slamRotation = mcc.slamRegion.rotation;
 		
-		var isBasicBounce = false;
 		if(collision.get_normal() != currentSurfaceNormal || !onSurface):
 			currentSurfaceNormal = collision.get_normal();
 			collisionDotProduct = abs(mcc.currentDirection.dot(collision.get_normal()));
 			collisionReflection = mcc.currentDirection.bounce(collision.get_normal());
+			collisionPosition = collision.get_position(0);
 			
-			if(collisionDotProduct > mcc.traits.basicBounceMinDotProduct && mcc.currentSpeed >= mcc.traits.basicBounceRequiredMinSpeed):
+			if(collisionDotProduct > mcc.traits.slamMinDotProduct && mcc.currentSpeed >= mcc.traits.slamRequiredMinSpeed):
+				timeSinceBasicBounce = 0.0;
+				mcc.autoAimCooldown = 0;
+				isSlam = true;
+				slamVelocity = mcc.velocity;
+				slamPosition = collisionPosition;
+				slamNormal = currentSurfaceNormal;
+				slamReflection = collisionReflection;
+				slamSpeed = mcc.currentSpeed;
+				pass;
+				
+			if(canBasicBounce && collisionDotProduct > mcc.traits.basicBounceMinDotProduct && mcc.currentSpeed >= mcc.traits.basicBounceRequiredMinSpeed):
 				if(mcc.blocking):
 					BounceVelocity(collisionReflection, mcc.currentSpeed, mcc.traits.basicBounceWhileBlockingTraits);
 				else:
@@ -46,7 +74,7 @@ func MoveAndCollide(delta : float):
 				mcc.autoAimCooldown = 0;
 				isBasicBounce = true;
 		
-		if(!isBasicBounce):
+		if(!isBasicBounce && !isSlam):
 			mcc.velocity = mcc.velocity.slide(collision.get_normal());
 	
 	onSurface = collided;

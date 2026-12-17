@@ -23,6 +23,28 @@ static func NewStrikeAttempt(activatorController : BallMCC, victimControllers : 
 	return interaction;
 	pass;
 	
+static func NewSlamAttempt(activatorController : BallMCC, victimControllers : Array[BallMCC], slamScale : float) -> ISlamAttempt:
+	var victimNumbers : Array[int] = [];
+	var directionsFromVictims : Array[Vector3] = [];
+	
+	for victim in victimControllers:
+		victimNumbers.push_back(victim.playerNumber);
+		directionsFromVictims.push_back((activatorController.global_position - victim.global_position).normalized())
+		
+	var interaction : ISlamAttempt = ISlamAttempt.new(NewBasic());
+	interaction.type = 'slamAttempt';
+	interaction.activator = activatorController.playerNumber;
+	interaction.victims = victimNumbers;
+	interaction.directionsFromVictims = directionsFromVictims;
+	interaction.slamPosition = activatorController.GetPhysics().slamPosition;
+	interaction.slamRotation = activatorController.GetPhysics().slamRotation;
+	interaction.slamSpeed = activatorController.GetPhysics().slamSpeed;
+	interaction.slamScale = slamScale;
+	interaction.activatorElectric = activatorController.electricStat.value;
+	
+	return interaction;
+	pass;
+	
 static func NewGrabAttempt(activatorController : BallMCC, victimControllers : Array[BallMCC], _angleOffset : float) -> IGrabAttempt:
 	var victimNumbers : Array[int] = [];
 	
@@ -48,10 +70,3 @@ static func NewCollectAttempt(activatorController : BallMCC, collectible : Colle
 	
 	return interaction;
 	pass;
-
-#static func NewClash(victims : Array[int]) -> IClash:
-	#var interaction = IClash.new(NewBasic());
-	#interaction.type = 'clash';
-	#interaction.victims = victims;
-	#return interaction;
-	#pass;

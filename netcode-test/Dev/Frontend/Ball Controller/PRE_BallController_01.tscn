@@ -73,14 +73,24 @@
 [ext_resource type="Script" uid="uid://fxck7cgoc485" path="res://Dev/Frontend/Camera/CameraTarget.gd" id="51_ej7s1"]
 [ext_resource type="Script" uid="uid://e5fkm584otsk" path="res://Dev/Frontend/Ball Controller/Ball States/Respawning.gd" id="51_jfqt6"]
 [ext_resource type="Script" uid="uid://bcsddxwbxg3o6" path="res://Dev/Frontend/Ball Controller/Ball States/Eliminated.gd" id="52_snpo1"]
+[ext_resource type="Script" uid="uid://but4kn87rlklk" path="res://Dev/Frontend/Ball Controller/Ball States/Slam.gd" id="53_qm613"]
+
+[sub_resource type="Curve" id="Curve_aujs4"]
+_limits = [1.0, 5.0, 20.0, 40.0]
+_data = [Vector2(20, 1), 0.0, 0.0, 0, 0, Vector2(40, 1.7586207), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_q2lm3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qm6jm"]
 height = 0.76220703
-radius = 2.0
+radius = 1.75
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_etr8x"]
-top_radius = 2.0
-bottom_radius = 2.0
+top_radius = 1.75
+bottom_radius = 1.75
 height = 0.762
 
 [sub_resource type="FontVariation" id="FontVariation_icfwc"]
@@ -315,7 +325,7 @@ size = Vector2(0.602, 1.266)
 [sub_resource type="SphereShape3D" id="SphereShape3D_mf80y"]
 radius = 0.6
 
-[node name="PRE_BallController_01" type="CharacterBody3D" unique_id=2124224045 node_paths=PackedStringArray("visuals", "defaultPhysics", "defaultState", "currentPhysicsStorage", "currentStateStorage", "staminaStat", "healthStat", "electricStat", "invulnStat", "hitbox", "deflectRegion", "strikeRegion", "grabRegion", "slamRegion", "autoAimRegion", "jumpCooldown", "chargeCooldown", "blockCooldown", "removeBlockCooldown", "strikeCooldown", "deflectCooldown", "grabCooldown", "statesParent")]
+[node name="PRE_BallController_01" type="CharacterBody3D" unique_id=2124224045 node_paths=PackedStringArray("visuals", "defaultPhysics", "defaultState", "currentPhysicsStorage", "currentStateStorage", "staminaStat", "healthStat", "electricStat", "invulnStat", "hitbox", "deflectRegion", "strikeRegion", "grabRegion", "slamRegion", "autoAimRegion", "jumpCooldown", "chargeCooldown", "blockCooldown", "removeBlockCooldown", "strikeCooldown", "deflectCooldown", "grabCooldown", "slamCooldown", "statesParent")]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_84w8q")
@@ -342,6 +352,7 @@ removeBlockCooldown = NodePath("Cooldowns/Remove Block Cooldown")
 strikeCooldown = NodePath("Cooldowns/Strike Cooldown")
 deflectCooldown = NodePath("Cooldowns/Deflect Cooldown")
 grabCooldown = NodePath("Cooldowns/Grab Cooldown")
+slamCooldown = NodePath("Cooldowns/Slam Cooldown")
 statesParent = NodePath("States")
 velocityZeroThreshold = 0.025
 metadata/_custom_type_script = "uid://cmlx0uqgnib0r"
@@ -418,6 +429,8 @@ collision_mask = 4
 script = ExtResource("17_xnpby")
 ballController = NodePath("../..")
 filterOutInvulnerableBalls = true
+speedScale = SubResource("Curve_aujs4")
+electricScale = SubResource("Curve_q2lm3")
 metadata/_custom_type_script = "uid://bajnp1ma0ic1l"
 
 [node name="Shape" type="CollisionShape3D" parent="Ball Visuals/Ball Slam Region" unique_id=1400098278]
@@ -961,12 +974,17 @@ script = ExtResource("14_s4hg4")
 cooldownTime = 0.934
 metadata/_custom_type_script = "uid://nlxsi446gre7"
 
+[node name="Slam Cooldown" type="Node" parent="Cooldowns" unique_id=1482808918]
+script = ExtResource("14_s4hg4")
+cooldownTime = 3.0
+metadata/_custom_type_script = "uid://nlxsi446gre7"
+
 [node name="States" type="Node" parent="." unique_id=1727491952]
 
 [node name="Roll" type="Node" parent="States" unique_id=1070377533 node_paths=PackedStringArray("transitions")]
 script = ExtResource("12_84w8q")
 codeName = "roll"
-transitions = [NodePath("../../Transitions/Movement/Charge Transition"), NodePath("../../Transitions/Movement/Jump Transition"), NodePath("../../Transitions/Movement/Block Start Transition"), NodePath("../../Transitions/Combat/Grab Attempt Start Transition"), NodePath("../../Transitions/Combat/Strike Attempt Transition"), NodePath("../../Transitions/Movement/Deflect Start Transition"), NodePath("../../Transitions/Knocked Out Transition")]
+transitions = [NodePath("../../Transitions/Movement/Charge Transition"), NodePath("../../Transitions/Movement/Jump Transition"), NodePath("../../Transitions/Movement/Block Start Transition"), NodePath("../../Transitions/Combat/Grab Attempt Start Transition"), NodePath("../../Transitions/Combat/Strike Attempt Transition"), NodePath("../../Transitions/Movement/Deflect Start Transition"), NodePath("../../Transitions/Knocked Out Transition"), NodePath("../../Transitions/Movement/Slam Start Transition")]
 metadata/_custom_type_script = "uid://decpb0lh7o7qx"
 
 [node name="Jump" type="Node" parent="States" unique_id=547728586 node_paths=PackedStringArray("transitions")]
@@ -987,10 +1005,17 @@ codeName = "launch"
 transitions = [NodePath("../../Transitions/Movement/Roll Transition")]
 metadata/_custom_type_script = "uid://bya8tt6ubw05d"
 
-[node name="Bounce" type="Node" parent="States" unique_id=915088411]
+[node name="Basic Bounce" type="Node" parent="States" unique_id=72472889 node_paths=PackedStringArray("transitions")]
 script = ExtResource("19_s4hg4")
-codeName = "bounce"
+codeName = "basicBounce"
+transitions = [NodePath("../../Transitions/Movement/Roll Transition")]
 metadata/_custom_type_script = "uid://b3ldpufefysau"
+
+[node name="Slam" type="Node" parent="States" unique_id=581017979 node_paths=PackedStringArray("transitions")]
+script = ExtResource("53_qm613")
+codeName = "slam"
+transitions = [NodePath("../../Transitions/Movement/Slam End Transition")]
+metadata/_custom_type_script = "uid://but4kn87rlklk"
 
 [node name="Block" type="Node" parent="States" unique_id=396913574 node_paths=PackedStringArray("transitions")]
 script = ExtResource("22_g6j7v")
@@ -1119,7 +1144,7 @@ metadata/_custom_type_script = "uid://dulfhx4ftd06"
 [node name="Charge Transition" type="Node" parent="Transitions/Movement" unique_id=1540785255 node_paths=PackedStringArray("stateTransitionTo", "rules")]
 script = ExtResource("12_nefp1")
 stateTransitionTo = NodePath("../../../States/Charge")
-rules = [NodePath("../../../Input Rules/Charge Pressed This Frame"), NodePath("../../../Generic Rules/Has Stamina"), NodePath("../../../Cooldown Rules/Charge Cooled Down")]
+rules = [NodePath("../../../Input Rules/Charge Pressed Buffered"), NodePath("../../../Generic Rules/Has Stamina"), NodePath("../../../Cooldown Rules/Charge Cooled Down")]
 metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
 [node name="Launch Transition" type="Node" parent="Transitions/Movement" unique_id=379377229 node_paths=PackedStringArray("stateTransitionTo", "rules")]
@@ -1158,6 +1183,24 @@ metadata/_custom_type_script = "uid://bao3317lfi3tc"
 script = ExtResource("12_nefp1")
 stateTransitionTo = NodePath("../../../States/Deflect")
 rules = [NodePath("../../../Generic Rules/Is Deflect Rule"), NodePath("../../../Cooldown Rules/Deflect Cooled Down")]
+metadata/_custom_type_script = "uid://bao3317lfi3tc"
+
+[node name="Basic Bounce Start Transition" type="Node" parent="Transitions/Movement" unique_id=1784409794 node_paths=PackedStringArray("stateTransitionTo", "rules")]
+script = ExtResource("12_nefp1")
+stateTransitionTo = NodePath("../../../States/Deflect")
+rules = [NodePath("../../../Generic Rules/Is Basic Bounce Rule")]
+metadata/_custom_type_script = "uid://bao3317lfi3tc"
+
+[node name="Slam Start Transition" type="Node" parent="Transitions/Movement" unique_id=1427067989 node_paths=PackedStringArray("stateTransitionTo", "rules")]
+script = ExtResource("12_nefp1")
+stateTransitionTo = NodePath("../../../States/Slam")
+rules = [NodePath("../../../Generic Rules/Is Slam Rule"), NodePath("../../../Cooldown Rules/Slam Cooled Down"), NodePath("../../../Combat Rules/No Invuln Rule")]
+metadata/_custom_type_script = "uid://bao3317lfi3tc"
+
+[node name="Slam End Transition" type="Node" parent="Transitions/Movement" unique_id=1114562597 node_paths=PackedStringArray("stateTransitionTo", "rules")]
+script = ExtResource("12_nefp1")
+stateTransitionTo = NodePath("../../../States/Roll")
+rules = [NodePath("../../../Generic Rules/Is Slam Done Time Rule")]
 metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
 [node name="Combat" type="Node" parent="Transitions" unique_id=802108804]
@@ -1222,7 +1265,7 @@ metadata/_custom_type_script = "uid://bao3317lfi3tc"
 [node name="Grab Attempt Start Transition" type="Node" parent="Transitions/Combat" unique_id=1802028327 node_paths=PackedStringArray("stateTransitionTo", "rules")]
 script = ExtResource("12_nefp1")
 stateTransitionTo = NodePath("../../../States/GrabAttempt")
-rules = [NodePath("../../../Input Rules/Grab Pressed This Frame"), NodePath("../../../Cooldown Rules/Grab Cooled Down"), NodePath("../../../Combat Rules/No Invuln Rule")]
+rules = [NodePath("../../../Input Rules/Grab Pressed Buffered"), NodePath("../../../Cooldown Rules/Grab Cooled Down"), NodePath("../../../Generic Rules/Has Stamina"), NodePath("../../../Combat Rules/No Invuln Rule")]
 metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
 [node name="Grab Attempt End Transition" type="Node" parent="Transitions/Combat" unique_id=1484076203 node_paths=PackedStringArray("stateTransitionTo", "rules")]
@@ -1239,7 +1282,7 @@ metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
 [node name="Grab Success End Transition" type="Node" parent="Transitions/Combat" unique_id=416284296 node_paths=PackedStringArray("stateTransitionTo", "rules")]
 script = ExtResource("12_nefp1")
-stateTransitionTo = NodePath("../../../States/GrabRecovery")
+stateTransitionTo = NodePath("../../../States/Slam")
 rules = [NodePath("../../../Combat Rules/Grab Min Time Rule"), NodePath("../../../Generic Rules/On Floor Rule")]
 metadata/_custom_type_script = "uid://bao3317lfi3tc"
 
@@ -1328,6 +1371,26 @@ script = ExtResource("33_5bk1e")
 node = NodePath("../../Current Storage/Current Physics")
 property = "isDeflect"
 metadata/_custom_type_script = "uid://buyurpcnosj5a"
+
+[node name="Is Basic Bounce Rule" type="Node" parent="Generic Rules" unique_id=939296463 node_paths=PackedStringArray("node")]
+script = ExtResource("33_5bk1e")
+node = NodePath("../../Current Storage/Current Physics")
+property = "isBasicBounce"
+metadata/_custom_type_script = "uid://buyurpcnosj5a"
+
+[node name="Is Slam Rule" type="Node" parent="Generic Rules" unique_id=1748882080 node_paths=PackedStringArray("node")]
+script = ExtResource("33_5bk1e")
+node = NodePath("../../Current Storage/Current Physics")
+property = "isSlam"
+metadata/_custom_type_script = "uid://buyurpcnosj5a"
+
+[node name="Is Slam Done Time Rule" type="Node" parent="Generic Rules" unique_id=1063434896 node_paths=PackedStringArray("node")]
+script = ExtResource("15_ahjyt")
+node = NodePath("../../Current Storage/Current State")
+property = "timeInState"
+comparisonType = 1
+traitProperty = "slamTime"
+metadata/_custom_type_script = "uid://dulfhx4ftd06"
 
 [node name="Is Strike Attempt Rule" type="Node" parent="Generic Rules" unique_id=381531913 node_paths=PackedStringArray("node")]
 script = ExtResource("33_5bk1e")
@@ -1519,6 +1582,11 @@ script = ExtResource("23_thta1")
 cooldown = NodePath("../../Cooldowns/Grab Cooldown")
 metadata/_custom_type_script = "uid://cer4nd24f3oe8"
 
+[node name="Slam Cooled Down" type="Node" parent="Cooldown Rules" unique_id=272648439 node_paths=PackedStringArray("cooldown")]
+script = ExtResource("23_thta1")
+cooldown = NodePath("../../Cooldowns/Slam Cooldown")
+metadata/_custom_type_script = "uid://cer4nd24f3oe8"
+
 [node name="Input Rules" type="Node" parent="." unique_id=1738338588]
 
 [node name="Jump Pressed Buffered" type="Node" parent="Input Rules" unique_id=109286253]
@@ -1532,10 +1600,9 @@ action = 1
 inputType = 5
 metadata/_custom_type_script = "uid://b2jd3djd45lf3"
 
-[node name="Charge Pressed This Frame" type="Node" parent="Input Rules" unique_id=403396158]
+[node name="Charge Pressed Buffered" type="Node" parent="Input Rules" unique_id=403396158]
 script = ExtResource("13_ilenv")
 action = 4
-inputType = 1
 metadata/_custom_type_script = "uid://b2jd3djd45lf3"
 
 [node name="Charge Released" type="Node" parent="Input Rules" unique_id=882457808]
@@ -1556,10 +1623,9 @@ action = 5
 inputType = 5
 metadata/_custom_type_script = "uid://b2jd3djd45lf3"
 
-[node name="Grab Pressed This Frame" type="Node" parent="Input Rules" unique_id=1809835340]
+[node name="Grab Pressed Buffered" type="Node" parent="Input Rules" unique_id=1809835340]
 script = ExtResource("13_ilenv")
 action = 7
-inputType = 1
 metadata/_custom_type_script = "uid://b2jd3djd45lf3"
 
 [connection signal="area_entered" from="Ball Visuals/Ball Slam Region" to="Ball Visuals/Ball Slam Region" method="OnBallEnteredThis"]

@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_gg46r")
+slamBuffer = 0.05
 metadata/_custom_type_script = "uid://brvfht4htuxbl"

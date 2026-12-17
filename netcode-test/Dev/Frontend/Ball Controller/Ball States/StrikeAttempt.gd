@@ -5,11 +5,15 @@ var victims : Array[BallMCC];
 var activatorSpeed : float;
 
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
+
 	mcc.deflectCooldown.Restart();
 	mcc.autoAimCooldown = 0;
 
 	mcc.GetPhysics().isStrikeAttempt = false;
 	mcc.GetPhysics().isDeflect = false;
+	mcc.GetPhysics().isSlam = false;
+	mcc.slamCooldown.Restart();
 
 	activatorSpeed = mcc.currentSpeed;
 	
@@ -30,8 +34,10 @@ func ExitStatePhysics():
 	exitPhysicsParams.set('victims', victims);
 	exitPhysicsParams.set('activatorSpeed', activatorSpeed);
 	mcc.strikeCooldown.Restart();
+	mcc.slamCooldown.Restart();
 	mcc.GetPhysics().isStrikeAttempt = false;
 	mcc.GetPhysics().isDeflect = false;
+	mcc.GetPhysics().isSlam = false;
 	mcc.clash = false;
 
 func ProcessPhysics(delta : float):

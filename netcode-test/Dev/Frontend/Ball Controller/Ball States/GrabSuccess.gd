@@ -32,11 +32,13 @@ func StartStatePhysics(params : Dictionary = {}):
 func ExitStatePhysics():
 	super();
 	mcc.grabCooldown.Restart();
+	mcc.slamCooldown.Restart();
 	mcc.autoAimCooldown = 0;
 	var bounceDirection = currentDirection;
 	bounceDirection.y *= -1.0;
 	mcc.GetPhysics().BounceVelocity(bounceDirection, currentSpeed, mcc.traits.grabSuccessBounce);
 	exitPhysicsParams['velocity'] = mcc.velocity;
+	mcc.slamIgnore = mcc.grabVictims;
 	
 func ExitStateVisuals():
 	super();
@@ -78,6 +80,8 @@ func ProcessPhysics(delta : float):
 	for victim in mcc.grabVictims:
 		if(victim.currentState is GrabVictim && victim.grabParent == mcc):
 			noVictimsGrabbed = false;
+		else:
+			mcc.slamIgnore.erase(victim);
 	
 	var speed = mcc.traits.grabVerticalSpeedOverTime.sample(timeInState);
 	var aimPower = mcc.traits.grabAimPowerOverTime.sample(timeInState);
@@ -89,5 +93,13 @@ func ProcessPhysics(delta : float):
 	if(!mcc.GetPhysics().onSurface):
 		currentDirection = mcc.currentDirection;
 		currentSpeed = mcc.currentSpeed;
+		
+	if(timeInState > mcc.traits.grabMinTime && mcc.GetPhysics().onFloor):
+		var phys = mcc.GetPhysics();
+		phys.slamReflection = phys.collisionReflection;
+		phys.slamPosition = phys.collisionPosition;
+		phys.slamSpeed = mcc.currentSpeed;
+		phys.slamVelocity = mcc.velocity;
+
 	
 	mcc.GetPhysics().MoveAndCollide(delta);

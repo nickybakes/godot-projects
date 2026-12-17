@@ -141,6 +141,7 @@ func Setup(playerNumber : int):
 	StopGrabVictimVisual(grabberPlayerNumber);
 	StopRingFireVisual();
 	StopSpotlightVisual();
+	StopSlamVisual();
 	HideMessages();
 	
 func RollBall(currentSpeed : float, delta : float):
@@ -174,6 +175,18 @@ func ChargeStretchBall(t : float):
 	stretcher.scale.x = lerp(1.0, profile.minThinCharge, t);
 	stretcher.scale.y = lerp(1.0, profile.minThinCharge, t);
 	stretcher.position.z = lerp(0.0, profile.maxOffsetCharge, t);
+	
+func StartSlamVisual():
+	stretcher.scale.y = profile.slamVerticalSquash;
+	stretcher.scale.z = profile.slamHorizontalStretch;
+	stretcher.scale.x = profile.slamHorizontalStretch;	
+	stretcher.position.y = profile.slamVerticalOffset;	
+	
+func StopSlamVisual():
+	stretcher.scale.y = 1.0;
+	stretcher.scale.z = 1.0;
+	stretcher.scale.x = 1.0;
+	stretcher.position.y = 0;
 	
 func SoarStretchBall(currentSpeed : float, delta : float):
 	stretcher.scale.z = clamp(stretcher.scale.z, 1.0, profile.maxStretch);

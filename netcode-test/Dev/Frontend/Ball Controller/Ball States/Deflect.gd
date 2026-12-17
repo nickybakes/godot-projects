@@ -2,6 +2,7 @@ extends BallState
 class_name Deflect
 
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
 	mcc.GetPhysics().isDeflect = false;
 	mcc.autoAimCooldown = 0;
 	

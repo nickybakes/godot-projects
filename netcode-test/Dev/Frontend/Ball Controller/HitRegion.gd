@@ -23,10 +23,10 @@ func _ready() -> void:
 	ballsInsideThisRegion = [];
 	numBallsInside = 0;
 	
-func ScaleRegion(speed : float, electric : float):
+func ScaleRegion(speed : float, electric : float) -> float:
 	var newScale = speedScale.sample(speed) * electricScale.sample(electric);
 	scale = Vector3.ONE * newScale;
-	pass;
+	return newScale;
 	
 func GetOrderedBalls(maxNumberOfBalls : int):
 	pass;

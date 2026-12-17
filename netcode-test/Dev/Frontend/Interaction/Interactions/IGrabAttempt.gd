@@ -9,6 +9,7 @@ var angleOffset : float;
 
 var alreadyActivated : bool = false;
 var outPrioritied : bool = false;
+var slammed : bool = false;
 var striker : int = -1;
 
 var firstEvalDone : bool = false;
@@ -54,7 +55,7 @@ func Evaluate():
 		if(GameManager.Manager.balls[victim].ballController.updatePhysics):
 			GameManager.Manager.balls[victim].ballController.clash = true;
 			
-	if(outPrioritied):
+	if(outPrioritied || slammed):
 		GameManager.Manager.balls[activator].ballController.clash = false;
 		
 	if(!firstEvalDone):
@@ -74,7 +75,7 @@ func Evaluate():
 					pass;
 			return;
 			
-		if(outPrioritied):
+		if(outPrioritied || slammed):
 			return;
 		
 		var activatorController = GameManager.Manager.balls[activator].ballController;
@@ -112,7 +113,7 @@ func Evaluate():
 			activatorController.ForceSetState("grabSuccess");
 
 func StartGrabVictimVisual():
-	if(clashVictims.size() > 0 || outPrioritied):
+	if(clashVictims.size() > 0 || outPrioritied || slammed):
 		return;
 	for i in victims.size():
 		var victimController = GameManager.Manager.balls[victims[i]].ballController;

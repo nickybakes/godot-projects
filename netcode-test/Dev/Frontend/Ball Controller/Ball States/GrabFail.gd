@@ -1,8 +1,5 @@
 extends BallState
 class_name GrabFail
-
-func StartStatePhysics(params : Dictionary = {}):
-	pass;
 	
 func ExitStatePhysics():
 	mcc.grabCooldown.Restart();

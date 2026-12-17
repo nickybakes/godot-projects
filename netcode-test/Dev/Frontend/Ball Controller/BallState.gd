@@ -4,6 +4,13 @@ var mcc : BallMCC;
 
 func GetMCC() -> BallMCC:
 	return mcc;
+	
+func StartStatePhysics(params : Dictionary = {}):
+	super(params);
+	mcc.GetPhysics().canBasicBounce = true;
+	mcc.GetPhysics().isSlam = false;
+	mcc.GetPhysics().isBasicBounce = false;
+	pass;
 
 func ProcessPhysics(delta : float):
 	mcc.staminaStat.Process(delta);

@@ -10,6 +10,7 @@ func StartStateVisuals(params : Dictionary = {}):
 	mcc.visuals.StopStrikeVisual();
 	
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
 	staminaSpent = 0;
 
 func ExitStateVisuals():

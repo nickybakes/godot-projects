@@ -13,6 +13,9 @@
 [ext_resource type="Resource" uid="uid://bksr6i433l3er" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Juke.tres" id="8_37wd0"]
 [ext_resource type="Resource" uid="uid://byxlk58ch56k7" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Strike Success.tres" id="8_pnx74"]
 [ext_resource type="Resource" uid="uid://bt1byfh6780lb" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Strike Victim.tres" id="9_37wd0"]
+[ext_resource type="Resource" uid="uid://cquhu6vovigpj" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Slam Blocker.tres" id="10_rgkh4"]
+[ext_resource type="Resource" uid="uid://dmube60cy20mv" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Slam.tres" id="11_sv2ep"]
+[ext_resource type="Resource" uid="uid://tfp626drfspj" path="res://Dev/Frontend/Ball Controller/Ball Bounce Traits/Slam Victim.tres" id="12_klbrp"]
 
 [sub_resource type="Curve" id="Curve_c74sw"]
 _limits = [0.0, 1.0, 0.0, 5.0]
@@ -21,7 +24,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_qrgwy"]
 _limits = [0.0, 7.0, 0.0, 40.0]
-_data = [Vector2(13.221289, 0), 0.0, 1.1526304, 0, 0, Vector2(17.739872, 2.9166665), 0.2256112, 0.2256112, 0, 0, Vector2(40, 5.3), 0.0, 0.0, 0, 0]
+_data = [Vector2(13.221289, 0), 0.0, 1.1526304, 0, 0, Vector2(17.622377, 2.2931037), 0.22921605, 0.22921605, 0, 0, Vector2(40, 4.4655175), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_pqr02"]
@@ -68,6 +71,17 @@ jumpStaminaCooldownThreshold = 0.0
 jumpStaminaCooldownMultiplier = 2.5
 basicBounceMinDotProduct = 0.85
 basicBounceTraits = ExtResource("1_iceax")
+slamMinDotProduct = 0.82
+slamRequiredMinSpeed = 25.0
+slamTime = 0.25
+slamCheckDelay = 0.05
+slamCheckDuration = 0.05
+slamBounceTraits = ExtResource("11_sv2ep")
+baseSlamDamage = 2.75
+slamDamageSpeedScalar = 0.055
+slamDamageElectricMultScalar = 0.591
+slamVictimBounceTraits = ExtResource("12_klbrp")
+slamBlockerBounceTraits = ExtResource("10_rgkh4")
 chargeDeceleration = 10.0
 chargeMinStaminaCost = 0.5
 minLaunchSpeed = 17.875

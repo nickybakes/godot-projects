@@ -8,6 +8,7 @@ func ExitStateVisuals():
 	mcc.visuals.StopBlockVisual();
 	
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
 	mcc.removeBlockCooldown.Restart();
 	mcc.blocking = true;
 	pass;

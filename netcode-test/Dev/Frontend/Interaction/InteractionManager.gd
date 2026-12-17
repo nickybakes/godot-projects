@@ -82,6 +82,8 @@ func ParseNewInteraction(params : Dictionary) -> Interaction:
 			interaction = IGrabAttempt.new(params);
 		'collectAttempt':
 			interaction = ICollectAttempt.new(params);
+		'slamAttempt':
+			interaction = ISlamAttempt.new(params);
 	
 	return interaction;
 

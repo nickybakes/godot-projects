@@ -48,11 +48,12 @@ script = ExtResource("1_forlh")
 codename = "burst"
 animationPlayers = [NodePath("AnimationPlayer")]
 meshesToTint = [NodePath("Mesh")]
-colors = Array[Color]([Color(1, 0.120000005, 0.120000005, 1), Color(0.40573454, 0.5468708, 1.1755697, 1), Color(1, 0.9647059, 0.03529412, 1), Color(0, 0.7372549, 0.14509805, 1), Color(1.1998783, 0.4671587, 0, 1), Color(0.5877888, 0.091035336, 0.9189579, 1), Color(1, 0, 0.7019608, 1), Color(0.007843138, 0.79607844, 0.92156863, 1), Color(0.6694546, 0.27635923, 0, 1), Color(0.86, 0.86, 0.86, 1), Color(0.5132329, 0.5132329, 0.5132329, 1), Color(0.25, 0.25, 0.25, 1)])
+colors = Array[Color]([Color(1, 0.120000005, 0.120000005, 1), Color(0.19577962, 0.3754076, 1.1755697, 1), Color(1, 0.9647059, 0.03529412, 1), Color(0, 0.7372549, 0.14509805, 1), Color(1.1998783, 0.4671587, 0, 1), Color(0.5877888, 0.091035336, 0.9189579, 1), Color(1, 0, 0.7019608, 1), Color(0.007843138, 0.79607844, 0.92156863, 1), Color(0.6694546, 0.27635923, 0, 1), Color(0.86, 0.86, 0.86, 1), Color(0.5132329, 0.5132329, 0.5132329, 1), Color(0.25, 0.25, 0.25, 1)])
 randomizeRotation = true
 metadata/_custom_type_script = "uid://cyum1j8y8tei0"
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1505580560]
+layers = 4
 material_override = ExtResource("2_forlh")
 cast_shadow = 0
 mesh = ExtResource("3_k3sbs")

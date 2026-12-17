@@ -44,7 +44,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_2j8qv"]
 _limits = [-20.0, 37.43, 0.0, 1.0]
-_data = [Vector2(0, -4.1041946), 0.0, 0.0, 0, 0, Vector2(0.17715618, 1.5362511), 54.269005, 54.269005, 0, 0, Vector2(0.9978449, 17.782894), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.13350677), 0.0, 0.0, 0, 0, Vector2(0.18881117, 8.715004), 54.269005, 54.269005, 0, 0, Vector2(1, 24.88782), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_pl38v"]
@@ -80,7 +80,7 @@ metadata/_custom_type_script = "uid://cot4hd21yd7ka"
 script = ExtResource("2_l7fay")
 spawnCircle = NodePath("../Spawn Circle")
 respawnPointsParent = NodePath("../Node3D/Respawn Points")
-battleRoyaleRingStartRadius = 32.0
+battleRoyaleRingStartRadius = 45.0
 ringPointsParent = NodePath("../Node3D/Ring Points")
 healthCollectibleSpawnPointsParent = NodePath("../Node3D/Health Collectible Spawn Points")
 mapMax = NodePath("../Map Max")
@@ -271,41 +271,49 @@ metadata/_custom_type_script = "uid://xq5gb72kdhcu"
 [node name="RingPoint 01" type="Node3D" parent="Node3D/Ring Points" unique_id=1775278876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.205988, 0)
 script = ExtResource("18_8v7gb")
+finalRingRadius = 9.5
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 02" type="Node3D" parent="Node3D/Ring Points" unique_id=1224005194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.205872, 8.205987, 5.4243417)
 script = ExtResource("18_8v7gb")
+finalRingRadius = 9.5
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 03" type="Node3D" parent="Node3D/Ring Points" unique_id=2026732821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.650872, 8.205987, -5.8031077)
 script = ExtResource("18_8v7gb")
+finalRingRadius = 9.5
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 04" type="Node3D" parent="Node3D/Ring Points" unique_id=483630354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.291876, 8.205987, -7.4760227)
 script = ExtResource("18_8v7gb")
+finalRingRadius = 9.5
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 05" type="Node3D" parent="Node3D/Ring Points" unique_id=285914555]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.801094, 8.205987, 4.8223114)
 script = ExtResource("18_8v7gb")
+finalRingRadius = 9.5
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 06" type="Node3D" parent="Node3D/Ring Points" unique_id=530031915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.10183, 8.205987, -0.8602023)
 script = ExtResource("18_8v7gb")
+finalRingRadius = 9.5
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 07" type="Node3D" parent="Node3D/Ring Points" unique_id=1113869736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.452152, 8.205987, -0.43416357)
 script = ExtResource("18_8v7gb")
+finalRingRadius = 9.5
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 08" type="Node3D" parent="Node3D/Ring Points" unique_id=1763772708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33060932, 8.205985, -7.4127374)
 script = ExtResource("18_8v7gb")
+finalRingRadius = 9.5
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="Health Collectible Spawn Points" type="Node3D" parent="Node3D" unique_id=1957846566]
@@ -379,6 +387,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.356144, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Cieling" unique_id=1841515653]
 transform = Transform3D(1.983, 0, 0, 0, -1.983, 2.9942467e-07, 0, -2.9942467e-07, -1.983, 0, 0, -3.4196992)
+shape = SubResource("WorldBoundaryShape3D_vny3c")
+
+[node name="OOB Floor" type="StaticBody3D" parent="Node3D" unique_id=1710618833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4906769, 0)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/OOB Floor" unique_id=1240455845]
+transform = Transform3D(5.402, 0, 0, 0, 5.402, 0, 0, 0, 5.402, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_vny3c")
 
 [node name="Boost Meshes" type="Node3D" parent="Node3D" unique_id=1779350049]

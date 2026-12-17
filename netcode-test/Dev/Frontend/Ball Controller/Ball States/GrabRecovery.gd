@@ -12,6 +12,7 @@ func StartStateVisuals(params : Dictionary = {}):
 
 
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
 	if(params.has('velocity')):
 		velocity = params['velocity'];
 	velocitySet = false;

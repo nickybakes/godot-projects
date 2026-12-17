@@ -14,6 +14,7 @@ func ExitStateVisuals():
 	mcc.visuals.StopGrabVisual();
 
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
 	mcc.grabCooldown.Restart();
 	mcc.strikeCooldown.Restart();
 	

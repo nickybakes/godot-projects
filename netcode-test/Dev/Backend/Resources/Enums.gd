@@ -47,5 +47,6 @@ enum MatchOption
 enum DamageType
 {
 	Strike,
-	Grab
+	Grab,
+	Slam
 }

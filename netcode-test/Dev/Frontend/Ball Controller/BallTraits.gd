@@ -33,9 +33,28 @@ class_name BallTraits
 @export var jumpStaminaCooldownMultiplier = 2.0;
 
 @export_category("Bounce")
-@export_range(0.0, 1.0, .01) var basicBounceMinDotProduct : float = .3;
+@export_range(0.0, 1.0, .01) var basicBounceMinDotProduct : float = .8;
 @export var basicBounceRequiredMinSpeed : float = 4;
 @export var basicBounceTraits : BallBounceTraits;
+
+@export_category("Slam")
+@export_range(0.0, 1.0, .01) var slamMinDotProduct : float = .8;
+@export var slamRequiredMinSpeed : float = 4;
+@export var slamTime : float = .75;
+@export var slamCheckDelay : float = .1;
+@export var slamCheckDuration : float = .1;
+@export var maxNumOfSlammedBalls : int = 8;
+@export var slamBounceTraits : BallBounceTraits;
+
+@export_group("Damage Calculation")
+@export var baseSlamDamage : float = 4;
+@export var slamDamageSpeedScalar : float = 10;
+@export var slamDamageElectricMultScalar : float = 1;
+@export var maxSlamDamage : float = 20;
+
+@export_group("Slam Bounce")
+@export var slamVictimBounceTraits : BallBounceTraits;
+@export var slamBlockerBounceTraits : BallBounceTraits;
 
 @export_category("Charge")
 @export var timeTilMaxCharge : float = .5;

@@ -14,6 +14,7 @@ func StartStateVisuals(params : Dictionary = {}):
 	mcc.strikePrioritied = false;
 
 func StartStatePhysics(params : Dictionary = {}):
+	super(params);
 	mcc.invulnStat.Add(1.0);
 	mcc.strikeCooldown.Restart();
 	mcc.deflectCooldown.Restart();

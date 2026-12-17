@@ -64,6 +64,8 @@ data = PackedVector3Array(2.8151, -0.0413, 4.9856, -0.018299999, -0.119399995, 8
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_vny3c"]
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_aa2jd"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_rvs67"]
 size = Vector3(1.175, 0.653, 4.455)
 
@@ -78,7 +80,7 @@ metadata/_custom_type_script = "uid://cot4hd21yd7ka"
 script = ExtResource("4_8lxd5")
 spawnCircle = NodePath("../Spawn Circle")
 respawnPointsParent = NodePath("../Respawn Points")
-battleRoyaleRingStartRadius = 25.0
+battleRoyaleRingStartRadius = 35.0
 ringPointsParent = NodePath("../Ring Points")
 healthCollectibleSpawnPointsParent = NodePath("../Health Collectible Spawn Points")
 mapMax = NodePath("../Map Max")
@@ -302,41 +304,49 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.91381, 10.5342455, -13.40
 [node name="RingPoint 01" type="Node3D" parent="Ring Points" unique_id=1775278876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.205988, 0)
 script = ExtResource("16_ildox")
+finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 02" type="Node3D" parent="Ring Points" unique_id=1224005194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.205872, 8.205987, 5.4243417)
 script = ExtResource("16_ildox")
+finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 03" type="Node3D" parent="Ring Points" unique_id=2026732821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.650872, 8.205987, -5.8031077)
 script = ExtResource("16_ildox")
+finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 04" type="Node3D" parent="Ring Points" unique_id=483630354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.291876, 8.205987, -7.4760227)
 script = ExtResource("16_ildox")
+finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 05" type="Node3D" parent="Ring Points" unique_id=285914555]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.801094, 8.205987, 4.8223114)
 script = ExtResource("16_ildox")
+finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 06" type="Node3D" parent="Ring Points" unique_id=530031915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.10183, 8.205987, -0.8602023)
 script = ExtResource("16_ildox")
+finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 07" type="Node3D" parent="Ring Points" unique_id=1113869736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.452152, 8.205987, -0.43416357)
 script = ExtResource("16_ildox")
+finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="RingPoint 08" type="Node3D" parent="Ring Points" unique_id=1763772708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33060932, 8.205985, -7.4127374)
 script = ExtResource("16_ildox")
+finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="Arena Mesh" type="MeshInstance3D" parent="." unique_id=1485065166]
@@ -373,6 +383,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.356144, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cieling" unique_id=1841515653]
 transform = Transform3D(1.983, 0, 0, 0, -1.983, 2.9942467e-07, 0, -2.9942467e-07, -1.983, 0, 0, -3.4196992)
 shape = SubResource("WorldBoundaryShape3D_vny3c")
+
+[node name="OOB Floor" type="StaticBody3D" parent="." unique_id=1611613530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4906769, 0)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OOB Floor" unique_id=840116671]
+transform = Transform3D(5.402, 0, 0, 0, 5.402, 0, 0, 0, 5.402, 0, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_aa2jd")
 
 [node name="Boost Region 01" type="Area3D" parent="." unique_id=833541095 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.330718, 4.4383473, 2.5966184)

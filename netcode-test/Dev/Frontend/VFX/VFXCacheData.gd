@@ -17,9 +17,8 @@ class_name VFXCacheData
 					var type = script.get_global_name();
 					if(type == 'VisualEffect'):
 						vfx = value;
-					else:
-						printerr("Not of type VisualEffect");
-					pass;
+						return;
+		printerr("Not of type VisualEffect");
 			
 @export var cacheAmount : int = 8;
 

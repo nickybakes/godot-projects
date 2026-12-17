@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cjpvvq44kbdjs" path="res://Dev/Frontend/VFX/VFXManager.gd" id="1_0sfyj"]
 [ext_resource type="PackedScene" uid="uid://cxg5wgq3hea2g" path="res://Art/VFX/VFX_Burst_01.tscn" id="2_d1q8k"]
 [ext_resource type="Script" uid="uid://damqnuwo10h1t" path="res://Dev/Frontend/VFX/VFXCacheData.gd" id="3_d1q8k"]
+[ext_resource type="PackedScene" uid="uid://gss5gvbofy6x" path="res://Art/VFX/VFX_Slam_01.tscn" id="4_ocf1w"]
 
 [node name="PRE_VFXManager_01" type="Node" unique_id=946094486]
 script = ExtResource("1_0sfyj")
@@ -11,4 +12,10 @@ metadata/_custom_type_script = "uid://cjpvvq44kbdjs"
 [node name="Burst" type="Node" parent="." unique_id=1192198715]
 script = ExtResource("3_d1q8k")
 vfx = ExtResource("2_d1q8k")
+metadata/_custom_type_script = "uid://damqnuwo10h1t"
+
+[node name="Slam" type="Node" parent="." unique_id=785326001]
+script = ExtResource("3_d1q8k")
+vfx = ExtResource("4_ocf1w")
+cacheAmount = 24
 metadata/_custom_type_script = "uid://damqnuwo10h1t"

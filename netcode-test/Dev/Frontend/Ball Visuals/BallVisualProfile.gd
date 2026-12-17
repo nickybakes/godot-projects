@@ -23,6 +23,11 @@ class_name BallVisualProfile
 @export var maxOffsetCharge : float;
 @export var maxChargeRollSpeed : float;
 
+@export_category("Slam")
+@export var slamVerticalSquash : float;
+@export var slamHorizontalStretch : float;
+@export var slamVerticalOffset : float;
+
 @export_category("Grab")
 @export var grabAimTopDownAngleScalar : float = 4;
 
@@ -47,6 +52,8 @@ class_name BallVisualProfile
 @export var grabCameraShake : float = .25;
 @export var knockedOutCameraShake : float = .75;
 @export var eliminationCameraShake : float = .75;
+@export var slamCameraShake : float = .25;
+
 
 @export_category("Respawn")
 @export var respawnMovementEase : float = 1.0;

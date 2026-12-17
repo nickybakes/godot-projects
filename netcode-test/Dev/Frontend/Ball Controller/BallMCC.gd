@@ -32,6 +32,7 @@ class_name BallMCC
 @export var strikeCooldown : Cooldown;
 @export var deflectCooldown : Cooldown;
 @export var grabCooldown : Cooldown;
+@export var slamCooldown : Cooldown;
 
 var interactive : bool = true;
 
@@ -57,6 +58,8 @@ var grabParentElectric : float;
 var grabVictimIndex : int;
 var grabVictimTotal : int;
 var grabVictimAngleOffset : float;
+
+var slamIgnore : Array[BallMCC] = [];
 
 var autoAimCooldown : float;
 var moveCooldown : float = 1.0;
@@ -96,7 +99,7 @@ func GetTotalStates() -> int:
 func GetPhysics() -> BallPhysics:
 	return currentPhysics;
 	
-func DoStateTransition(nextState : MCCState):
+func DoStateTransition(nextState : MCCState, params : Dictionary = {}):
 	previousState = currentState;
 	currentState = nextState;
 	currentStateStorage.storedNode = currentState;
@@ -107,11 +110,11 @@ func DoStateTransition(nextState : MCCState):
 	if(updateVisuals):
 		previousState.ExitStateVisuals();
 		
-	currentState.StartState(previousState.exitStateParams);
+	currentState.StartState(previousState.exitStateParams.merged(params));
 	if(updatePhysics):
-		currentState.StartStatePhysics(previousState.exitPhysicsParams);
+		currentState.StartStatePhysics(previousState.exitPhysicsParams.merged(params));
 	if(updateVisuals):
-		currentState.StartStateVisuals(previousState.exitVisualsParams);
+		currentState.StartStateVisuals(previousState.exitVisualsParams.merged(params));
 	pass;
 	
 func DoStateTransitionByIndex(nextStateIndex : int):
@@ -142,6 +145,27 @@ func BlockDamageFromStrike(activator : BallMCC, activatorSpeed : float, activato
 		GameManager.Manager.LogDamageBlocked.rpc(activator.playerNumber, playerNumber, damageCalc);
 	return damageCalc;
 	
+func TakeDamageFromSlam(activator : BallMCC, activatorSpeed : float, activatorElectric : float) -> float:
+	if(GameManager.Manager.gameFinished):
+		return 0;
+	mostRecentDamageDealerId = activator.playerNumber;
+	var damageCalc = DamageCalcSlam(activator, activatorSpeed, activatorElectric);
+	damageCalc = min(damageCalc, healthStat.value);
+	if(updatePhysics):
+		GameManager.Manager.LogDamageTaken.rpc(activator.playerNumber, playerNumber, Enums.DamageType.Slam, damageCalc);
+		healthStat.Spend(damageCalc);
+	return damageCalc;
+	
+func BlockDamageFromSlam(activator : BallMCC, activatorSpeed : float, activatorElectric : float) -> float:
+	if(GameManager.Manager.gameFinished):
+		return 0;
+	successfulBlock = true;
+	var damageCalc = DamageCalcSlam(activator, activatorSpeed, activatorElectric);
+	damageCalc = min(damageCalc, healthStat.value);
+	if(updatePhysics):
+		GameManager.Manager.LogDamageBlocked.rpc(activator.playerNumber, playerNumber, damageCalc);
+	return damageCalc;
+	
 func TakeDamageFromGrab(activator : BallMCC, activatorElectric : float) -> float:
 	if(GameManager.Manager.gameFinished):
 		return 0;
@@ -156,6 +180,12 @@ func TakeDamageFromGrab(activator : BallMCC, activatorElectric : float) -> float
 func DamageCalcStrike(activator : BallMCC, activatorSpeed : float, activatorElectric : float) -> float:
 	var damageCalc = (traits.baseStrikeDamage + (activatorElectric * traits.strikeDamageElectricMultScalar)) * (activatorSpeed * traits.strikeDamageSpeedScalar);
 	damageCalc = min(damageCalc, traits.maxStrikeDamage);
+	damageCalc *= GameManager.Manager.gameModeController.GetDamageScale();
+	return damageCalc;
+	
+func DamageCalcSlam(activator : BallMCC, activatorSpeed : float, activatorElectric : float) -> float:
+	var damageCalc = (traits.baseSlamDamage + (activatorElectric * traits.slamDamageElectricMultScalar)) * (activatorSpeed * traits.slamDamageSpeedScalar);
+	damageCalc = min(damageCalc, traits.maxSlamDamage);
 	damageCalc *= GameManager.Manager.gameModeController.GetDamageScale();
 	return damageCalc;
 	

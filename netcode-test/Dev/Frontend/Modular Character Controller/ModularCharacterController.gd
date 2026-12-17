@@ -10,15 +10,15 @@
 @abstract func GetState(index : int) -> MCCState;
 @abstract func GetTotalStates() -> int;
 @abstract func CalculateRequestedMoveDirection(delta : float);
-@abstract func DoStateTransition(nextState : MCCState);
+@abstract func DoStateTransition(nextState : MCCState, params : Dictionary = {});
 @abstract func DoStateTransitionByIndex(nextStateIndex : int);
 @abstract func GetTraits() -> MCCTraits;
 @abstract func GetPhysics() -> MCCPhysics;
 
-func ForceSetState(stateCodeName : String):
+func ForceSetState(stateCodeName : String, params : Dictionary = {}):
 	for i in GetTotalStates():
 		if(GetState(i).codeName == stateCodeName):
-			DoStateTransition(GetState(i));
+			DoStateTransition(GetState(i), params);
 			return;
 
 var updatePhysics := true;
