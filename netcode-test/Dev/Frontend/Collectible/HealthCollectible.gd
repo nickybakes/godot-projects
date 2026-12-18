@@ -7,6 +7,7 @@ class_name HealthCollectible
 @export_category("Non Networked")
 @export var animationPlayer : AnimationPlayer;
 @export var animationTree : AnimationTree;
+@export var particles : GPUParticles3D;
 @export var goToCollectorTime : float = .75;
 @export var goToCollectorMovement : Curve;
 
@@ -27,6 +28,7 @@ func Enable():
 	super();
 	animationStateMachine.start("spawn", true);
 	inCollectionMovement = false;
+	particles.emitting = true;
 	
 func CollectedVisuals():
 	timeSinceCollection = 0;
@@ -61,6 +63,8 @@ func Disable():
 	if(collectorController):
 		OnCollectMovementFinished();
 		collectorController = null;
+		particles.emitting = false;
+		particles.restart();
 		if(!isDummy):
 			GameManager.Manager.collectibleManager.CollectibleCollected(self);
 

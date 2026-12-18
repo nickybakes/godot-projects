@@ -27,6 +27,9 @@ signal LogMessage(message : String);
 #signal game_error(what : String)
 #signal game_log(what : String)
 
+static func IsHost() -> bool:
+	return Network.currentLobby && Network.currentLobby.isHost;
+
 func Log(message):
 	LogMessage.emit(str(message));
 	

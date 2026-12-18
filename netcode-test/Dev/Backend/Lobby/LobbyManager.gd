@@ -21,7 +21,7 @@ var matchOptions : Dictionary[Enums.MatchOption, int];
 func _ready() -> void:
 	matchOptions = defaultMatchOptions.duplicate();
 	Lobby = self;
-	if(!Network.currentLobby.isHost):
+	if(!Network.IsHost()):
 		rpc_id(1, "RequestHostMatchOptionsSync", Network.myId);
 
 
@@ -96,7 +96,7 @@ func RequestHostMatchOptionsSync(requesterId : int):
 	pass;
 	
 func SetMatchOptions(options : Dictionary[Enums.MatchOption, int]):
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		RequestSetMatchOptions(options);
 	else:
 		rpc_id(1, 'RequestSetMatchOptions', options);

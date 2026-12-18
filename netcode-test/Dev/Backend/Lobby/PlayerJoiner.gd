@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 	for playerToken in LobbyManager.Lobby.playerTokens:
 		if(playerToken.originalOwnerId == Network.myId):
 			if(playerToken.inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.Leave)):
-				if(Network.currentLobby.isHost):
+				if(Network.IsHost()):
 					RequestPlayerLeave(playerToken.playerNumber, playerToken.originalOwnerId, playerToken.deviceId);
 				else:
 					rpc_id(1, 'RequestPlayerLeave', playerToken.playerNumber, playerToken.originalOwnerId, playerToken.deviceId);
@@ -65,7 +65,7 @@ func CheckInputJoin(inputDevice : InputDevice):
 		if(!inputDeviceRequestedToJoin.has(inputDevice.device)):
 			if(!LobbyManager.Lobby.HasLocalPlayerWithInputDevice(inputDevice)):
 				inputDeviceRequestedToJoin.push_back(inputDevice.device)
-				if(Network.currentLobby.isHost):
+				if(Network.IsHost()):
 					RequestPlayerJoin(Network.myId, inputDevice.device);
 				else:
 					rpc_id(1, 'RequestPlayerJoin', Network.myId, inputDevice.device);

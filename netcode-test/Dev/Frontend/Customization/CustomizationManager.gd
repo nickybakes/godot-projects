@@ -10,7 +10,7 @@ var playerNumberToColorIndex : Dictionary[int, int];
 
 func _ready() -> void:
 	Manager = self;
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		for token in LobbyManager.Lobby.playerTokens:
 			playerNumberToColorIndex.set(token.playerNumber, token.customization.colorIndex);
 		LobbyManager.Lobby.PlayerJoinAccepted.connect(OnPlayerJoined);
@@ -25,12 +25,12 @@ func OnPlayerRemoved(playerNumber : int, clientId : int, inputDevice : int):
 	pass;
 	
 func _exit_tree() -> void:
-	if(LobbyManager.Lobby && Network.currentLobby && Network.currentLobby.isHost):
+	if(LobbyManager.Lobby && Network.IsHost()):
 		LobbyManager.Lobby.PlayerJoinAccepted.disconnect(OnPlayerJoined);	
 		LobbyManager.Lobby.PlayerRemoved.disconnect(OnPlayerRemoved);	
 
 func CycleColor(currentColor : int, direction : int, playerNumber : int):
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		RequestCycleColor(currentColor, direction, playerNumber);
 	else:
 		rpc_id(1, 'RequestCycleColor', currentColor, direction, playerNumber);

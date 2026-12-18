@@ -76,13 +76,14 @@ size = Vector3(1.8614258, 0.653, 4.455)
 script = ExtResource("1_0hxaj")
 metadata/_custom_type_script = "uid://cot4hd21yd7ka"
 
-[node name="GameSceneSetup" type="Node3D" parent="." unique_id=312988255 node_paths=PackedStringArray("spawnCircle", "respawnPointsParent", "ringPointsParent", "healthCollectibleSpawnPointsParent", "mapMax", "mapMin")]
+[node name="GameSceneSetup" type="Node3D" parent="." unique_id=312988255 node_paths=PackedStringArray("spawnCircle", "respawnPointsParent", "ringPointsParent", "healthCollectibleSpawnPointsParent", "mapCenter", "mapMax", "mapMin")]
 script = ExtResource("4_8lxd5")
 spawnCircle = NodePath("../Spawn Circle")
 respawnPointsParent = NodePath("../Respawn Points")
 battleRoyaleRingStartRadius = 35.0
 ringPointsParent = NodePath("../Ring Points")
 healthCollectibleSpawnPointsParent = NodePath("../Health Collectible Spawn Points")
+mapCenter = NodePath("../Map Center")
 mapMax = NodePath("../Map Max")
 mapMin = NodePath("../Map Min")
 metadata/_custom_type_script = "uid://lomqln3v0xvt"
@@ -114,10 +115,13 @@ mapMin = NodePath("../../../Map Min")
 camMax = NodePath("../../../Cam Max")
 camMin = NodePath("../../../Cam Min")
 radiusMultiplier = Vector3(1, 2, 1)
+finalPositionMultiplier = Vector3(1, 1, 1)
+enableCameraAreas = false
 heightOffsetTransitionTime = SubResource("Curve_3vinj")
 zoomSizeCurve = SubResource("Curve_2j8qv")
 heightOffsetByZoomCurve = SubResource("Curve_pl38v")
 heightOffsetByTotalStrengthCurve = SubResource("Curve_dofbk")
+singleTargetHeightOffset = 0.731
 metadata/_custom_type_script = "uid://m3l5b2c2wr0k"
 
 [node name="Camera Shaker" type="Node3D" parent="CameraManager/Camera Rotation/Camera Focuser" unique_id=1471909736]
@@ -156,7 +160,7 @@ transform = Transform3D(11.742883, 0, 0, 0, 8.899866, 0, 0, 0, 11.301364, -16.20
 minHeightOffset = 7.0
 
 [node name="Map Center" type="Node3D" parent="." unique_id=1010154502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4109545, -1.1970015)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4109545, -0.17646468)
 
 [node name="Map Max" type="Node3D" parent="." unique_id=870761743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.275816, 14.362809, 8.384327)

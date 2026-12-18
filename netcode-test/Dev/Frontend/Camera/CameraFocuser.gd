@@ -12,7 +12,10 @@ class_name CameraFocuser
 
 @export var radiusMultiplier : Vector3 = Vector3(1.0, 1.667, 1.0);
 
+@export var finalPositionOffset : Vector3 = Vector3(0.0, 0.0, 0.0);
 @export var finalPositionMultiplier : Vector3 = Vector3(1.0, 1.2, 1.0);
+
+@export var enableCameraAreas : bool = true;
 
 @export var heightOffsetTransitionTime : Curve;
 
@@ -84,19 +87,22 @@ func _process(delta: float) -> void:
 	biasedCenter.z = clamp(biasedCenter.z, camMin.global_position.z, camMax.global_position.z);
 	
 	var camMinHeight = camMin.global_position.y;
-	var newAreaHeightOffset : float = 0.0;
 	
-	for area in areas:
-		if(area.PointInsideArea(biasedCenter)):
-			newAreaHeightOffset = area.minHeightOffset;
-			pass;
+	if(enableCameraAreas):
+		var newAreaHeightOffset : float = 0.0;
+		for area in areas:
+			if(area.PointInsideArea(biasedCenter)):
+				newAreaHeightOffset = area.minHeightOffset;
+				pass;
+		
+		var diff = abs(newAreaHeightOffset - currentHeightOffset);
+		currentHeightOffset = move_toward(currentHeightOffset, newAreaHeightOffset, heightOffsetTransitionTime.sample(diff) * delta);		
+		camMinHeight += currentHeightOffset;
 	
-	var diff = abs(newAreaHeightOffset - currentHeightOffset);
-	currentHeightOffset = move_toward(currentHeightOffset, newAreaHeightOffset, heightOffsetTransitionTime.sample(diff) * delta);		
-	camMinHeight += currentHeightOffset;
 	biasedCenter.y = clamp(biasedCenter.y, camMinHeight, camMax.global_position.y);
 	
 	var finalPos = Vector3(biasedCenter.x, biasedCenter.y, biasedCenter.z);
+	finalPos += finalPositionOffset;
 	finalPos *= finalPositionMultiplier;
 	var radiusPercentage = radius / mapRadius;
 	

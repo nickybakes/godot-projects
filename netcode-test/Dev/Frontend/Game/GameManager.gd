@@ -37,7 +37,7 @@ func _ready() -> void:
 	gameMechanics = [];
 	gameFinishedMessage.visible = false;
 	resultsView.visible = false;
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		collectibleManager.SpawnInitialPool();
 		SpawnGameModeController();
 	else:
@@ -47,7 +47,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	CheckForEndGameInput();
 	
-	if(Network.currentLobby && Network.currentLobby.isHost && gameModeController):
+	if(Network.IsHost() && gameModeController):
 		gameTime += delta;
 		gameModeController.gameTime = gameTime;
 		
@@ -61,7 +61,7 @@ func _process(delta: float) -> void:
 	pass;
 	
 func GameModeRulesAreSet():
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		SpawnPlayerBalls();
 	pass;
 	
@@ -70,7 +70,7 @@ func CheckForEndGameInput():
 		for playerToken in LobbyManager.Lobby.playerTokens:
 			if(playerToken.inputDevice):
 				if(playerToken.inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.EndGame)):
-					if(Network.currentLobby.isHost):
+					if(Network.IsHost()):
 						RequestEndGame();
 					else:
 						rpc_id(1, 'RequestEndGame');

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://chhb6o3q7yqm7"]
+
+[ext_resource type="Shader" uid="uid://bre08qjibkw6" path="res://Art/Shaders/S_Barrier_Box_01.gdshader" id="1_gro5r"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gro5r")
+shader_parameter/boxMin = Vector3(0, 0, 0)
+shader_parameter/boxMax = Vector3(0, 0, 11.476)

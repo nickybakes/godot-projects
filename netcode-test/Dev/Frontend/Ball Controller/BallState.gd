@@ -21,15 +21,17 @@ func ProcessPhysics(delta : float):
 	super(delta);
 	
 func ProcessVisuals(delta : float):
-	mcc.visuals.RollBall(mcc.currentSpeed, delta);
-	mcc.visuals.PitchBall(mcc.currentDirection.y * (PI * .5), delta);
-	mcc.visuals.SpeedStretch(mcc.currentSpeed);
-	if(mcc.currentSpeed >= mcc.traits.minRequiredStrikeSpeed && mcc.strikeCooldown.IsCooledDown() && mcc.invulnStat.value == 0.0 && mcc.interactive && !mcc.blocking):
+	mcc.visuals.RollBall(mcc.realSpeed, delta);
+	if(mcc.realSpeed > mcc.visuals.profile.pitchFaceMinSpeed):
+		mcc.visuals.PitchBall(mcc.currentDirection.y * (PI * .5), delta);
+	
+	if(mcc.realSpeed > mcc.visuals.profile.spinFaceMinSpeed):
+		mcc.visuals.SpinFaceDirection(mcc.lastNonZeroTopDownDirection2D);	
+		
+	mcc.visuals.SpeedStretch(mcc.realSpeed);
+	if(mcc.IsStriking()):
 		mcc.visuals.StartStrikeVisual();
 	else:
 		mcc.visuals.StopStrikeVisual();
-	#if(mcc.currentTopDownDirection && mcc.currentTopDownSpeed > mcc.visuals.profile.spinFaceMinSpeed):
-		#mcc.visuals.SpinFaceDirection(mcc.currentTopDownDirection);
-	mcc.visuals.SpinFaceDirection(mcc.lastNonZeroTopDownDirection2D);
 	
 	super(delta);

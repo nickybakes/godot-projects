@@ -15,7 +15,7 @@ func _ready() -> void:
 		infiniteScore = LobbyManager.Lobby.matchOptions[Enums.MatchOption.InfiniteScore];
 		maxScore = LobbyManager.Lobby.matchOptions[Enums.MatchOption.ScoreLimit];
 		maxTime = LobbyManager.Lobby.matchOptions[Enums.MatchOption.TimeLength];
-		if(Network.currentLobby && Network.currentLobby.isHost):
+		if(Network.IsHost()):
 			GameNetManager.GameNet.netObjectManager.SpawnNetObject(spotlightMechanicUID, {}, true);
 		GameManager.Manager.GameModeRulesAreSet();
 
@@ -24,9 +24,9 @@ func _process(delta: float) -> void:
 		clockDisplay.DisplayTime(max(maxTime - gameTime, 0));
 		if(!timeIsUp && gameTime >= maxTime):
 			timeIsUp = true;
-			if(Network.currentLobby && Network.currentLobby.isHost):
+			if(Network.IsHost()):
 				GameManager.Manager.FinishGame.rpc();
-		elif(Network.currentLobby && Network.currentLobby.isHost && !infiniteScore):
+		elif(Network.IsHost() && !infiniteScore):
 			if(GameManager.Manager):
 				for netBall : NetBall in GameManager.Manager.balls.values():
 					var ballController : BallMCC = netBall.ballController;

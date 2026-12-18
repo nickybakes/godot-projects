@@ -72,6 +72,7 @@ script = ExtResource("3_7m3o5")
 particleContainer = NodePath("Particle Contailer")
 particles = NodePath("Particle Contailer/Particle")
 raycast = NodePath("RayCast3D")
+waitBeforeStartingParticles = 2.0
 metadata/_custom_type_script = "uid://c70bqkm1fovgp"
 
 [node name="Particle Contailer" type="Node3D" parent="PRE_RingOfFireVisual_01/P_Ember_01" unique_id=338837373]
@@ -79,8 +80,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0078125, 0)
 
 [node name="Particle" type="GPUParticles3D" parent="PRE_RingOfFireVisual_01/P_Ember_01/Particle Contailer" unique_id=1523409082]
 transform = Transform3D(0.999873, 0, 0, 0, 1.0000137, 0, 0, 0, 0.999873, 0, 0, 0)
+visible = false
 layers = 4
 material_override = ExtResource("4_g3jvh")
+emitting = false
 amount = 6
 lifetime = 1.3
 process_material = ExtResource("5_ps47p")

@@ -37,7 +37,7 @@ func OnKnockOut(activator : int, victim : int):
 		victimBall.visuals.ballHubElement.ShowScoreChange(-1);
 		pass;
 		
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		if(!infiniteScore && activatorBall.score >= maxScore):
 			timeIsUp = true;
 			GameManager.Manager.FinishGame.rpc();
@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 		clockDisplay.DisplayTime(max(maxTime - gameTime, 0));
 		if(!timeIsUp && gameTime >= maxTime):
 			timeIsUp = true;
-			if(Network.currentLobby && Network.currentLobby.isHost):
+			if(Network.IsHost()):
 				GameManager.Manager.FinishGame.rpc();
 		
 func OnResultsShown():

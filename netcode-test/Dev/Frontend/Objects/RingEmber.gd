@@ -5,16 +5,23 @@ class_name RingEmber
 @export var particleContainer : Node3D;
 @export var particles : GPUParticles3D;
 @export var raycast : RayCast3D;
+@export var waitBeforeStartingParticles : float = 3.0;
 
 var prevHeight : float = 0.0;
 var newHeight : float = 0.0;
 var clock : float = 0.0;
+
+var particlesStarted : bool;
+var currentTime : float;
 
 func _ready():
 	prevHeight = 0.0;
 	newHeight = 0.0;
 	clock = 0.0;
 	SampleNewHeight();
+	particles.visible = false;
+	particles.emitting = false;
+	particles.restart();
 
 func _process(delta: float) -> void:
 	if(!visible):
@@ -25,6 +32,13 @@ func _process(delta: float) -> void:
 	if(clock >= moveTime):
 		SampleNewHeight();
 		clock = 0.0;
+		
+	if(!particlesStarted):
+		currentTime += delta;
+		if(currentTime >= waitBeforeStartingParticles):
+			particles.visible = true;
+			particlesStarted = true;
+			particles.emitting = true;
 	pass
 
 func SampleNewHeight():

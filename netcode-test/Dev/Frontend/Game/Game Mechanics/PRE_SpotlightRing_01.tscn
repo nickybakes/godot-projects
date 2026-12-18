@@ -80,6 +80,7 @@ script = ExtResource("4_wd8wy")
 particleContainer = NodePath("Particle Contailer")
 particles = NodePath("Particle Contailer/Particle")
 raycast = NodePath("RayCast3D")
+waitBeforeStartingParticles = 0.0
 metadata/_custom_type_script = "uid://c70bqkm1fovgp"
 
 [node name="Particle Contailer" type="Node3D" parent="PRE_RingCaptureVisual_01/P_Sparkle_01" unique_id=2098143131]

@@ -147,7 +147,7 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_eo8bg"]
-size = 1.5
+size = 1.7
 sections = 10
 section_length = 0.1
 curve = SubResource("Curve_rsfep")
@@ -356,6 +356,7 @@ slamCooldown = NodePath("Cooldowns/Slam Cooldown")
 stickyBounceCooldown = NodePath("Cooldowns/Sticky Bounce Cooldown")
 statesParent = NodePath("States")
 velocityZeroThreshold = 0.025
+speedZeroThreshold = 0.025
 metadata/_custom_type_script = "uid://cmlx0uqgnib0r"
 
 [node name="CameraTarget" type="Node3D" parent="." unique_id=1656971311]
@@ -466,7 +467,7 @@ transform = Transform3D(0.726, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13155276, 0)
 layers = 4
 billboard = 1
 no_depth_test = true
-text = "Eliminated"
+text = "BUSTED"
 font = SubResource("FontVariation_icfwc")
 font_size = 209
 outline_size = 100

@@ -83,7 +83,10 @@ func MoveAndCollide(delta : float):
 				isBasicBounce = true;
 		
 		if(!isBasicBounce && !isSlam):
-			mcc.velocity = mcc.velocity.slide(collision.get_normal());
+			if(mcc.realSpeed > mcc.currentSpeed):
+				mcc.velocity = mcc.realVelocity.slide(collision.get_normal());
+			else:
+				mcc.velocity = mcc.velocity.slide(collision.get_normal());
 	
 	onSurface = collided;
 	pass;

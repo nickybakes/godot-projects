@@ -3,8 +3,6 @@ class_name BattleRoyaleGMC
 
 @export var ringMechanicUID : String;
 @export var damageScale : float = .75;
-
-var ringShrinkSpeed : float = 1.0;
 var ring : BattleRoyaleRing;
 
 func GetDamageScale() -> float:
@@ -14,7 +12,7 @@ func _ready() -> void:
 	if(LobbyManager.Lobby):
 		SetGameModeRules();
 		GameManager.Manager.infiniteLives = false;
-		if(Network.currentLobby && Network.currentLobby.isHost):
+		if(Network.IsHost()):
 			GameNetManager.GameNet.netObjectManager.SpawnNetObject(ringMechanicUID, {}, true);
 		
 		GameManager.Manager.GameModeRulesAreSet();

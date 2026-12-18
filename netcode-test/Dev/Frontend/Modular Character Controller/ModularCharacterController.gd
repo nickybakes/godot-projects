@@ -3,6 +3,7 @@
 @export var statesParent : Node;
 
 @export var velocityZeroThreshold : float = .01;
+@export var speedZeroThreshold : float = .01;
 
 @abstract func SetupStates();
 @abstract func GetDefaultState() -> MCCState;
@@ -34,6 +35,8 @@ var requestedMoveDirection : Vector3;
 var topDownVelocity : Vector2;
 var currentTopDownSpeed : float;
 var currentSpeed : float;
+var realSpeed : float;
+var realVelocity : Vector3 = Vector3.ZERO;
 var currentTopDownDirection : Vector2;
 var currentTopDownDirection3D : Vector3 = Vector3.ZERO;
 var currentFacingDirection : Vector3 = Vector3.FORWARD;
@@ -42,17 +45,36 @@ var lastNonZeroTopDownDirection3D : Vector3 = Vector3.FORWARD;
 var lastNonZeroTopDownDirection2D : Vector2 = Vector2.UP;
 var currentDirection : Vector3;
 
+var prevPosition : Vector3;
+
+
 func CalculateBasicStats(delta : float):
 	CalculateRequestedMoveDirection(delta);
 	
 	for i in 3:
 		if(abs(velocity[i]) < velocityZeroThreshold):
 			velocity[i] = 0.0;
+	
+	if(updatePhysics):
+		realVelocity = get_real_velocity();
+	else:	
+		realVelocity = (global_position - prevPosition)/delta;
 		
+	for i in 3:
+		if(abs(realVelocity[i]) < velocityZeroThreshold):
+			realVelocity[i] = 0.0;
+		
+	realSpeed = realVelocity.length();
+	if(realSpeed < speedZeroThreshold):
+		realSpeed = 0;
 	currentSpeed = velocity.length();
+	if(currentSpeed < speedZeroThreshold):
+		currentSpeed = 0;
+		
 	velocityX = velocity.x;
 	velocityY = velocity.y;
 	velocityZ = velocity.z;
+	
 	
 	if(is_zero_approx(currentSpeed)):
 		currentDirection = Vector3.ZERO;
@@ -94,3 +116,5 @@ func CalculateBasicStats(delta : float):
 	
 	lastNonZeroTopDownDirection2D.x = lastNonZeroTopDownDirection3D.x;
 	lastNonZeroTopDownDirection2D.y = lastNonZeroTopDownDirection3D.z;
+	
+	prevPosition = global_position;

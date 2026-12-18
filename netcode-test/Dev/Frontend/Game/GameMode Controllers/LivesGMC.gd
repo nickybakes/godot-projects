@@ -2,6 +2,7 @@ extends GameModeController
 class_name LivesGMC
 
 @export var clockDisplay : ClockDisplay;
+@export var suddenDeathRingUID : String;
 
 var maxTime : float = 60;
 var timeIsUp : bool = false;
@@ -11,6 +12,8 @@ func _ready() -> void:
 	if(LobbyManager.Lobby):
 		SetGameModeRules();
 		GameManager.Manager.GameModeRulesAreSet();
+		if(Network.IsHost()):
+			GameNetManager.GameNet.netObjectManager.SpawnNetObject(suddenDeathRingUID, {}, true);
 		
 func SetGameModeRules():
 	if(LobbyManager.Lobby):
@@ -41,7 +44,7 @@ func OnElimination(activator : int, victim : int):
 				controller.score = INT64_MAX;
 			numAlive += 1;
 		
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		if(numAlive <= 1):
 			GameManager.Manager.FinishGame.rpc();
 		
@@ -63,7 +66,7 @@ func _process(delta: float) -> void:
 			clockDisplay.DisplayTime(max(maxTime - gameTime, 0));
 			if(!timeIsUp && gameTime >= maxTime):
 				timeIsUp = true;
-				if(Network.currentLobby && Network.currentLobby.isHost):
+				if(Network.IsHost()):
 					GameManager.Manager.FinishGame.rpc();
 					TimeUp.rpc();
 		

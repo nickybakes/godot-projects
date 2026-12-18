@@ -32,8 +32,7 @@ gameModeControllersDict = Dictionary[int, String]({
 0: "uid://ochytfucmwmu",
 1: "uid://hqwaxqf05s1",
 2: "uid://cfsae0d16xd3u",
-3: "uid://cgdj7l5vxa3p",
-4: "uid://cgdj7l5vxa3p"
+3: "uid://cgdj7l5vxa3p"
 })
 collectibleManager = NodePath("CollectibleManager")
 gameFinishedMessage = NodePath("UI/Game Finished Message")

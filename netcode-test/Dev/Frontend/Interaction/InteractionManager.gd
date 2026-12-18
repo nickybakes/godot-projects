@@ -16,7 +16,7 @@ func _ready() -> void:
 	
 	
 func SendInteraction(interaction : Interaction):
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		SendHostInteraction(interaction.GetParams());
 	else:
 		rpc_id(1, "SendHostInteraction", interaction.GetParams());

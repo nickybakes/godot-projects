@@ -4,6 +4,7 @@ class_name BallVisualProfile
 @export_category("Roll")
 @export var rollSpeedScalar : float;
 @export var spinFaceMinSpeed : float;
+@export var pitchFaceMinSpeed : float;
 @export var pitchChangeSpeed : float;
 @export var rollStretchSpeedScalar : float;
 @export var maxRollStretch : float;

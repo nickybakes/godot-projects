@@ -76,13 +76,14 @@ size = Vector3(1.8614258, 0.653, 4.455)
 script = ExtResource("1_hobmr")
 metadata/_custom_type_script = "uid://cot4hd21yd7ka"
 
-[node name="GameSceneSetup" type="Node3D" parent="." unique_id=312988255 node_paths=PackedStringArray("spawnCircle", "respawnPointsParent", "ringPointsParent", "healthCollectibleSpawnPointsParent", "mapMax", "mapMin")]
+[node name="GameSceneSetup" type="Node3D" parent="." unique_id=312988255 node_paths=PackedStringArray("spawnCircle", "respawnPointsParent", "ringPointsParent", "healthCollectibleSpawnPointsParent", "mapCenter", "mapMax", "mapMin")]
 script = ExtResource("2_l7fay")
 spawnCircle = NodePath("../Spawn Circle")
 respawnPointsParent = NodePath("../Node3D/Respawn Points")
 battleRoyaleRingStartRadius = 45.0
 ringPointsParent = NodePath("../Node3D/Ring Points")
 healthCollectibleSpawnPointsParent = NodePath("../Node3D/Health Collectible Spawn Points")
+mapCenter = NodePath("../Map Center")
 mapMax = NodePath("../Map Max")
 mapMin = NodePath("../Map Min")
 metadata/_custom_type_script = "uid://lomqln3v0xvt"

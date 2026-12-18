@@ -28,7 +28,6 @@ enum GameMode
 	Timed,
 	BattleRoyale,
 	Spotlight,
-	KingOfTheHill,
 	Random = 9999,
 }
 

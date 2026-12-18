@@ -13,6 +13,7 @@ static var GSS : GameSceneSetup;
 
 @export var healthCollectibleSpawnPointsParent : Node3D;
 
+@export var mapCenter : Node3D;
 @export var mapMax : Node3D;
 @export var mapMin : Node3D;
 

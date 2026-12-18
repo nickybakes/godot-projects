@@ -15,6 +15,7 @@ root_path = NodePath(".")
 replication_config = SubResource("SceneReplicationConfig_bv7ot")
 script = ExtResource("1_htsjf")
 clockDisplay = NodePath("Clock Display")
+suddenDeathRingUID = "uid://b7y4ns41ayelj"
 resultTableHeaderPrefab = NodePath("PRE_ResultTableHeader_01")
 resultDisplayPrefab = NodePath("PRE_ResultDisplay_01")
 metadata/_custom_type_script = "uid://5045oppllw3h"

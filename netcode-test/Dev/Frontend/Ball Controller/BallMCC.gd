@@ -124,6 +124,9 @@ func DoStateTransitionByIndex(nextStateIndex : int):
 func CalculateRequestedMoveDirection(delta : float):
 	if(inputDevice):
 		requestedMoveDirection = Vector3(inputDevice.moveInput.x, 0, -inputDevice.moveInput.y);
+		
+func IsStriking() -> bool:
+	return currentSpeed >= traits.minRequiredStrikeSpeed && strikeCooldown.IsCooledDown() && invulnStat.value == 0.0 && interactive && !blocking;
 
 func TakeDamageFromStrike(activator : BallMCC, activatorSpeed : float, activatorElectric : float) -> float:
 	if(GameManager.Manager.gameFinished):

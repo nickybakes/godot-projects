@@ -22,7 +22,7 @@ var changeDirTime : float = 0.0;
 
 func DoSpawnParams():
 	super();
-	#if(Network.currentLobby && Network.currentLobby.isHost):
+	#if(Network.IsHost()):
 		#radius = GameSceneSetup.GSS.battleRoyaleRingStartRadius;
 		#var ringPoint = GameSceneSetup.GSS.GetRandomRingPoint();
 		#finalRingRadius = ringPoint.GetFinalRingRadius();

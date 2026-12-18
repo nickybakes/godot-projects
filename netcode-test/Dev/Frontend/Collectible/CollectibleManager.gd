@@ -40,7 +40,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if(Network.currentLobby && Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		collectibleSpawnTimer += delta;
 		if(collectibleSpawnTimer >= collectibleSpawnTime):
 			collectibleSpawnTimer = 0.0;

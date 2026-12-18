@@ -40,7 +40,7 @@ func _ready() -> void:
 	mapOption.ValueChanged.connect(OptionChanged);
 	gameModeOption.ValueChanged.connect(OptionChanged);
 	
-	if(LobbyManager.Lobby && Network.currentLobby.isHost):
+	if(LobbyManager.Lobby && Network.IsHost()):
 		UpdateMatchOptions(LobbyManager.Lobby.matchOptions);
 		pass;
 	else:

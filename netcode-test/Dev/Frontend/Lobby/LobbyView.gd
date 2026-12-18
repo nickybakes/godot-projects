@@ -11,7 +11,7 @@ var gameStarted := false;
 
 
 func _ready():
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		OnHostSuccess();
 	else:
 		OnJoinSuccess();
@@ -26,7 +26,7 @@ func CheckForStartGameInput():
 		for playerToken in LobbyManager.Lobby.playerTokens:
 			if(playerToken.inputDevice):
 				if(playerToken.inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.StartGame)):
-					if(Network.currentLobby.isHost):
+					if(Network.IsHost()):
 						RequestStartGame();
 					else:
 						rpc_id(1, 'RequestStartGame');
