@@ -47,6 +47,11 @@ var currentDirection : Vector3;
 
 var prevPosition : Vector3;
 
+func MoveToGround(iterations : int = 20):
+	for i in iterations:
+		velocity = Vector3.DOWN * 10;
+		move_and_collide(velocity);
+		velocity = Vector3.ZERO;
 
 func CalculateBasicStats(delta : float):
 	CalculateRequestedMoveDirection(delta);

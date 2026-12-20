@@ -64,6 +64,7 @@ overSpeedLimitDirectionalControl = 2.74
 overSpeedMoveControl = 10.0
 overSpeedDeceleration = 4.0
 wallMaxDotProduct = 0.2
+wallMaxRequiredSpeed = 15.0
 basicBounceMoveControlCooldown = SubResource("Curve_pqr02")
 autoAimPowerBySpeedCurve = SubResource("Curve_qrgwy")
 autoAimCooldown = SubResource("Curve_c74sw")

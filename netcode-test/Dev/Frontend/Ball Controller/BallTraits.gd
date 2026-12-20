@@ -13,6 +13,7 @@ class_name BallTraits
 @export var overSpeedMoveControl : float = 5;
 @export var overSpeedDeceleration : float = 1.0;
 @export_range(0.0, 1.0, .01) var wallMaxDotProduct : float = .3;
+@export var wallMaxRequiredSpeed : float = 20.0;
 @export var basicBounceMoveControlCooldown : Curve
 
 @export_category("Auto Aim")

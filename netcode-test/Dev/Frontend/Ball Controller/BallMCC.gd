@@ -206,6 +206,7 @@ func _ready() -> void:
 	currentStateStorage.storedNode = currentState;
 	previousState = currentState;
 	currentPhysics.mcc = self;
+	MoveToGround();
 
 func _physics_process(delta: float) -> void:
 	CalculateBasicStats(delta);

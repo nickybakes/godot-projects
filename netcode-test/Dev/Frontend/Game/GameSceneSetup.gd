@@ -3,6 +3,7 @@ class_name GameSceneSetup
 
 static var GSS : GameSceneSetup;
 
+@export var spawnPointsParent : Node3D;
 @export var spawnCircle : Node3D;
 @export_range(0, 1, .01) var spawnOffset : float;
 
@@ -25,6 +26,7 @@ var availableCollectibleSpawnPoints : Array[CollectibleSpawnPoint];
 
 func _ready() -> void:
 	GSS = self;
+	spawnPointsParent.visible = false;
 	spawnCircle.visible = false;
 	GatherRespawnPoints();
 	GatherRingPoints();
@@ -57,7 +59,16 @@ func GetRandomRingPoint() -> RingPoint:
 	return ringPoints.pick_random();
 
 func GetSpawnPosition(spawnIndex : int, totalSpawns : int) -> Vector3:
-	totalSpawns = max(totalSpawns, 1);
+	return GetPositionFromSpawnPoints(spawnIndex, totalSpawns);
+
+func GetPositionFromSpawnPoints(spawnIndex : int, totalSpawns : int) -> Vector3:
+	var spawnContainer : Node3D = spawnPointsParent.get_child(totalSpawns - 1);
+	var spawnPoint : Node3D = spawnContainer.get_child(spawnIndex);
+	
+	return spawnPoint.global_position;
+	
+
+func GetPositionOnSpawnCircle(spawnIndex : int, totalSpawns : int) -> Vector3:
 	var newPosition = Vector3.ZERO;
 	newPosition.y = spawnCircle.position.y;
 	

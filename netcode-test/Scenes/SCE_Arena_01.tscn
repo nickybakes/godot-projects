@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cot4hd21yd7ka" path="res://Dev/Backend/App/Scene.gd" id="1_0hxaj"]
 [ext_resource type="Material" uid="uid://dsqom3ceceiyc" path="res://Art/Materials/M_DevEnv_01.tres" id="1_avklc"]
+[ext_resource type="PackedScene" uid="uid://b1ecrfy4c5l5v" path="res://Dev/Frontend/Objects/Spawn Point.tscn" id="2_b4p5q"]
 [ext_resource type="Script" uid="uid://n8hbkua4cygf" path="res://Dev/Frontend/Game/GamerView.gd" id="3_fg3k8"]
 [ext_resource type="Script" uid="uid://m3l5b2c2wr0k" path="res://Dev/Frontend/Camera/CameraFocuser.gd" id="4_2j8qv"]
 [ext_resource type="Script" uid="uid://lomqln3v0xvt" path="res://Dev/Frontend/Game/GameSceneSetup.gd" id="4_8lxd5"]
@@ -48,7 +49,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_2j8qv"]
 _limits = [0.0, 48.0, 0.0, 1.0]
-_data = [Vector2(0, 17.148546), 0.0, 57.07073, 0, 0, Vector2(0.30131826, 38.226242), 49.677708, 49.677708, 0, 0, Vector2(1, 48), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 20.61972), 0.0, 57.07073, 0, 0, Vector2(0.30131826, 38.226242), 49.677708, 49.677708, 0, 0, Vector2(1, 48), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_tub6l"]
@@ -71,7 +72,7 @@ data = PackedVector3Array(2.8151, -0.0413, 4.9856, -0.018299999, -0.119399995, 8
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_aa2jd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rvs67"]
-size = Vector3(1.175, 0.653, 4.455)
+size = Vector3(1.175, 0.7757988, 4.455)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ohrcc"]
 size = Vector3(1.8614258, 0.653, 4.455)
@@ -83,8 +84,142 @@ size = Vector3(5.270758, 5.163966, 6.468384)
 script = ExtResource("1_0hxaj")
 metadata/_custom_type_script = "uid://cot4hd21yd7ka"
 
-[node name="GameSceneSetup" type="Node3D" parent="." unique_id=312988255 node_paths=PackedStringArray("spawnCircle", "respawnPointsParent", "ringPointsParent", "healthCollectibleSpawnPointsParent", "mapCenter", "mapMax", "mapMin")]
+[node name="Spawn Points" type="Node3D" parent="." unique_id=1141089188]
+
+[node name="1" type="Node3D" parent="Spawn Points" unique_id=1437573234]
+
+[node name="Spawn Point 01" parent="Spawn Points/1" unique_id=1804729252 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7818146, 0)
+
+[node name="2" type="Node3D" parent="Spawn Points" unique_id=1131100943]
+visible = false
+
+[node name="Spawn Point 01" parent="Spawn Points/2" unique_id=1156748742 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.666868, 4.8535347, 2.5460281)
+
+[node name="Spawn Point 02" parent="Spawn Points/2" unique_id=985159309 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.667, 4.854, 2.546)
+
+[node name="3" type="Node3D" parent="Spawn Points" unique_id=2066667318]
+visible = false
+
+[node name="Spawn Point 01" parent="Spawn Points/3" unique_id=407461368 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.666868, 4.8535347, 2.5460281)
+
+[node name="Spawn Point 02" parent="Spawn Points/3" unique_id=1158943160 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.667, 4.854, 2.546)
+
+[node name="Spawn Point 03" parent="Spawn Points/3" unique_id=2067020069 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.854, -9.694519)
+
+[node name="4" type="Node3D" parent="Spawn Points" unique_id=1362937526]
+visible = false
+
+[node name="Spawn Point 01" parent="Spawn Points/4" unique_id=2004186882 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.666868, 4.8535347, 2.5460281)
+
+[node name="Spawn Point 02" parent="Spawn Points/4" unique_id=430843389 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.667, 4.854, 2.546)
+
+[node name="Spawn Point 03" parent="Spawn Points/4" unique_id=1457892848 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.59985, 4.8535347, -6.206114)
+
+[node name="Spawn Point 04" parent="Spawn Points/4" unique_id=798323920 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.599981, 4.854, -6.206142)
+
+[node name="5" type="Node3D" parent="Spawn Points" unique_id=499132345]
+visible = false
+
+[node name="Spawn Point 01" parent="Spawn Points/5" unique_id=1332321676 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.666868, 4.8535347, 2.5460281)
+
+[node name="Spawn Point 02" parent="Spawn Points/5" unique_id=574905946 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.667, 4.854, 2.546)
+
+[node name="Spawn Point 03" parent="Spawn Points/5" unique_id=1978969632 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.59985, 4.8535347, -6.206114)
+
+[node name="Spawn Point 04" parent="Spawn Points/5" unique_id=345095182 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.599981, 4.854, -6.206142)
+
+[node name="Spawn Point 05" parent="Spawn Points/5" unique_id=1701814927 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.854, -9.694519)
+
+[node name="6" type="Node3D" parent="Spawn Points" unique_id=341266998]
+visible = false
+
+[node name="Spawn Point 01" parent="Spawn Points/6" unique_id=873240467 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.419694, 4.8535347, 4.7732944)
+
+[node name="Spawn Point 02" parent="Spawn Points/6" unique_id=268548606 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.419826, 4.854, 4.7732663)
+
+[node name="Spawn Point 03" parent="Spawn Points/6" unique_id=1416084054 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9508705, 4.8535347, -3.0087204)
+
+[node name="Spawn Point 04" parent="Spawn Points/6" unique_id=1589963660 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.951002, 4.854, -3.0087485)
+
+[node name="Spawn Point 05" parent="Spawn Points/6" unique_id=343359666 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.662, 4.854, -9.695)
+
+[node name="Spawn Point 06" parent="Spawn Points/6" unique_id=126640179 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.662052, 4.854, -9.694519)
+
+[node name="7" type="Node3D" parent="Spawn Points" unique_id=6915999]
+visible = false
+
+[node name="Spawn Point 01" parent="Spawn Points/7" unique_id=1091718752 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.419694, 4.8535347, 5.822295)
+
+[node name="Spawn Point 02" parent="Spawn Points/7" unique_id=205595167 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.419826, 4.854, 5.822267)
+
+[node name="Spawn Point 03" parent="Spawn Points/7" unique_id=590480871 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1.0734808, 0, 0, 0, 1, 0, 0, 0, 1, 13.902516, 4.8535347, -0.72626114)
+
+[node name="Spawn Point 04" parent="Spawn Points/7" unique_id=1443961507 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1.0734808, 0, 0, 0, 1, 0, 0, 0, 1, -13.902648, 4.854, -0.7262893)
+
+[node name="Spawn Point 05" parent="Spawn Points/7" unique_id=1022742438 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.856604, 4.854, -6.8306665)
+
+[node name="Spawn Point 06" parent="Spawn Points/7" unique_id=1930683006 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.856655, 4.854, -6.830186)
+
+[node name="Spawn Point 07" parent="Spawn Points/7" unique_id=1429930504 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.854, -9.8275585)
+
+[node name="8" type="Node3D" parent="Spawn Points" unique_id=1589775307]
+visible = false
+
+[node name="Spawn Point 01" parent="Spawn Points/8" unique_id=374594795 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.419694, 4.8535347, 5.822295)
+
+[node name="Spawn Point 02" parent="Spawn Points/8" unique_id=1902865568 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.419826, 4.854, 5.822267)
+
+[node name="Spawn Point 03" parent="Spawn Points/8" unique_id=1817190215 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1.0734808, 0, 0, 0, 1, 0, 0, 0, 1, 13.902516, 4.8535347, -0.060135365)
+
+[node name="Spawn Point 04" parent="Spawn Points/8" unique_id=175558870 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1.0734808, 0, 0, 0, 1, 0, 0, 0, 1, -13.902648, 4.854, -0.060163498)
+
+[node name="Spawn Point 05" parent="Spawn Points/8" unique_id=440798568 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.258953, 4.854, -5.098742)
+
+[node name="Spawn Point 06" parent="Spawn Points/8" unique_id=1504993761 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.259005, 4.854, -5.0982614)
+
+[node name="Spawn Point 07" parent="Spawn Points/8" unique_id=221982865 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.928504, 4.854, -8.628536)
+
+[node name="Spawn Point 08" parent="Spawn Points/8" unique_id=851035889 instance=ExtResource("2_b4p5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.929, 4.854, -8.629)
+
+[node name="GameSceneSetup" type="Node3D" parent="." unique_id=312988255 node_paths=PackedStringArray("spawnPointsParent", "spawnCircle", "respawnPointsParent", "ringPointsParent", "healthCollectibleSpawnPointsParent", "mapCenter", "mapMax", "mapMin")]
 script = ExtResource("4_8lxd5")
+spawnPointsParent = NodePath("../Spawn Points")
 spawnCircle = NodePath("../Spawn Circle")
 respawnPointsParent = NodePath("../Respawn Points")
 battleRoyaleRingStartRadius = 35.0
@@ -138,12 +273,13 @@ current = true
 fov = 28.6
 
 [node name="CameraTester" type="Node3D" parent="." unique_id=1347627551]
+visible = false
 script = ExtResource("8_spc8p")
 metadata/_custom_type_script = "uid://c1e658dm1eofu"
 
 [node name="Step 01" type="Node3D" parent="CameraTester" unique_id=420058678]
 
-[node name="Point 01" parent="CameraTester/Step 01" unique_id=1804729252 instance=ExtResource("9_dt4n5")]
+[node name="Point 01" parent="CameraTester/Step 01" unique_id=2025265610 instance=ExtResource("9_dt4n5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.733559, 10.824097, -11.906178)
 
 [node name="Point 02" parent="CameraTester/Step 01" unique_id=1469728428 instance=ExtResource("9_dt4n5")]
@@ -513,7 +649,7 @@ angleScaleForSort = null
 metadata/_custom_type_script = "uid://bcto6rms05cu8"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boost Region 01" unique_id=2141306140]
-transform = Transform3D(0.9743785, 0.22491436, 0, -0.22491436, 0.9743785, 0, 0, 0, 1, 0, -0.516, 0)
+transform = Transform3D(0.9743785, 0.22491436, 0, -0.22491436, 0.9743785, 0, 0, 0, 1, 0.013809681, -0.4561739, 0)
 shape = SubResource("BoxShape3D_rvs67")
 debug_color = Color(1, 0.5, 0, 1)
 
@@ -533,7 +669,7 @@ angleScaleForSort = null
 metadata/_custom_type_script = "uid://bcto6rms05cu8"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boost Region 02" unique_id=1851065083]
-transform = Transform3D(0.9743785, 0.22491436, 0, -0.22491436, 0.9743785, 0, 0, 0, 1, 0, -0.516, 0)
+transform = Transform3D(0.9743785, 0.22491436, 0, -0.22491436, 0.9743785, 0, 0, 0, 1, 0.013809681, -0.4561739, 0)
 shape = SubResource("BoxShape3D_rvs67")
 debug_color = Color(1, 0.5, 0, 1)
 

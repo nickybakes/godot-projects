@@ -93,7 +93,7 @@ func MoveAndCollide(delta : float):
 		
 		if(!isBasicBounce && !isSlam):
 			mcc.velocity = mcc.velocity.slide(collision.get_normal());
-			if(slideHitWall && collisionDotProduct < mcc.traits.basicBounceMinDotProduct):
+			if(slideHitWall && mcc.currentSpeed < mcc.traits.wallMaxRequiredSpeed && collisionDotProduct < mcc.traits.basicBounceMinDotProduct):
 				var newSpeed = mcc.velocity.length();
 				if(newSpeed > 0):
 					var newDir = mcc.velocity / newSpeed;
