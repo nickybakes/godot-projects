@@ -29,6 +29,8 @@
 [ext_resource type="ArrayMesh" uid="uid://bmi4j2vum42a2" path="res://Art/Models/SM_ArenaRoundBoosts_01.glb" id="26_l7fay"]
 [ext_resource type="Script" uid="uid://bcto6rms05cu8" path="res://Dev/Frontend/Objects/BoostRegion.gd" id="27_iilf5"]
 [ext_resource type="Script" uid="uid://dxv8kvcsd3wbg" path="res://Dev/Frontend/Objects/SurfaceStickRegion.gd" id="28_wickk"]
+[ext_resource type="Script" uid="uid://c1e658dm1eofu" path="res://Dev/Frontend/Camera/CameraTester.gd" id="30_a2pwi"]
+[ext_resource type="PackedScene" uid="uid://ci2rc4bc7b4xr" path="res://Dev/Frontend/Camera/Camera Test Point.tscn" id="31_2ppw0"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_c5qv8"]
 top_radius = 1.0
@@ -42,19 +44,19 @@ _limits = [2.5, 15.0, 0.0, 8.0]
 _data = [Vector2(0, 4.535714), 0.0, 0.0, 0, 0, Vector2(3.2744188, 15), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="Curve" id="Curve_2j8qv"]
-_limits = [-20.0, 49.3, 0.0, 1.0]
-_data = [Vector2(0, 3.498272), 0.0, 0.0, 0, 0, Vector2(0.20279719, 9.472408), 54.269005, 54.269005, 0, 0, Vector2(1, 37.749996), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_oqk46"]
+_limits = [0.0, 65.0, 0.0, 1.0]
+_data = [Vector2(0, 22.621147), 0.0, 57.07073, 0, 0, Vector2(0.30885124, 48.52941), 49.677708, 49.677708, 0, 0, Vector2(1, 65), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="Curve" id="Curve_pl38v"]
-_limits = [-7.0, 7.0, 0.0, 1.0]
-_data = [Vector2(0.050420165, 0.8615384), 0.0, 0.0, 0, 0, Vector2(0.45798326, 1.4780879), 0.0, 0.0, 0, 0, Vector2(0.85560346, 0), 0.0, 0.0, 0, 0]
-point_count = 3
+[sub_resource type="Curve" id="Curve_335f8"]
+_limits = [0.0, 20.0, -0.3, 0.5]
+_data = [Vector2(-0.12372883, 20), 0.0, 0.0, 0, 0, Vector2(0.4080979, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[sub_resource type="Curve" id="Curve_dofbk"]
-_limits = [0.0, 2.0, 0.0, 2.0]
-_data = [Vector2(1.0215517, 0), 0.0, 0.39248118, 0, 0, Vector2(2, 1), 0.94354093, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_a2pwi"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0.6685499, 0), 0.0, 12.614265, 0, 0, Vector2(1, 6.651982), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_iilf5"]
@@ -95,7 +97,6 @@ cast_shadow = 0
 mesh = SubResource("CylinderMesh_c5qv8")
 
 [node name="CameraManager" type="Node3D" parent="." unique_id=104827752 node_paths=PackedStringArray("camera", "focuser", "shaker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.25, 26.959)
 script = ExtResource("3_iilf5")
 camera = NodePath("Camera Rotation/Camera Focuser/Camera Shaker/Camera3D")
 focuser = NodePath("Camera Rotation/Camera Focuser")
@@ -114,12 +115,12 @@ mapMax = NodePath("../../../Map Max")
 mapMin = NodePath("../../../Map Min")
 camMax = NodePath("../../../Cam Max")
 camMin = NodePath("../../../Cam Min")
-radiusMultiplier = Vector3(1, 2, 1.635)
-finalPositionMultiplier = Vector3(1, 1.25, 1)
+radiusMultiplier = Vector3(1, 2, 1)
+enableCameraAreas = false
 heightOffsetTransitionTime = SubResource("Curve_wickk")
-zoomSizeCurve = SubResource("Curve_2j8qv")
-heightOffsetByZoomCurve = SubResource("Curve_pl38v")
-heightOffsetByTotalStrengthCurve = SubResource("Curve_dofbk")
+zoomSizeCurve = SubResource("Curve_oqk46")
+zoomByEdgeDistance = SubResource("Curve_335f8")
+heightOffsetByDistanceToBottomEdge = SubResource("Curve_a2pwi")
 metadata/_custom_type_script = "uid://m3l5b2c2wr0k"
 
 [node name="Camera Shaker" type="Node3D" parent="CameraManager/Camera Rotation/Camera Focuser" unique_id=1471909736]
@@ -133,6 +134,7 @@ fov = 28.6
 
 [node name="Camera Areas" type="Node3D" parent="." unique_id=771350208]
 transform = Transform3D(1.5436482, 0, 0, 0, 1.303, 0, 0, 0, 1.303, 0, 0, 0)
+visible = false
 
 [node name="Camera Area 01" parent="Camera Areas" unique_id=1513741236 instance=ExtResource("8_hobmr")]
 transform = Transform3D(9.277893, 0, 0, 0, 7.588006, 0, 0, 0, 27.649, -13.842017, 3.544526, -1.38)
@@ -168,10 +170,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.939428, 19.884773, 10.7816
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.960388, 0.108, -17.895403)
 
 [node name="Cam Max" type="Node3D" parent="." unique_id=1585978797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.458275, 50, 10.075392)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.954, 10.799, 11.348)
 
 [node name="Cam Min" type="Node3D" parent="." unique_id=1283171268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.349, 4.206, -35.385)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.567, 0, -15.45)
 
 [node name="Gamer View" type="Control" parent="." unique_id=1179506821 node_paths=PackedStringArray("hub")]
 layout_mode = 3
@@ -483,6 +485,104 @@ metadata/_custom_type_script = "uid://dxv8kvcsd3wbg"
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1.0000015, 0, 2.9802322e-08, 0, 1, -0.34321117, 0, 0)
 shape = SubResource("BoxShape3D_oqk46")
 debug_color = Color(1, 0.5, 0, 1)
+
+[node name="CameraTester" type="Node3D" parent="Node3D" unique_id=413049113]
+script = ExtResource("30_a2pwi")
+metadata/_custom_type_script = "uid://c1e658dm1eofu"
+
+[node name="Step 01" type="Node3D" parent="Node3D/CameraTester" unique_id=538610719]
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 01" unique_id=1804729252 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.733559, 10.824097, -11.906178)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 01" unique_id=456583463 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9007039, 1.5593033, 4.626257)
+
+[node name="Step 02" type="Node3D" parent="Node3D/CameraTester" unique_id=1045531988]
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 02" unique_id=410346440 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.733559, 10.824097, -11.906178)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 02" unique_id=1120586541 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.028872, 4.9960003, 4.6270843)
+
+[node name="Step 03" type="Node3D" parent="Node3D/CameraTester" unique_id=142779114]
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 03" unique_id=652168849 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.733559, 10.824097, -11.906178)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 03" unique_id=1133057604 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.99961, 11.126898, -11.736136)
+
+[node name="Step 04" type="Node3D" parent="Node3D/CameraTester" unique_id=1418776331]
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 04" unique_id=579761370 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.526907, 1.5593033, 4.626257)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 04" unique_id=895718320 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9007039, 1.5593033, 4.626257)
+
+[node name="Step 05" type="Node3D" parent="Node3D/CameraTester" unique_id=1947203534]
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 05" unique_id=803493734 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.526907, 1.5593033, -0.6959317)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 05" unique_id=1889788813 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9007039, 1.5593033, -0.6959317)
+
+[node name="Step 06" type="Node3D" parent="Node3D/CameraTester" unique_id=200330954]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.111835, 3.336464, 2.0143473)
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 06" unique_id=639527257 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.225, 1.559, -0.046)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 06" unique_id=601114551 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2249117, 1.5593033, -0.045850158)
+
+[node name="Step 07" type="Node3D" parent="Node3D/CameraTester" unique_id=993477924]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.4874735, 3.336464, 2.0143461)
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 07" unique_id=731018654 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.225, 1.559, -0.046)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 07" unique_id=31565827 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2249117, 1.5593033, -0.045850158)
+
+[node name="Step 08" type="Node3D" parent="Node3D/CameraTester" unique_id=1895099570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6704125, -9.182664)
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 08" unique_id=1147513850 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.526907, 1.5593033, -0.6959317)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 08" unique_id=1042186996 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9007039, 1.5593033, -0.6959317)
+
+[node name="Step 09" type="Node3D" parent="Node3D/CameraTester" unique_id=124631328]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -16.78922, 9.037527, -11.103791)
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 09" unique_id=1306184702 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.526907, 1.5593033, -0.6959317)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 09" unique_id=1997150151 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9007039, 1.5593033, -0.6959317)
+
+[node name="Step 10" type="Node3D" parent="Node3D/CameraTester" unique_id=113835019]
+transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 16.78769, 9.037527, -11.411133)
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 10" unique_id=249144342 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.526907, 1.5593033, -0.6959317)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 10" unique_id=225396751 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9007039, 1.5593033, -0.6959317)
+
+[node name="Step 11" type="Node3D" parent="Node3D/CameraTester" unique_id=954725000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6704125, -9.182663)
+
+[node name="Point 01" parent="Node3D/CameraTester/Step 11" unique_id=156883399 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.526907, 1.5593033, -0.6959317)
+
+[node name="Point 02" parent="Node3D/CameraTester/Step 11" unique_id=6270950 instance=ExtResource("31_2ppw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1307006, -1.1908412, 14.199933)
 
 [connection signal="area_entered" from="Node3D/Boost Region 01" to="Node3D/Boost Region 01" method="OnBallEnteredThis"]
 [connection signal="area_exited" from="Node3D/Boost Region 01" to="Node3D/Boost Region 01" method="OnBallExitedThis"]

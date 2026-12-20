@@ -12,17 +12,13 @@ class_name CameraFocuser
 
 @export var radiusMultiplier : Vector3 = Vector3(1.0, 1.667, 1.0);
 
-@export var finalPositionOffset : Vector3 = Vector3(0.0, 0.0, 0.0);
-@export var finalPositionMultiplier : Vector3 = Vector3(1.0, 1.2, 1.0);
-
 @export var enableCameraAreas : bool = true;
 
 @export var heightOffsetTransitionTime : Curve;
 
 @export var zoomSizeCurve : Curve;
-@export var heightOffsetByZoomCurve : Curve;
-@export var heightOffsetByTotalStrengthCurve : Curve;
-@export var singleTargetHeightOffset : float;
+@export var zoomByEdgeDistance : Curve;
+@export var heightOffsetByDistanceToBottomEdge : Curve;
 
 var mapSize : Vector3;
 var mapTopDownRatio : float;
@@ -31,6 +27,8 @@ var mapRadius : float;
 var targets : Array[CameraTarget];
 var areas : Array[CameraArea];
 var currentHeightOffset : float = 0.0;
+
+var prevPos : Vector3;
 
 
 # Called when the node enters the scene tree for the first time.
@@ -86,31 +84,46 @@ func _process(delta: float) -> void:
 	biasedCenter.x = clamp(biasedCenter.x, camMin.global_position.x, camMax.global_position.x);
 	biasedCenter.z = clamp(biasedCenter.z, camMin.global_position.z, camMax.global_position.z);
 	
-	var camMinHeight = camMin.global_position.y;
+	#var camMinHeight = camMin.global_position.y;
+	##
+	##if(enableCameraAreas):
+		##var newAreaHeightOffset : float = 0.0;
+		##for area in areas:
+			##if(area.PointInsideArea(biasedCenter)):
+				##newAreaHeightOffset = area.minHeightOffset;
+				##pass;
+		##
+		##var diff = abs(newAreaHeightOffset - currentHeightOffset);
+		##currentHeightOffset = move_toward(currentHeightOffset, newAreaHeightOffset, heightOffsetTransitionTime.sample(diff) * delta);		
+		##camMinHeight += currentHeightOffset;
 	
-	if(enableCameraAreas):
-		var newAreaHeightOffset : float = 0.0;
-		for area in areas:
-			if(area.PointInsideArea(biasedCenter)):
-				newAreaHeightOffset = area.minHeightOffset;
-				pass;
-		
-		var diff = abs(newAreaHeightOffset - currentHeightOffset);
-		currentHeightOffset = move_toward(currentHeightOffset, newAreaHeightOffset, heightOffsetTransitionTime.sample(diff) * delta);		
-		camMinHeight += currentHeightOffset;
-	
-	biasedCenter.y = clamp(biasedCenter.y, camMinHeight, camMax.global_position.y);
+	biasedCenter.y = clamp(biasedCenter.y, camMin.global_position.y, camMax.global_position.y);
 	
 	var finalPos = Vector3(biasedCenter.x, biasedCenter.y, biasedCenter.z);
-	finalPos += finalPositionOffset;
-	finalPos *= finalPositionMultiplier;
 	var radiusPercentage = radius / mapRadius;
 	
 	var zoom = zoomSizeCurve.sample(radiusPercentage);
-	
+
 	position.z = zoom;
-	var heightOffset = heightOffsetByZoomCurve.sample(radiusPercentage);
-	heightOffset = lerp(singleTargetHeightOffset, heightOffset, heightOffsetByTotalStrengthCurve.sample(totalStrength));
-	finalPos.y += heightOffset;
+	var newPos = lerp(prevPos, finalPos, .5);
+	cameraRotation.position = newPos;
+	prevPos = newPos;
 	
-	cameraRotation.position = lerp(cameraRotation.position, finalPos, .5);
+	var extraZoom = 0;
+	var heightOffset = 0;
+	for target in targets:
+		var strength = target.GetStrength();
+		var position : Vector3 = lerp(actualCenter, target.GetPosition(), strength);
+		var projectedPos = CameraManager.CM.camera.unproject_position(position) / CameraManager.CM.camera.get_viewport().get_visible_rect().size;
+		var distToEdge = .5 - projectedPos.distance_to(Vector2(.5, .5));
+		
+		var newExtraZoom = zoomByEdgeDistance.sample(distToEdge);
+		extraZoom = max(extraZoom, newExtraZoom);
+		
+		var newHeightOffset = heightOffsetByDistanceToBottomEdge.sample(projectedPos.y);
+		heightOffset = max(heightOffset, newHeightOffset);
+		pass;
+	pass
+	
+	position.z += extraZoom;
+	cameraRotation.position.y -= heightOffset;

@@ -4,6 +4,7 @@ class_name CameraTarget
 
 
 @export var goalStrength = 1.0;
+@export var startingStrength = 1.0;
 @export var maxStrength = 1.0;
 @export var minStrength = 0.0;
 @export var transitionSpeed : float = 1.0;
@@ -15,6 +16,7 @@ var goalHeightOffset : float = 0.0;
 var strength = 1.0;
 
 func _ready() -> void:
+	strength = startingStrength;
 	CameraManager.CM.focuser.AddTarget(self);
 	pass;
 

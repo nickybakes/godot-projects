@@ -24,7 +24,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_qrgwy"]
 _limits = [0.0, 7.0, 0.0, 40.0]
-_data = [Vector2(13.221289, 0), 0.0, 1.1526304, 0, 0, Vector2(17.622377, 2.2931037), 0.22921605, 0.22921605, 0, 0, Vector2(40, 4.4655175), 0.0, 0.0, 0, 0]
+_data = [Vector2(13.221289, 0), 0.0, 1.1526304, 0, 0, Vector2(17.702448, 2.8506784), 0.22921605, 0.22921605, 0, 0, Vector2(40, 5.0361986), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_pqr02"]
@@ -63,6 +63,7 @@ overSpeedThreshold = 7.0
 overSpeedLimitDirectionalControl = 2.74
 overSpeedMoveControl = 10.0
 overSpeedDeceleration = 4.0
+wallMaxDotProduct = 0.2
 basicBounceMoveControlCooldown = SubResource("Curve_pqr02")
 autoAimPowerBySpeedCurve = SubResource("Curve_qrgwy")
 autoAimCooldown = SubResource("Curve_c74sw")

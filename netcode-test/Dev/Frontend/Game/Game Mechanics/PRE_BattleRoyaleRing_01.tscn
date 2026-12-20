@@ -62,7 +62,8 @@ metadata/_custom_type_script = "uid://bcqjolj5y51g4"
 [node name="CameraTarget" type="Node3D" parent="PRE_RingOfFireVisual_01" unique_id=1870986830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4369018, 0)
 script = ExtResource("3_g3jvh")
-goalStrength = 0.75
+goalStrength = 0.0
+startingStrength = 0.0
 metadata/_custom_type_script = "uid://fxck7cgoc485"
 
 [node name="P_Ember_01" type="Node3D" parent="PRE_RingOfFireVisual_01" unique_id=605303476 node_paths=PackedStringArray("particleContainer", "particles", "raycast")]

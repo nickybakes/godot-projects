@@ -6,6 +6,7 @@ var mcc : BallMCC;
 const MAX_ANGLE = PI * .5;
 var onSurface := false;
 var onFloor := false;
+var slideHitWall := false;
 
 var collision : KinematicCollision3D;
 var currentSurfaceNormal := Vector3.UP;
@@ -38,6 +39,7 @@ func MoveAndCollide(delta : float):
 	isBasicBounce = false;
 	isSlam = false;
 	isStickyBounce = false;
+	slideHitWall = false;
 	var collided = mcc.move_and_slide();
 	onFloor = false;
 	if(collided):
@@ -51,6 +53,13 @@ func MoveAndCollide(delta : float):
 		mcc.slamRegion.rotation.z = -collision.get_normal().x * MAX_ANGLE;
 		mcc.slamRegion.rotation.x = collision.get_normal().z * MAX_ANGLE;
 		slamRotation = mcc.slamRegion.rotation;
+		
+		var multiCollisionDot = 0;
+		if(mcc.get_slide_collision_count() > 1):
+			multiCollisionDot = mcc.get_slide_collision(0).get_normal().dot( mcc.get_slide_collision(1).get_normal());
+			multiCollisionDot = abs(multiCollisionDot);
+			if(multiCollisionDot < mcc.traits.wallMaxDotProduct):
+				slideHitWall = true;
 		
 		if(collision.get_normal() != currentSurfaceNormal || !onSurface):
 			currentSurfaceNormal = collision.get_normal();
@@ -69,7 +78,7 @@ func MoveAndCollide(delta : float):
 				slamSpeed = mcc.currentSpeed;
 				pass;
 				
-			if(canBasicBounce && collisionDotProduct > mcc.traits.basicBounceMinDotProduct && mcc.currentSpeed >= mcc.traits.basicBounceRequiredMinSpeed):
+			if(canBasicBounce && collisionDotProduct >= mcc.traits.basicBounceMinDotProduct && mcc.currentSpeed >= mcc.traits.basicBounceRequiredMinSpeed):
 				basicBounceSpeed = mcc.currentSpeed;
 				if(mcc.currentSpeed > mcc.traits.stickyBounceRequiredMinSpeed):
 					isStickyBounce = true;
@@ -83,10 +92,12 @@ func MoveAndCollide(delta : float):
 				isBasicBounce = true;
 		
 		if(!isBasicBounce && !isSlam):
-			if(mcc.realSpeed > mcc.currentSpeed):
-				mcc.velocity = mcc.realVelocity.slide(collision.get_normal());
-			else:
-				mcc.velocity = mcc.velocity.slide(collision.get_normal());
+			mcc.velocity = mcc.velocity.slide(collision.get_normal());
+			if(slideHitWall && collisionDotProduct < mcc.traits.basicBounceMinDotProduct):
+				var newSpeed = mcc.velocity.length();
+				if(newSpeed > 0):
+					var newDir = mcc.velocity / newSpeed;
+					BounceVelocitySpecific(newDir, newSpeed, 0, 10, 1, 1);
 	
 	onSurface = collided;
 	pass;

@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_4sm07")
 rollSpeedScalar = 1.0
-spinFaceMinSpeed = 0.332
+spinFaceMinSpeed = 2.0
+pitchFaceMinSpeed = 3.0
 pitchChangeSpeed = 10.0
 rollStretchSpeedScalar = 0.03
 maxRollStretch = 1.5

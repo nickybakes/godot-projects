@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_o1gl7")
-minBounceSpeed = 2.0
+minBounceSpeed = 4.0
 maxBounceSpeed = 999999.0
 topDownSpeedScalar = 0.75
 verticalSpeedScalar = 0.453

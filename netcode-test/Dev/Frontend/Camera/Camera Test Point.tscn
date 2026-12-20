@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ci2rc4bc7b4xr"]
+
+[ext_resource type="Texture2D" uid="uid://dm82bfae8jix3" path="res://Art/Sprites/SPR_AvatarPlaceholder_01.png" id="1_t78r5"]
+
+[node name="Point 01" type="Node3D" unique_id=1804729252]
+
+[node name="Icon" type="Sprite3D" parent="." unique_id=262171184]
+transform = Transform3D(0.345, 0, 0, 0, 0.345, 0, 0, 0, 0.345, 0, 0, 0)
+billboard = 1
+texture = ExtResource("1_t78r5")
