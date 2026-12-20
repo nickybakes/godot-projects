@@ -31,6 +31,8 @@
 [ext_resource type="ArrayMesh" uid="uid://bmi4j2vum42a2" path="res://Art/Models/SM_ArenaRoundBoosts_01.glb" id="26_p5jk2"]
 [ext_resource type="Script" uid="uid://bcto6rms05cu8" path="res://Dev/Frontend/Objects/BoostRegion.gd" id="27_rvs67"]
 [ext_resource type="Script" uid="uid://dxv8kvcsd3wbg" path="res://Dev/Frontend/Objects/SurfaceStickRegion.gd" id="28_ohrcc"]
+[ext_resource type="Script" uid="uid://xq4ueya7vd4k" path="res://Dev/Frontend/Objects/CameraTargetRegion.gd" id="32_d1k2b"]
+[ext_resource type="Script" uid="uid://fxck7cgoc485" path="res://Dev/Frontend/Camera/CameraTarget.gd" id="32_tub6l"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_c5qv8"]
 top_radius = 1.0
@@ -56,7 +58,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_d1k2b"]
 _limits = [0.0, 10.0, 0.0, 1.0]
-_data = [Vector2(0.6685499, 0), 0.0, 12.614265, 0, 0, Vector2(1, 5), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.6685499, 0), 0.0, 12.614265, 0, 0, Vector2(1, 4.0271497), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_rvs67"]
@@ -73,6 +75,9 @@ size = Vector3(1.175, 0.653, 4.455)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ohrcc"]
 size = Vector3(1.8614258, 0.653, 4.455)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1k2b"]
+size = Vector3(5.270758, 5.163966, 6.468384)
 
 [node name="SCE_Arena_01" type="Node3D" unique_id=1067432091]
 script = ExtResource("1_0hxaj")
@@ -565,6 +570,43 @@ transform = Transform3D(1, 0, -2.9802322e-08, 0, 1.0000015, 0, 2.9802322e-08, 0,
 shape = SubResource("BoxShape3D_ohrcc")
 debug_color = Color(1, 0.5, 0, 1)
 
+[node name="Center Cam Target Region" type="Area3D" parent="." unique_id=2096771445 node_paths=PackedStringArray("cameraTarget")]
+transform = Transform3D(1.4450637, 0, 1.3241568, 0, 1.9600002, 0, -1.3241568, 0, 1.4450637, 14.988768, 10.651757, -9.923774)
+collision_layer = 64
+collision_mask = 4
+script = ExtResource("32_d1k2b")
+cameraTarget = NodePath("../Center Map Camera Target")
+setStrength = 0.5
+additive = true
+metadata/_custom_type_script = "uid://xq4ueya7vd4k"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Center Cam Target Region" unique_id=280798631]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1.0000015, 0, 2.9802322e-08, 0, 1, 1.0536175, 0.5030527, 0.22882009)
+shape = SubResource("BoxShape3D_d1k2b")
+debug_color = Color(0, 0.75, 1, 1)
+
+[node name="Center Cam Target Region2" type="Area3D" parent="." unique_id=317472179 node_paths=PackedStringArray("cameraTarget")]
+transform = Transform3D(-1.3241569, 0, 1.4450637, 0, 1.9600002, 0, -1.4450637, 0, -1.3241569, -14.989, 10.652, -9.924)
+collision_layer = 64
+collision_mask = 4
+script = ExtResource("32_d1k2b")
+cameraTarget = NodePath("../Center Map Camera Target")
+setStrength = 0.5
+additive = true
+metadata/_custom_type_script = "uid://xq4ueya7vd4k"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Center Cam Target Region2" unique_id=215205447]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1.0000015, 0, 2.9802322e-08, 0, 1, 1.0536175, 0.5030527, 0.22882009)
+shape = SubResource("BoxShape3D_d1k2b")
+debug_color = Color(0, 0.75, 1, 1)
+
+[node name="Center Map Camera Target" type="Node3D" parent="." unique_id=2012378368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1352272, 0.65953064)
+script = ExtResource("32_tub6l")
+goalStrength = 0.0
+startingStrength = 0.0
+metadata/_custom_type_script = "uid://fxck7cgoc485"
+
 [connection signal="area_entered" from="Boost Region 01" to="Boost Region 01" method="OnBallEnteredThis"]
 [connection signal="area_exited" from="Boost Region 01" to="Boost Region 01" method="OnBallExitedThis"]
 [connection signal="area_entered" from="Boost Region 02" to="Boost Region 02" method="OnBallEnteredThis"]
@@ -573,3 +615,7 @@ debug_color = Color(1, 0.5, 0, 1)
 [connection signal="area_exited" from="Surface Stick Region" to="Surface Stick Region" method="OnBallExitedThis"]
 [connection signal="area_entered" from="Surface Stick Region2" to="Surface Stick Region2" method="OnBallEnteredThis"]
 [connection signal="area_exited" from="Surface Stick Region2" to="Surface Stick Region2" method="OnBallExitedThis"]
+[connection signal="area_entered" from="Center Cam Target Region" to="Center Cam Target Region" method="OnBallEnteredThis"]
+[connection signal="area_exited" from="Center Cam Target Region" to="Center Cam Target Region" method="OnBallExitedThis"]
+[connection signal="area_entered" from="Center Cam Target Region2" to="Center Cam Target Region2" method="OnBallEnteredThis"]
+[connection signal="area_exited" from="Center Cam Target Region2" to="Center Cam Target Region2" method="OnBallExitedThis"]

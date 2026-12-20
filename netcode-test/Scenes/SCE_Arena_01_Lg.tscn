@@ -31,6 +31,8 @@
 [ext_resource type="Script" uid="uid://dxv8kvcsd3wbg" path="res://Dev/Frontend/Objects/SurfaceStickRegion.gd" id="28_wickk"]
 [ext_resource type="Script" uid="uid://c1e658dm1eofu" path="res://Dev/Frontend/Camera/CameraTester.gd" id="30_a2pwi"]
 [ext_resource type="PackedScene" uid="uid://ci2rc4bc7b4xr" path="res://Dev/Frontend/Camera/Camera Test Point.tscn" id="31_2ppw0"]
+[ext_resource type="Script" uid="uid://fxck7cgoc485" path="res://Dev/Frontend/Camera/CameraTarget.gd" id="32_2ppw0"]
+[ext_resource type="Script" uid="uid://xq4ueya7vd4k" path="res://Dev/Frontend/Objects/CameraTargetRegion.gd" id="32_6tlue"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_c5qv8"]
 top_radius = 1.0
@@ -56,7 +58,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_a2pwi"]
 _limits = [0.0, 10.0, 0.0, 1.0]
-_data = [Vector2(0.6685499, 0), 0.0, 12.614265, 0, 0, Vector2(1, 6.651982), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.6685499, 0), 0.0, 12.614265, 0, 0, Vector2(1, 5.248869), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_iilf5"]
@@ -73,6 +75,12 @@ size = Vector3(1.175, 0.653, 4.455)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oqk46"]
 size = Vector3(1.8614258, 0.653, 4.455)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_apqey"]
+size = Vector3(5.270758, 5.163966, 6.468384)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6tlue"]
+size = Vector3(5.270758, 5.163966, 6.468384)
 
 [node name="SCE_Arena_01" type="Node3D" unique_id=1067432091]
 script = ExtResource("1_hobmr")
@@ -584,6 +592,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.526907, 1.5593033, -0.6959
 [node name="Point 02" parent="Node3D/CameraTester/Step 11" unique_id=6270950 instance=ExtResource("31_2ppw0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1307006, -1.1908412, 14.199933)
 
+[node name="Center Cam Target Region" type="Area3D" parent="Node3D" unique_id=140507745 node_paths=PackedStringArray("cameraTarget")]
+transform = Transform3D(1.4450637, 0, 1.3241568, 0, 1.9600002, 0, -1.3241568, 0, 1.4450637, 14.988768, 10.651757, -9.923774)
+collision_layer = 64
+collision_mask = 4
+script = ExtResource("32_6tlue")
+cameraTarget = NodePath("../Center Map Camera Target")
+setStrength = 0.5
+additive = true
+metadata/_custom_type_script = "uid://xq4ueya7vd4k"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Center Cam Target Region" unique_id=903654292]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1.0000015, 0, 2.9802322e-08, 0, 1, 1.0536175, 0.5030527, 0.22882009)
+shape = SubResource("BoxShape3D_apqey")
+debug_color = Color(0, 0.75, 1, 1)
+
+[node name="Center Cam Target Region2" type="Area3D" parent="Node3D" unique_id=1206279543 node_paths=PackedStringArray("cameraTarget")]
+transform = Transform3D(-1.3241569, 0, 1.4450637, 0, 1.9600002, 0, -1.4450637, 0, -1.3241569, -14.989, 10.652, -9.924)
+collision_layer = 64
+collision_mask = 4
+script = ExtResource("32_6tlue")
+cameraTarget = NodePath("../Center Map Camera Target")
+setStrength = 0.5
+additive = true
+metadata/_custom_type_script = "uid://xq4ueya7vd4k"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Center Cam Target Region2" unique_id=2118575133]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1.0000015, 0, 2.9802322e-08, 0, 1, 1.0536175, 0.5030527, 0.22882009)
+shape = SubResource("BoxShape3D_6tlue")
+debug_color = Color(0, 0.75, 1, 1)
+
+[node name="Center Map Camera Target" type="Node3D" parent="Node3D" unique_id=1023666316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1352272, 0.65953064)
+script = ExtResource("32_2ppw0")
+goalStrength = 0.0
+startingStrength = 0.0
+metadata/_custom_type_script = "uid://fxck7cgoc485"
+
 [connection signal="area_entered" from="Node3D/Boost Region 01" to="Node3D/Boost Region 01" method="OnBallEnteredThis"]
 [connection signal="area_exited" from="Node3D/Boost Region 01" to="Node3D/Boost Region 01" method="OnBallExitedThis"]
 [connection signal="area_entered" from="Node3D/Boost Region 02" to="Node3D/Boost Region 02" method="OnBallEnteredThis"]
@@ -592,3 +637,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1307006, -1.1908412, 14.199
 [connection signal="area_exited" from="Node3D/Surface Stick Region" to="Node3D/Surface Stick Region" method="OnBallExitedThis"]
 [connection signal="area_entered" from="Node3D/Surface Stick Region2" to="Node3D/Surface Stick Region2" method="OnBallEnteredThis"]
 [connection signal="area_exited" from="Node3D/Surface Stick Region2" to="Node3D/Surface Stick Region2" method="OnBallExitedThis"]
+[connection signal="area_entered" from="Node3D/Center Cam Target Region" to="Node3D/Center Cam Target Region" method="OnBallEnteredThis"]
+[connection signal="area_exited" from="Node3D/Center Cam Target Region" to="Node3D/Center Cam Target Region" method="OnBallExitedThis"]
+[connection signal="area_entered" from="Node3D/Center Cam Target Region2" to="Node3D/Center Cam Target Region2" method="OnBallEnteredThis"]
+[connection signal="area_exited" from="Node3D/Center Cam Target Region2" to="Node3D/Center Cam Target Region2" method="OnBallExitedThis"]
