@@ -28,6 +28,7 @@ enum GameMode
 	Timed,
 	BattleRoyale,
 	Spotlight,
+	Training,
 	Random = 9999,
 }
 
@@ -40,7 +41,8 @@ enum MatchOption
 	TimeLength,
 	InfiniteScore,
 	ScoreLimit,
-	InfiniteTime
+	InfiniteTime,
+	DoDamage,
 }
 
 enum DamageType

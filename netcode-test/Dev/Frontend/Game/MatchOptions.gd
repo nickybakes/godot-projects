@@ -77,7 +77,8 @@ func UpdateMatchOptions(newOptions : Dictionary[Enums.MatchOption, int]):
 		ShowInfiniteAndNumberOptions(newOptions, livesTitle, optionsList.infiniteLives, optionsList.numLives, Enums.MatchOption.InfiniteLives, Enums.MatchOption.NumLives);
 		ShowInfiniteAndNumberOptions(newOptions, timeTitle, optionsList.infiniteTime, optionsList.timeLength, Enums.MatchOption.InfiniteTime, Enums.MatchOption.TimeLength);
 		ShowInfiniteAndNumberOptions(newOptions, scoreTitle, optionsList.infiniteScore, optionsList.scoreLimit, Enums.MatchOption.InfiniteScore, Enums.MatchOption.ScoreLimit);
-		
+		if(optionsList.doDamage):
+			modeOptionsDict[Enums.MatchOption.DoDamage].SetVisible(true);
 		pass;
 	pass;
 

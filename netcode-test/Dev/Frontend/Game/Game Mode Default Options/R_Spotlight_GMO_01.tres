@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameModeOptions" format=3 uid="uid://dswhgp36raag8"]
+
+[ext_resource type="Script" uid="uid://ox7h4ey3nx51" path="res://Dev/Frontend/Game/Game Mode Default Options/GameModeOptions.gd" id="1_cq36y"]
+
+[resource]
+script = ExtResource("1_cq36y")
+defaultMatchOptions = Dictionary[int, int]({
+4: 120,
+5: 1,
+6: 10,
+7: 0
+})
+metadata/_custom_type_script = "uid://ox7h4ey3nx51"

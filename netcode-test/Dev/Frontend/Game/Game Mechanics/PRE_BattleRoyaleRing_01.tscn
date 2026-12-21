@@ -43,6 +43,7 @@ cap_bottom = false
 root_path = NodePath(".")
 replication_config = SubResource("SceneReplicationConfig_10ni2")
 script = ExtResource("1_07t8c")
+mainRingTime = 50.0
 ringVisual = NodePath("PRE_RingOfFireVisual_01")
 cameraTarget = NodePath("PRE_RingOfFireVisual_01/CameraTarget")
 radiusToCameraTargetStrength = SubResource("Curve_7m3o5")

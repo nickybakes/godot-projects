@@ -14,9 +14,13 @@ var canPlayersJoin = true;
 var canPlayersLeave = true;
 
 var matchOptions : Dictionary[Enums.MatchOption, int];
+var actualMatchOptions : Dictionary[Enums.MatchOption, int];
 @export var defaultMatchOptions : Dictionary[Enums.MatchOption, int];
 
-
+@export var matchOptionsForRandomGameMode : Dictionary[Enums.GameMode, GameModeOptions];
+@export var randomGameModeSelection : Array[Enums.GameMode];
+@export var randomMapSelection : Array[Enums.Map];
+@export var mapSelectionToSceneDict : Dictionary[Enums.Map, SceneManager.SCENE];
 
 func _ready() -> void:
 	matchOptions = defaultMatchOptions.duplicate();

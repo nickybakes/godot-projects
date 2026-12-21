@@ -5,8 +5,6 @@ class_name LobbyView
 @onready var insideLobbyMember: Control = $"Inside Lobby Member"
 @onready var insideLobby: Control = $"Inside Lobby"
 
-@export var mapSelectionToSceneDict : Dictionary[Enums.Map, SceneManager.SCENE];
-
 var gameStarted := false;
 
 
@@ -43,10 +41,10 @@ func RequestStartGame():
 		var chosenMap = LobbyManager.Lobby.matchOptions[Enums.MatchOption.Map];
 			
 		if(chosenMap == Enums.Map.Random):
-			chosenMap = randi_range(0, Enums.Map.size() - 2) as Enums.Map;
+			chosenMap = LobbyManager.Lobby.randomMapSelection.pick_random() as Enums.Map;
 			pass;
 		
-		var sceneToLoad = mapSelectionToSceneDict[chosenMap];
+		var sceneToLoad = LobbyManager.Lobby.mapSelectionToSceneDict[chosenMap];
 		GameNetManager.GameNet.netSceneManager.SwitchScene(sceneToLoad);
 	pass;
 	

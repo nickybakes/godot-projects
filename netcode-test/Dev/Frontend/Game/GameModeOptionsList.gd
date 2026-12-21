@@ -10,6 +10,7 @@ class_name GameModeOptionsList
 @export var timeLength : bool = true;
 @export var infiniteScore : bool = true;
 @export var scoreLimit : bool = true;
+@export var doDamage : bool = false;
 
 @export var defaultMatchOptions : Dictionary[Enums.MatchOption, int];
 

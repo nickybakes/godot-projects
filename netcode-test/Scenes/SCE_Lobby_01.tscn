@@ -200,7 +200,7 @@ grow_vertical = 2
 script = ExtResource("6_yef6a")
 mapOption = NodePath("../VBoxContainer/Map Option Parent/Map Option")
 gameModeOption = NodePath("../VBoxContainer/Game Mode Option Parent/Game Mode Option")
-modeOptions = [NodePath("../Game Mode Options Container/Infinite Lives Option Parent/Infinite Lives Option"), NodePath("../Game Mode Options Container/Lives Number Option Parent/Lives Number Option"), NodePath("../Game Mode Options Container/Infinite Time Option Parent/Infinite Time Option"), NodePath("../Game Mode Options Container/Time Length Option Parent/Time Length Option"), NodePath("../Game Mode Options Container/Infinite Score Option Parent/Infinite Score Option"), NodePath("../Game Mode Options Container/Score Limit Option Parent/Score Limit Option")]
+modeOptions = [NodePath("../Game Mode Options Container/Infinite Lives Option Parent/Infinite Lives Option"), NodePath("../Game Mode Options Container/Lives Number Option Parent/Lives Number Option"), NodePath("../Game Mode Options Container/Infinite Time Option Parent/Infinite Time Option"), NodePath("../Game Mode Options Container/Time Length Option Parent/Time Length Option"), NodePath("../Game Mode Options Container/Infinite Score Option Parent/Infinite Score Option"), NodePath("../Game Mode Options Container/Score Limit Option Parent/Score Limit Option"), NodePath("../Game Mode Options Container/Do Damage Option Parent/Do Damage Option")]
 livesTitle = NodePath("../Game Mode Options Container/Lives Title/Lives Title Option")
 timeTitle = NodePath("../Game Mode Options Container/Time Title/Time Title Option")
 scoreTitle = NodePath("../Game Mode Options Container/Score Title Option Parent/Score Title Option")
@@ -211,6 +211,9 @@ metadata/_custom_type_script = "uid://b7vxutxgn4fpb"
 
 [node name="Lives" type="Node" parent="Lobby View/Match Options Control/Match Options/Mode Option Lists" unique_id=1950960185]
 script = ExtResource("13_ktve1")
+infiniteLives = false
+infiniteTime = false
+timeLength = false
 infiniteScore = false
 scoreLimit = false
 defaultMatchOptions = Dictionary[int, int]({
@@ -234,6 +237,8 @@ metadata/_custom_type_script = "uid://bddcjj74ltjvi"
 script = ExtResource("13_ktve1")
 gameMode = 2
 infiniteLives = false
+infiniteTime = false
+timeLength = false
 infiniteScore = false
 scoreLimit = false
 defaultMatchOptions = Dictionary[int, int]({
@@ -258,9 +263,22 @@ script = ExtResource("13_ktve1")
 gameMode = 9999
 infiniteLives = false
 numLives = false
+infiniteTime = false
 timeLength = false
 infiniteScore = false
 scoreLimit = false
+metadata/_custom_type_script = "uid://bddcjj74ltjvi"
+
+[node name="Training" type="Node" parent="Lobby View/Match Options Control/Match Options/Mode Option Lists" unique_id=1232254648]
+script = ExtResource("13_ktve1")
+gameMode = 4
+infiniteLives = false
+numLives = false
+infiniteTime = false
+timeLength = false
+infiniteScore = false
+scoreLimit = false
+doDamage = true
 metadata/_custom_type_script = "uid://bddcjj74ltjvi"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Lobby View/Match Options Control" unique_id=1622249666]
@@ -338,7 +356,7 @@ theme_override_icons/arrow = SubResource("DPITexture_ol0rm")
 icon_alignment = 2
 expand_icon = true
 selected = 0
-item_count = 5
+item_count = 6
 popup/item_0/text = "Stocks"
 popup/item_0/id = 0
 popup/item_1/text = "Timed"
@@ -349,6 +367,8 @@ popup/item_3/text = "Spotlight"
 popup/item_3/id = 3
 popup/item_4/text = "Random"
 popup/item_4/id = 9999
+popup/item_5/text = "Training"
+popup/item_5/id = 4
 
 [node name="Label" type="Label" parent="Lobby View/Match Options Control/VBoxContainer/Game Mode Option Parent" unique_id=723804335]
 layout_mode = 1
@@ -701,6 +721,35 @@ offset_top = -10.0
 offset_right = 376.0
 offset_bottom = 61.0
 theme = SubResource("Theme_c5qv8")
+
+[node name="Do Damage Option Parent" type="Control" parent="Lobby View/Match Options Control/Game Mode Options Container" unique_id=1097752880]
+custom_minimum_size = Vector2(422, 85)
+layout_mode = 2
+
+[node name="Do Damage Option" type="Node" parent="Lobby View/Match Options Control/Game Mode Options Container/Do Damage Option Parent" unique_id=1163468103 node_paths=PackedStringArray("controlParent", "checkBox")]
+script = ExtResource("6_k4cd1")
+matchOption = 8
+controlParent = NodePath("..")
+type = 1
+checkBox = NodePath("../CheckBox")
+metadata/_custom_type_script = "uid://csb8deekombi5"
+
+[node name="Label" type="Label" parent="Lobby View/Match Options Control/Game Mode Options Container/Do Damage Option Parent" unique_id=256763909]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 32
+text = "Do Damage"
+
+[node name="CheckBox" type="CheckBox" parent="Lobby View/Match Options Control/Game Mode Options Container/Do Damage Option Parent" unique_id=823554959]
+layout_mode = 0
+offset_left = 316.99997
+offset_top = -4.0000005
+offset_right = 340.99997
+offset_bottom = 20.0
+scale = Vector2(2.4786081, 2.4786081)
+focus_mode = 0
 
 [node name="Player Joiner" type="Node" parent="." unique_id=1136046608]
 script = ExtResource("1_5a6u1")

@@ -3,13 +3,56 @@
 [ext_resource type="Script" uid="uid://dfn11uduwpuwj" path="res://Dev/Frontend/UI/ClockDisplay.gd" id="1_xpfq8"]
 [ext_resource type="FontFile" uid="uid://toyoa2sfe754" path="res://Art/Fonts/KeepCalm-Medium.ttf" id="2_87h1m"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_xpfq8"]
+font = ExtResource("2_87h1m")
+font_size = 250
+outline_size = 46
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_xpfq8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Big Countdown Label:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_87h1m"]
+resource_name = "count"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Big Countdown Label:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.16666667, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.265, 1.265), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0pkfe"]
+_data = {
+&"RESET": SubResource("Animation_xpfq8"),
+&"count": SubResource("Animation_87h1m")
+}
+
 [sub_resource type="LabelSettings" id="LabelSettings_c5qv8"]
 font = ExtResource("2_87h1m")
 font_size = 96
 outline_size = 24
 outline_color = Color(0, 0, 0, 1)
 
-[node name="Clock Display" type="Control" unique_id=1821210268 node_paths=PackedStringArray("minuteLabel", "secondLabel")]
+[node name="Clock Display" type="Control" unique_id=1821210268 node_paths=PackedStringArray("container", "minuteLabel", "secondLabel", "bigCountdownContainer", "bigCountdownLabel", "bigCountdownAnimator")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,9 +61,41 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0)
 script = ExtResource("1_xpfq8")
+container = NodePath("Container")
 minuteLabel = NodePath("Container/Minute Label")
 secondLabel = NodePath("Container/Second Label")
+bigCountdownContainer = NodePath("Big Countdown Container")
+bigCountdownLabel = NodePath("Big Countdown Container/Big Countdown Label")
+bigCountdownAnimator = NodePath("Big Countdown Container/Big Countdown AnimationPlayer")
 metadata/_custom_type_script = "uid://dfn11uduwpuwj"
+
+[node name="Big Countdown Container" type="Control" parent="." unique_id=1958857185]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+
+[node name="Big Countdown Label" type="Label" parent="Big Countdown Container" unique_id=2071808212]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -84.0
+offset_top = 413.0
+offset_right = 90.0
+offset_bottom = 663.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "5"
+label_settings = SubResource("LabelSettings_xpfq8")
+horizontal_alignment = 1
+
+[node name="Big Countdown AnimationPlayer" type="AnimationPlayer" parent="Big Countdown Container" unique_id=2128008921]
+libraries/ = SubResource("AnimationLibrary_0pkfe")
 
 [node name="Container" type="Control" parent="." unique_id=1663134718]
 layout_mode = 1

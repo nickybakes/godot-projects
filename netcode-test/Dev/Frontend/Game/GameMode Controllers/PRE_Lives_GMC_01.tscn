@@ -21,6 +21,7 @@ resultDisplayPrefab = NodePath("PRE_ResultDisplay_01")
 metadata/_custom_type_script = "uid://5045oppllw3h"
 
 [node name="Clock Display" parent="." unique_id=1821210268 instance=ExtResource("2_33l2g")]
+visible = false
 scale = Vector2(0.74610376, 0.74610376)
 
 [node name="PRE_ResultTableHeader_01" parent="." unique_id=1178281555 instance=ExtResource("3_4aiu4")]

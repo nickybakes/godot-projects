@@ -61,6 +61,7 @@ func _process(delta: float) -> void:
 	pass;
 	
 func GameModeRulesAreSet():
+	LobbyManager.Lobby.matchOptions = LobbyManager.Lobby.actualMatchOptions;
 	if(Network.IsHost()):
 		SpawnPlayerBalls();
 	pass;
@@ -106,8 +107,10 @@ func ShowResults():
 func SpawnGameModeController():
 	if(LobbyManager.Lobby):
 		var gameMode = LobbyManager.Lobby.matchOptions[Enums.MatchOption.GameMode] as Enums.GameMode;
+		LobbyManager.Lobby.actualMatchOptions = LobbyManager.Lobby.matchOptions;
 		if(gameMode == Enums.GameMode.Random):
-			gameMode = randi_range(0, Enums.GameMode.size() - 2) as Enums.GameMode;
+			gameMode = LobbyManager.Lobby.randomGameModeSelection.pick_random();
+			LobbyManager.Lobby.matchOptions = LobbyManager.Lobby.matchOptionsForRandomGameMode[gameMode].defaultMatchOptions;
 		var path = gameModeControllersDict[gameMode];
 		GameNetManager.GameNet.netObjectManager.SpawnNetObject(path, {}, true);
 	pass;

@@ -20,12 +20,13 @@ func SetGameModeRules():
 		GameManager.Manager.infiniteLives = LobbyManager.Lobby.matchOptions[Enums.MatchOption.InfiniteLives];
 		GameManager.Manager.numLives = LobbyManager.Lobby.matchOptions[Enums.MatchOption.NumLives];
 		
-		infiniteTime = LobbyManager.Lobby.matchOptions[Enums.MatchOption.InfiniteTime];
-		if(!infiniteTime):
-			maxTime = LobbyManager.Lobby.matchOptions[Enums.MatchOption.TimeLength];
-			clockDisplay.visible = true;
-		else:
-			clockDisplay.visible = false;
+		infiniteTime = true;
+		#infiniteTime = LobbyManager.Lobby.matchOptions[Enums.MatchOption.InfiniteTime];
+		#if(!infiniteTime):
+			#maxTime = LobbyManager.Lobby.matchOptions[Enums.MatchOption.TimeLength];
+			#clockDisplay.visible = true;
+		#else:
+			#clockDisplay.visible = false;
 
 func OnElimination(activator : int, victim : int):
 	if(timeIsUp || GameManager.Manager.gameFinished):
@@ -63,7 +64,7 @@ func TimeUp():
 func _process(delta: float) -> void:
 	if(!infiniteTime):
 		if(!GameManager.Manager.gameFinished):
-			clockDisplay.DisplayTime(max(maxTime - gameTime, 0));
+			#clockDisplay.DisplayTime(max(maxTime - gameTime, 0));
 			if(!timeIsUp && gameTime >= maxTime):
 				timeIsUp = true;
 				if(Network.IsHost()):
@@ -71,5 +72,6 @@ func _process(delta: float) -> void:
 					TimeUp.rpc();
 		
 func OnResultsShown():
-	clockDisplay.visible = false;
-	pass;
+	if(clockDisplay):
+		clockDisplay.visible = false;
+		pass;
