@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://5l6q4x0dd6g4" path="res://Art/Materials/M_Ember_01.tres" id="4_g3jvh"]
 [ext_resource type="Material" uid="uid://c3uvmca8ut231" path="res://Art/Particles/PPM_Ember_01.tres" id="5_ps47p"]
 [ext_resource type="Material" uid="uid://c2sqxi5cmjlpw" path="res://Art/Materials/M_RingFire_01.tres" id="6_41ci3"]
+[ext_resource type="Texture2D" uid="uid://cyhagerelarlo" path="res://Art/Textures/T_Curve_01.png" id="8_g3jvh"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_10ni2"]
 properties/0/path = NodePath(".:radius")
@@ -52,10 +53,11 @@ cameraTarget = NodePath("PRE_RingOfFireVisual_01/CameraTarget")
 radiusToCameraTargetStrength = SubResource("Curve_7m3o5")
 metadata/_custom_type_script = "uid://dpi2di0jqws8v"
 
-[node name="PRE_RingOfFireVisual_01" type="Node3D" parent="." unique_id=773375558 node_paths=PackedStringArray("emberPrefab", "emberContainer")]
+[node name="PRE_RingOfFireVisual_01" type="Node3D" parent="." unique_id=773375558 node_paths=PackedStringArray("decalContainer", "emberPrefab", "emberContainer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022516727, 0, 0)
 script = ExtResource("2_xolsr")
 radius = 10.0
+decalContainer = NodePath("Decal Container")
 numParticles = 16
 emberPrefab = NodePath("P_Ember_01")
 emberContainer = NodePath("Ember Container")
@@ -108,3 +110,80 @@ cast_shadow = 0
 mesh = SubResource("CylinderMesh_1r80x")
 
 [node name="Ember Container" type="Node3D" parent="PRE_RingOfFireVisual_01" unique_id=1710253419]
+
+[node name="Decal Container" type="Node3D" parent="PRE_RingOfFireVisual_01" unique_id=660960480]
+
+[node name="Scalar" type="Node3D" parent="PRE_RingOfFireVisual_01/Decal Container" unique_id=400514024]
+transform = Transform3D(0.188, 0, 0, 0, 1.88, 0, 0, 0, 0.188, 0, 0, 0)
+
+[node name="Decal" type="Decal" parent="PRE_RingOfFireVisual_01/Decal Container/Scalar" unique_id=2052473813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9136379, 0, -4.450334)
+layers = 2
+size = Vector3(3.8925781, 500, 2)
+texture_albedo = ExtResource("8_g3jvh")
+texture_emission = ExtResource("8_g3jvh")
+albedo_mix = 0.0
+cull_mask = 1
+
+[node name="Decal2" type="Decal" parent="PRE_RingOfFireVisual_01/Decal Container/Scalar" unique_id=1414699838]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 4.485203, 0, -1.7533175)
+layers = 2
+size = Vector3(3.8925781, 500, 2)
+texture_albedo = ExtResource("8_g3jvh")
+texture_emission = ExtResource("8_g3jvh")
+albedo_mix = 0.0
+cull_mask = 1
+
+[node name="Decal3" type="Decal" parent="PRE_RingOfFireVisual_01/Decal Container/Scalar" unique_id=806721356]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 4.3901854, 0, 1.9179648)
+layers = 2
+size = Vector3(3.8925781, 500, 2)
+texture_albedo = ExtResource("8_g3jvh")
+texture_emission = ExtResource("8_g3jvh")
+albedo_mix = 0.0
+cull_mask = 1
+
+[node name="Decal4" type="Decal" parent="PRE_RingOfFireVisual_01/Decal Container/Scalar" unique_id=560141552]
+transform = Transform3D(-0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071067, 1.6916838, 0, 4.464437)
+layers = 2
+size = Vector3(3.8925781, 500, 2)
+texture_albedo = ExtResource("8_g3jvh")
+texture_emission = ExtResource("8_g3jvh")
+albedo_mix = 0.0
+cull_mask = 1
+
+[node name="Decal5" type="Decal" parent="PRE_RingOfFireVisual_01/Decal Container/Scalar" unique_id=46775466]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -1.9921379, 0, 4.3855906)
+layers = 2
+size = Vector3(3.8925781, 500, 2)
+texture_albedo = ExtResource("8_g3jvh")
+texture_emission = ExtResource("8_g3jvh")
+albedo_mix = 0.0
+cull_mask = 1
+
+[node name="Decal6" type="Decal" parent="PRE_RingOfFireVisual_01/Decal Container/Scalar" unique_id=464211009]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -4.5637026, 0, 1.6885737)
+layers = 2
+size = Vector3(3.8925781, 500, 2)
+texture_albedo = ExtResource("8_g3jvh")
+texture_emission = ExtResource("8_g3jvh")
+albedo_mix = 0.0
+cull_mask = 1
+
+[node name="Decal7" type="Decal" parent="PRE_RingOfFireVisual_01/Decal Container/Scalar" unique_id=621293849]
+transform = Transform3D(7.5497894e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, 7.5497894e-08, -4.468685, 0, -1.9827086)
+layers = 2
+size = Vector3(3.8925781, 500, 2)
+texture_albedo = ExtResource("8_g3jvh")
+texture_emission = ExtResource("8_g3jvh")
+albedo_mix = 0.0
+cull_mask = 1
+
+[node name="Decal8" type="Decal" parent="PRE_RingOfFireVisual_01/Decal Container/Scalar" unique_id=1415316247]
+transform = Transform3D(0.70710665, 0, 0.70710653, 0, 1, 0, -0.70710653, 0, 0.70710665, -1.7701831, 0, -4.5291805)
+layers = 2
+size = Vector3(3.8925781, 500, 2)
+texture_albedo = ExtResource("8_g3jvh")
+texture_emission = ExtResource("8_g3jvh")
+albedo_mix = 0.0
+cull_mask = 1

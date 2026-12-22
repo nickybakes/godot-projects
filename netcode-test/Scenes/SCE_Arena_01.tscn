@@ -232,6 +232,7 @@ metadata/_custom_type_script = "uid://lomqln3v0xvt"
 
 [node name="Spawn Circle" type="MeshInstance3D" parent="." unique_id=353306037]
 transform = Transform3D(11.812421, 0, 0, 0, 1, 0, 0, 0, 7.5313053, 0, 8.336867, -2.1742034)
+visible = false
 transparency = 0.58
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_c5qv8")

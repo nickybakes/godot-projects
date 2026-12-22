@@ -4,6 +4,9 @@ class_name RingOfFire
 @export_category("Ring")
 @export var radius : float = 5.0;
 
+@export_category("Decal")
+@export var decalContainer : Node3D;
+
 @export_category("Embers")
 @export var numParticles : int = 32;
 @export var emberPrefab : RingEmber;
@@ -52,6 +55,8 @@ func SetDisabledParticles(disabled : bool):
 		return;
 		
 	particlesDisabled = disabled;
+	
+	decalContainer.visible = !disabled;
 		
 	for ember in embers:
 		ember.visible = !disabled;	
