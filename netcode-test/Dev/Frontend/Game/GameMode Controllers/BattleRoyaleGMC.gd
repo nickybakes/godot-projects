@@ -1,9 +1,8 @@
-extends LivesGMC
+extends EliminationGMC
 class_name BattleRoyaleGMC
 
 @export var ringMechanicUID : String;
 @export var damageScale : float = .75;
-var ring : BattleRoyaleRing;
 
 func GetDamageScale() -> float:
 	return damageScale;
@@ -14,7 +13,6 @@ func _ready() -> void:
 		GameManager.Manager.infiniteLives = false;
 		if(Network.IsHost()):
 			GameNetManager.GameNet.netObjectManager.SpawnNetObject(ringMechanicUID, {}, true);
-		
 		GameManager.Manager.GameModeRulesAreSet();
 
 

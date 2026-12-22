@@ -1,77 +1,66 @@
-extends GameModeController
+extends EliminationGMC
 class_name LivesGMC
 
-@export var clockDisplay : ClockDisplay;
 @export var suddenDeathRingUID : String;
+@export var maxLivesForSuddenDeath : int = 5;
+@export var baseSuddenDeathTime : int = 90;
+@export var suddenDeathTimeMinLives : int = 0;
+@export var suddenDeathTimePerLife : int = 20;
+@export var suddenDeathWarningTime : float = 15;
+@export var suddenDeathAnimator : AnimationPlayer;
 
-var maxTime : float = 60;
-var timeIsUp : bool = false;
-var infiniteTime : bool = false;
+var suddenDeathMaxTime : float = 100;
+var suddenDeathTime : float = 0;
+var countingDownSuddenDeath : bool;
+var isSuddenDeath : bool;
+var suddenDeathWarningShown : bool;
+
 
 func _ready() -> void:
 	if(LobbyManager.Lobby):
 		SetGameModeRules();
-		GameManager.Manager.GameModeRulesAreSet();
 		if(Network.IsHost()):
 			GameNetManager.GameNet.netObjectManager.SpawnNetObject(suddenDeathRingUID, {}, true);
-		
-func SetGameModeRules():
-	if(LobbyManager.Lobby):
-		GameManager.Manager.infiniteLives = LobbyManager.Lobby.matchOptions[Enums.MatchOption.InfiniteLives];
-		GameManager.Manager.numLives = LobbyManager.Lobby.matchOptions[Enums.MatchOption.NumLives];
-		
-		infiniteTime = true;
-		#infiniteTime = LobbyManager.Lobby.matchOptions[Enums.MatchOption.InfiniteTime];
-		#if(!infiniteTime):
-			#maxTime = LobbyManager.Lobby.matchOptions[Enums.MatchOption.TimeLength];
-			#clockDisplay.visible = true;
-		#else:
-			#clockDisplay.visible = false;
-
-func OnElimination(activator : int, victim : int):
-	if(timeIsUp || GameManager.Manager.gameFinished):
-		return;
-		
-	var victimBall : BallMCC = GameManager.Manager.balls[victim].ballController;
-	if(victimBall.updatePhysics):
-		victimBall.score = GameManager.Manager.gameModeController.gameTime;
-		
-	var numAlive = 0;
+			var suddenDeathLives = min(GameManager.Manager.numLives, maxLivesForSuddenDeath);
+			suddenDeathLives = max(suddenDeathLives - suddenDeathTimeMinLives, 0);
+			suddenDeathMaxTime = baseSuddenDeathTime + (suddenDeathTimePerLife * suddenDeathLives);
+			print("Time until Sudden Death: ", suddenDeathMaxTime);
+			isSuddenDeath = false;
+		GameManager.Manager.GameModeRulesAreSet();
+			
+func _process(delta: float) -> void:
+	if(Network.IsHost() && !GameManager.Manager.gameFinished):
+		if(!isSuddenDeath):
+			if(!countingDownSuddenDeath):
+				var mostLives = 0;
+				for netBall : NetBall in GameManager.Manager.balls.values():
+					var controller = netBall.ballController;
+					if(controller.lives > mostLives):
+						mostLives = controller.lives;
+				
+				if(mostLives <= maxLivesForSuddenDeath):
+					countingDownSuddenDeath = true;
+			else:
+				suddenDeathTime += delta;
+				
+				if(!suddenDeathWarningShown && suddenDeathTime > suddenDeathMaxTime - suddenDeathWarningTime):
+					suddenDeathWarningShown = true;
+					ShowSuddenDeathSoonWarning.rpc();
+					
+				if(suddenDeathTime >= suddenDeathMaxTime):
+					isSuddenDeath = true;
+					ShowSuddenDeathNowWarning.rpc();
+					ring.enabled = true;
+				pass;
+		pass;
 	
-	for netBall : NetBall in GameManager.Manager.balls.values():
-		var controller = netBall.ballController;
-		if(!controller.eliminated && controller.playerNumber != victim):
-			if(controller.updatePhysics):
-				controller.score = INT64_MAX;
-			numAlive += 1;
-		
-	if(Network.IsHost()):
-		if(numAlive <= 1):
-			GameManager.Manager.FinishGame.rpc();
-		
-	pass;
 
 @rpc("authority", "call_local")
-func TimeUp():
-	timeIsUp = true;
-	for netBall : NetBall in GameManager.Manager.balls.values():
-		var controller = netBall.ballController;
-		if(!controller.eliminated && controller.updatePhysics):
-			controller.score = maxTime + 10.0 + controller.lives;
+func ShowSuddenDeathSoonWarning():
+	suddenDeathAnimator.play("soon");
 	pass;
-
-
-func _process(delta: float) -> void:
-	if(!infiniteTime):
-		if(!GameManager.Manager.gameFinished):
-			#clockDisplay.DisplayTime(max(maxTime - gameTime, 0));
-			if(!timeIsUp && gameTime >= maxTime):
-				timeIsUp = true;
-				if(Network.IsHost()):
-					GameManager.Manager.FinishGame.rpc();
-					TimeUp.rpc();
-		
-func OnResultsShown():
-	if(clockDisplay):
-		clockDisplay.visible = false;
-		pass;
+	
+@rpc("authority", "call_local")
+func ShowSuddenDeathNowWarning():
+	suddenDeathAnimator.play("now");
+	pass;

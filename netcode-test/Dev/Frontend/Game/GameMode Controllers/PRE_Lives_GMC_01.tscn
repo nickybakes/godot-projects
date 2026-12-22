@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ochytfucmwmu"]
 
 [ext_resource type="Script" uid="uid://5045oppllw3h" path="res://Dev/Frontend/Game/GameMode Controllers/LivesGMC.gd" id="1_htsjf"]
-[ext_resource type="PackedScene" uid="uid://bmnm3pj8cpu20" path="res://Dev/Frontend/UI/PRE_ClockDisplay_01.tscn" id="2_33l2g"]
 [ext_resource type="PackedScene" uid="uid://44rue7hdw58h" path="res://Dev/Frontend/UI/PRE_ResultTableHeader_01.tscn" id="3_4aiu4"]
+[ext_resource type="FontFile" uid="uid://lgdr3l7q2pks" path="res://Art/Fonts/Montserrat-Black.ttf" id="4_33l2g"]
 [ext_resource type="PackedScene" uid="uid://bph2vqtx8jcvj" path="res://Dev/Frontend/UI/PRE_ResultDisplay_01.tscn" id="4_amb7o"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bv7ot"]
@@ -10,22 +10,276 @@ properties/0/path = NodePath(".:gameTime")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="PRE_Lives_GMC_01" type="MultiplayerSynchronizer" unique_id=388207586 node_paths=PackedStringArray("clockDisplay", "resultTableHeaderPrefab", "resultDisplayPrefab")]
+[sub_resource type="LabelSettings" id="LabelSettings_33l2g"]
+font = ExtResource("4_33l2g")
+font_size = 104
+outline_size = 34
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 56
+shadow_color = Color(1, 0, 0, 1)
+shadow_offset = Vector2(0, 13.963)
+stacked_shadow_count = 2
+stacked_shadow_0/offset = Vector2(0, 2)
+stacked_shadow_0/color = Color(1, 1, 0, 1)
+stacked_shadow_0/outline_size = 45
+stacked_shadow_1/offset = Vector2(0, 9.473)
+stacked_shadow_1/color = Color(1, 0.47058824, 0, 1)
+stacked_shadow_1/outline_size = 45
+
+[sub_resource type="Animation" id="Animation_33l2g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sudden Death Now Label:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sudden Death Now Label:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Sudden Death Now Label:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.1647959, 1.1647959)]
+}
+
+[sub_resource type="Animation" id="Animation_4aiu4"]
+resource_name = "now"
+length = 1.9666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sudden Death Now Label:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 1.4666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sudden Death Now Label:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.26666668, 1.2, 1.4000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.10995574287564296, -0.07899895, -0.07899895, -0.17453292519943295]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sudden Death Now Label:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.1647959, 1.1647959), Vector2(1.315, 1.315), Vector2(1.1647959, 1.1647959)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("..:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.033333335, 0.3, 1.2333333, 1.4333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cw57h"]
+resource_name = "soon"
+length = 1.9666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sudden Death Now Label:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 1.7333332),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.40000004, 1.3666668, 1.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.10995574287564296, -0.07899895, -0.07899895, -0.17453292519943295]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 1.3666667, 1.6666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4aiu4"]
+_data = {
+&"RESET": SubResource("Animation_33l2g"),
+&"now": SubResource("Animation_4aiu4"),
+&"soon": SubResource("Animation_cw57h")
+}
+
+[node name="PRE_Lives_GMC_01" type="MultiplayerSynchronizer" unique_id=388207586 node_paths=PackedStringArray("suddenDeathAnimator", "resultTableHeaderPrefab", "resultDisplayPrefab")]
 root_path = NodePath(".")
 replication_config = SubResource("SceneReplicationConfig_bv7ot")
 script = ExtResource("1_htsjf")
-clockDisplay = NodePath("Clock Display")
 suddenDeathRingUID = "uid://b7y4ns41ayelj"
+suddenDeathTimeMinLives = 1
+suddenDeathTimePerLife = 22
+suddenDeathAnimator = NodePath("Container/Sudden Death Animator")
 resultTableHeaderPrefab = NodePath("PRE_ResultTableHeader_01")
 resultDisplayPrefab = NodePath("PRE_ResultDisplay_01")
 metadata/_custom_type_script = "uid://5045oppllw3h"
-
-[node name="Clock Display" parent="." unique_id=1821210268 instance=ExtResource("2_33l2g")]
-visible = false
-scale = Vector2(0.74610376, 0.74610376)
 
 [node name="PRE_ResultTableHeader_01" parent="." unique_id=1178281555 instance=ExtResource("3_4aiu4")]
 visible = false
 
 [node name="PRE_ResultDisplay_01" parent="." unique_id=2010483158 instance=ExtResource("4_amb7o")]
 visible = false
+
+[node name="Container" type="Control" parent="." unique_id=1913699533]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasGroup" type="CanvasGroup" parent="Container" unique_id=384026161]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="Sudden Death Soon Label" type="Label" parent="Container/CanvasGroup" unique_id=1064004713]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 265.0
+offset_top = 428.0
+offset_right = 1655.0
+offset_bottom = 580.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Please finish up..."
+label_settings = SubResource("LabelSettings_33l2g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sudden Death Now Label" type="Label" parent="Container/CanvasGroup" unique_id=1669727399]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 265.0
+offset_top = 428.0
+offset_right = 1655.0
+offset_bottom = 580.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1647959, 1.1647959)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Balls will burn..."
+label_settings = SubResource("LabelSettings_33l2g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sudden Death Animator" type="AnimationPlayer" parent="Container" unique_id=1630245923]
+root_node = NodePath("../CanvasGroup/Sudden Death Soon Label")
+libraries/ = SubResource("AnimationLibrary_4aiu4")

@@ -43,8 +43,8 @@ func DoSpawnParams():
 		finalRingPosition = Vector2(ringPoint.global_position.x, ringPoint.global_position.z);
 
 func _ready() -> void:
-	if(GameManager.Manager.gameModeController is BattleRoyaleGMC):
-		(GameManager.Manager.gameModeController as BattleRoyaleGMC).ring = self;
+	if(GameManager.Manager.gameModeController is EliminationGMC):
+		(GameManager.Manager.gameModeController as EliminationGMC).ring = self;
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
