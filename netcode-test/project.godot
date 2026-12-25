@@ -23,6 +23,7 @@ SteamGlobal="*uid://bnxeirp1opbm8"
 SceneManager="*uid://c4gvb5cl78ij1"
 Network="*uid://cvfmvycbs1wmp"
 InputManager="*uid://b7761q27xgwl"
+Draw3D="*uid://bd3rwjclic853"
 
 [debug]
 

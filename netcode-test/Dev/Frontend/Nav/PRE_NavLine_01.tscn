@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dbg1fwar0o7ds"]
+
+[ext_resource type="Script" uid="uid://q31phnbu8y6i" path="res://Dev/Frontend/Nav/NavLine.gd" id="1_itmr3"]
+[ext_resource type="Texture2D" uid="uid://csbg5bnba0jk5" path="res://Art/Textures/T_Sparkle_02.png" id="2_gu4al"]
+[ext_resource type="Texture2D" uid="uid://dwq0lilq8ywcl" path="res://Art/Textures/T_Arrow_01.png" id="3_h5sji"]
+[ext_resource type="Texture2D" uid="uid://c36sgs6y6q1mq" path="res://Art/Sprites/UI/SPR_Arrow_01.png" id="3_l5tpg"]
+
+[node name="NavLine 01" type="Node3D" unique_id=1818169646 node_paths=PackedStringArray("start", "end", "arrow")]
+script = ExtResource("1_itmr3")
+start = NodePath("Start")
+end = NodePath("End")
+arrow = NodePath("Arrow")
+metadata/_custom_type_script = "uid://q31phnbu8y6i"
+
+[node name="Start" type="Sprite3D" parent="." unique_id=499869200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+cast_shadow = 0
+modulate = Color(1, 0.2627451, 0.28235295, 1)
+pixel_size = 0.006
+billboard = 1
+texture = ExtResource("2_gu4al")
+
+[node name="End" type="Sprite3D" parent="." unique_id=1508781329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+cast_shadow = 0
+modulate = Color(0, 0.43137255, 1, 1)
+pixel_size = 0.006
+billboard = 1
+texture = ExtResource("2_gu4al")
+
+[node name="Arrow" type="Node3D" parent="." unique_id=1953482954]
+
+[node name="Arrow Sprite" type="Sprite3D" parent="Arrow" unique_id=1770122187]
+transform = Transform3D(-4.371139e-08, 1.0000001, 4.371139e-08, 0, -4.3711392e-08, 1, 1, 4.3711392e-08, 1.9106855e-15, 0, 0, 0)
+cast_shadow = 0
+pixel_size = 0.007
+alpha_cut = 1
+texture = ExtResource("3_h5sji")
+
+[node name="Arrow Sprite2" type="Sprite3D" parent="Arrow" unique_id=1777744253]
+transform = Transform3D(-8.742278e-08, -1.0000001, -1.6420282e-15, 1, -8.742278e-08, -4.3711392e-08, 4.3711392e-08, -8.351872e-23, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+alpha_cut = 1
+texture = ExtResource("3_l5tpg")

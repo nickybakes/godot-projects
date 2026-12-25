@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://jp3pd3kx3qa0"]
+
+[ext_resource type="Script" uid="uid://vaigtch3bn87" path="res://Dev/Frontend/Nav/NavPoint.gd" id="1_d8ror"]
+[ext_resource type="Texture2D" uid="uid://c8uh2kqcio3ky" path="res://Editor/Icons/PreviewSun.svg" id="2_l522q"]
+
+[node name="NavPoint 01" type="Node3D" unique_id=1945800379]
+script = ExtResource("1_d8ror")
+metadata/_custom_type_script = "uid://vaigtch3bn87"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1827723862]
+pixel_size = 0.05125
+billboard = 1
+alpha_cut = 1
+texture = ExtResource("2_l522q")
