@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://blfxqajtu3hoo"]
+
+[ext_resource type="Environment" uid="uid://dns6mdinsa4mq" path="res://Art/World/WE_WorldEnv_01.tres" id="1_pk343"]
+[ext_resource type="Material" uid="uid://di1to8x2plpx" path="res://Art/Materials/M_Ball_01.tres" id="2_bfyb3"]
+[ext_resource type="ArrayMesh" uid="uid://c62f147t8g58f" path="res://Art/Models/SM_Ball_01.glb" id="3_jaym3"]
+[ext_resource type="Texture2D" uid="uid://b4vs11vhj2yp6" path="res://Art/Textures/T_ShadowMask_01.png" id="4_jaym3"]
+[ext_resource type="Script" uid="uid://c6otx7bljvf5a" path="res://Dev/Frontend/Shadow/ShadowDecal.gd" id="5_vh87y"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fc86t"]
+size = Vector3(5.7460938, 1, 8.788818)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c5qv8"]
+size = Vector3(3.9750977, 5.9171143, 4.53833)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_etr8x"]
+points = PackedVector3Array(0, 0, -1, 0, 0, 1, 0, 1, 0, 0, -1, 0, 1, 0, 0, -1, 0, 0)
+
+[node name="Shadow Test" type="Node3D" unique_id=141253311]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=949305050]
+environment = ExtResource("1_pk343")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=953736851]
+transform = Transform3D(0.34883052, 0.8482588, 0.39846483, -0.5129993, -0.18299305, 0.8386568, 0.78431433, -0.49696127, 0.37132263, 0, 0, 0)
+light_bake_mode = 0
+shadow_enabled = true
+shadow_opacity = 0.58
+shadow_caster_mask = 4294967289
+directional_shadow_mode = 0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1853745265]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.3711392e-08, 0, 0, 0)
+visible = false
+light_bake_mode = 0
+light_cull_mask = 4293918721
+shadow_enabled = true
+shadow_opacity = 0.57
+shadow_caster_mask = 4293918722
+directional_shadow_mode = 0
+sky_mode = 1
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=1561364233]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.3711392e-08, 0, 0, 0)
+visible = false
+light_negative = true
+light_bake_mode = 0
+light_cull_mask = 4293918721
+shadow_enabled = true
+shadow_caster_mask = 4293918720
+directional_shadow_mode = 0
+sky_mode = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=599822285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51464844, 5.073082, 3.099153)
+layers = 33
+mesh = SubResource("BoxMesh_fc86t")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=15929525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51464844, -0.22558999, 3.099153)
+layers = 65
+mesh = SubResource("BoxMesh_fc86t")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=406676352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5053706, 2.38728)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=569216707]
+layers = 2
+material_override = ExtResource("2_bfyb3")
+mesh = ExtResource("3_jaym3")
+
+[node name="Shadow Decal 1" type="Decal" parent="Node3D" unique_id=372493359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -24.177639, 0)
+layers = 2
+size = Vector3(1.5, 48.56, 1.5)
+texture_albedo = ExtResource("4_jaym3")
+modulate = Color(0, 0, 0, 1)
+albedo_mix = 0.79
+upper_fade = 0.033797033
+lower_fade = 0.058843788
+cull_mask = 32
+
+[node name="Shadow Decal 2" type="Decal" parent="Node3D" unique_id=1176130465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -24.177639, 0)
+layers = 2
+size = Vector3(1.5, 48.56, 1.5)
+texture_albedo = ExtResource("4_jaym3")
+modulate = Color(0, 0, 0, 1)
+albedo_mix = 0.79
+upper_fade = 0.033797033
+lower_fade = 0.058843788
+cull_mask = 64
+
+[node name="Area3D" type="Area3D" parent="." unique_id=180665147]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1675472216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4875488, 2.4585571, -1.9128091)
+shape = SubResource("BoxShape3D_c5qv8")
+
+[node name="Test" type="Area3D" parent="." unique_id=613604430]
+script = ExtResource("5_vh87y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Test" unique_id=1903583830]
+shape = SubResource("ConvexPolygonShape3D_etr8x")
+debug_color = Color(0.8128637, 0.41006222, 0, 0.41960785)
+
+[connection signal="area_entered" from="Test" to="Test" method="enter"]
+[connection signal="area_exited" from="Test" to="Test" method="exit"]
