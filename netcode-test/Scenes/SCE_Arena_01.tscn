@@ -111,6 +111,12 @@ to = NodePath("../../../NavPoint 02")
 requiredSpeed = 10.0
 metadata/_custom_type_script = "uid://bh42dxa6mnxak"
 
+[sub_resource type="Resource" id="Resource_uhkjh"]
+script = ExtResource("36_wjyu7")
+to = NodePath("../../../NavPoint 03")
+requiredSpeed = 8.0
+metadata/_custom_type_script = "uid://bh42dxa6mnxak"
+
 [node name="SCE_Arena_01" type="Node3D" unique_id=1067432091]
 script = ExtResource("1_0hxaj")
 metadata/_custom_type_script = "uid://cot4hd21yd7ka"
@@ -795,6 +801,7 @@ transitions = Array[ExtResource("36_wjyu7")]([SubResource("Resource_3vinj"), Sub
 
 [node name="NavLine 03" parent="NavManager/Half Pipes" unique_id=924761743 instance=ExtResource("37_kmdua")]
 transform = Transform3D(0.7497073, 0, 0.97766304, 0, 1, 0, -0.6617695, 0, 1.1075777, 11.295706, 4.045267, -6.8104076)
+transitions = Array[ExtResource("36_wjyu7")]([SubResource("Resource_uhkjh")])
 
 [node name="NavLine 04" parent="NavManager/Half Pipes" unique_id=1863244121 instance=ExtResource("37_kmdua")]
 transform = Transform3D(0.2873885, 0, 1.0561823, 0, 1, 0, -0.957814, 0, 0.3169035, 6.064945, 4.045267, -10.445219)

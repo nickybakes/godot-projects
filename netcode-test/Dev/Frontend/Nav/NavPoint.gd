@@ -37,7 +37,8 @@ func GetCenter() -> Vector3:
 
 func RedrawTransitions():
 	EraseTransitions();
-	DrawTransitions();
+	if(selected):
+		DrawTransitions();
 
 func DrawTransitions():
 	var points : Array[Vector3] = [];

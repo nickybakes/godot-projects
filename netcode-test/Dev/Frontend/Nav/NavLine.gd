@@ -39,7 +39,7 @@ func Refresh():
 	currentStartPos = start.global_position;
 	currentEndPos = end.global_position;
 	currentScale = scale;
-	
+	RedrawTransitions();
 	var midPoint = currentStartPos.lerp(currentEndPos, .5);
 	var normal = (currentEndPos - currentStartPos).cross(Vector3.UP);
 	normal.y = 0;
