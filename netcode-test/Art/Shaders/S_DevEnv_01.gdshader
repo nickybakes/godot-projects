@@ -1,6 +1,7 @@
 shader_type spatial;
 
 #include "SI_Util_01.gdshaderinc"
+#include "SI_Triplanar_01.gdshaderinc"
 
 global uniform float ringRadius;
 global uniform vec2 ringPosition;
@@ -8,6 +9,7 @@ global uniform vec2 ringPosition;
 uniform sampler2D devTexture : source_color, filter_nearest;
 
 uniform float textureScale = 1.5;
+uniform float blendFactor = 50.0;
 uniform float roughness : hint_range(0.0, 1.0, .01) = .75;
 uniform float roughnessAdjust : hint_range(0.0, 1.0, .01) = .75;
 uniform float metallic : hint_range(0.0, 1.0, .01) = .25;
@@ -29,12 +31,9 @@ void vertex() {
 void fragment() {
 	vec3 WORLD_POS = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 WORLD_NORMAL = (INV_VIEW_MATRIX * vec4(normalize(NORMAL), 0.0)).xyz;
-	vec3 absNormal = abs(WORLD_NORMAL);
-	vec3 blendWeights = pow(absNormal, vec3(100.0));
-	blendWeights = normalize(blendWeights);
-	vec2 WORLD_UV = (blendWeights.x * WORLD_POS.yz * vec2(1, -1)) + (blendWeights.y * WORLD_POS.xz) + (blendWeights.z * WORLD_POS.xy * vec2(1, -1));
 	
-	float sampledValue = texture(devTexture, WORLD_UV * textureScale).r;
+	float sampledValue = triplanar_texture(WORLD_POS, WORLD_NORMAL, textureScale, blendFactor, devTexture).r;
+	
 	vec3 adjustedColor = mix(COLOR.rgb, vec3(sampledValue), 1.0 - saturation) * brightness;
 	
 	vec3 sampledColor = adjustedColor * sampledValue;

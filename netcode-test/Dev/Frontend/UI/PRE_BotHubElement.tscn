@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://3m60eeshq10m"]
+
+[ext_resource type="Script" uid="uid://c540gwigs7tew" path="res://Dev/Frontend/UI/BotHubElement.gd" id="1_62bkx"]
+[ext_resource type="Resource" uid="uid://dpwawajn4ovhe" path="res://Dev/Frontend/Customization/R_CursorCustomizationDirectory_01.tres" id="2_2jnb1"]
+[ext_resource type="FontFile" uid="uid://toyoa2sfe754" path="res://Art/Fonts/KeepCalm-Medium.ttf" id="4_v6bpk"]
+[ext_resource type="Texture2D" uid="uid://dm82bfae8jix3" path="res://Art/Sprites/SPR_AvatarPlaceholder_01.png" id="5_wisen"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mfcfy"]
+font = ExtResource("4_v6bpk")
+font_size = 78
+outline_size = 21
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Bot Hub Element" type="Control" unique_id=350822476 node_paths=PackedStringArray("colorBar")]
+custom_minimum_size = Vector2(235, 127)
+layout_mode = 3
+anchor_left = 0.411
+anchor_top = 0.41900003
+anchor_right = 0.53300005
+anchor_bottom = 0.5361111
+offset_left = -0.11999512
+offset_top = -0.52001953
+offset_right = 0.6398926
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_62bkx")
+colorBar = NodePath("Color Bar")
+customization = ExtResource("2_2jnb1")
+metadata/_custom_type_script = "uid://c540gwigs7tew"
+
+[node name="Color Bar" type="ColorRect" parent="." unique_id=1147522623]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Avatar Display" type="TextureRect" parent="." unique_id=1270017855]
+self_modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -85.5
+offset_right = 62.0
+offset_bottom = 38.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.93732035, 0.93732035)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("5_wisen")
+expand_mode = 1
+
+[node name="BOT Label" type="Label" parent="." unique_id=680885999]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.5
+offset_top = -16.50003
+offset_right = 87.5
+offset_bottom = 88.49997
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.06337504
+scale = Vector2(0.5285459, 0.5285459)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "BOT"
+label_settings = SubResource("LabelSettings_mfcfy")
+vertical_alignment = 1

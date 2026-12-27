@@ -1,0 +1,7 @@
+[gd_resource type="VisualShader" format=3 uid="uid://c03tlr3n63hd4"]
+
+[sub_resource type="VisualShaderNodeRotationByAxis" id="VisualShaderNodeRotationByAxis_uwqe4"]
+
+[resource]
+nodes/vertex/2/node = SubResource("VisualShaderNodeRotationByAxis_uwqe4")
+nodes/vertex/2/position = Vector2(-20, 180)

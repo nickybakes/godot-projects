@@ -9,6 +9,9 @@ class_name LivesGMC
 @export var suddenDeathWarningTime : float = 15;
 @export var suddenDeathAnimator : AnimationPlayer;
 
+@export var suddenDeathHealthRespawnMultiplier : float = 2.0;
+
+
 var suddenDeathMaxTime : float = 100;
 var suddenDeathTime : float = 0;
 var countingDownSuddenDeath : bool;
@@ -50,6 +53,7 @@ func _process(delta: float) -> void:
 				if(suddenDeathTime >= suddenDeathMaxTime):
 					isSuddenDeath = true;
 					ShowSuddenDeathNowWarning.rpc();
+					GameManager.Manager.collectibleManager.collectibleSpawnTime = GameManager.Manager.collectibleManager.collectibleSpawnTime * suddenDeathHealthRespawnMultiplier;
 					ring.enabled = true;
 				pass;
 		pass;

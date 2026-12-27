@@ -29,6 +29,7 @@
 [ext_resource type="ArrayMesh" uid="uid://bsqgjfdldpnek" path="res://Art/Models/SM_ArenaRoundBoundary_01.glb" id="22_dn7fg"]
 [ext_resource type="Material" uid="uid://cm6xv2ns30tuf" path="res://Art/Materials/M_Boundary_01.tres" id="22_olv42"]
 [ext_resource type="ArrayMesh" uid="uid://ckwuqo4a2w1dx" path="res://Art/Models/SM_ArenaRoundOOB_01.glb" id="22_vbxp2"]
+[ext_resource type="Material" uid="uid://o2o8v1mwmh8q" path="res://Art/Materials/M_DevEnv_02.tres" id="24_aj4t6"]
 [ext_resource type="ArrayMesh" uid="uid://bmi4j2vum42a2" path="res://Art/Models/SM_ArenaRoundBoosts_01.glb" id="26_p5jk2"]
 [ext_resource type="Script" uid="uid://bcto6rms05cu8" path="res://Dev/Frontend/Objects/BoostRegion.gd" id="27_rvs67"]
 [ext_resource type="Script" uid="uid://dxv8kvcsd3wbg" path="res://Dev/Frontend/Objects/SurfaceStickRegion.gd" id="28_ohrcc"]
@@ -115,6 +116,12 @@ metadata/_custom_type_script = "uid://bh42dxa6mnxak"
 script = ExtResource("36_wjyu7")
 to = NodePath("../../../NavPoint 03")
 requiredSpeed = 8.0
+metadata/_custom_type_script = "uid://bh42dxa6mnxak"
+
+[sub_resource type="Resource" id="Resource_2gemd"]
+script = ExtResource("36_wjyu7")
+to = NodePath("../../../NavPoint 02")
+requiredSpeed = 10.0
 metadata/_custom_type_script = "uid://bh42dxa6mnxak"
 
 [node name="SCE_Arena_01" type="Node3D" unique_id=1067432091]
@@ -631,12 +638,13 @@ finalRingRadius = 8.0
 metadata/_custom_type_script = "uid://b8ty3j0g6hpym"
 
 [node name="Arena Mesh" type="MeshInstance3D" parent="." unique_id=1485065166]
-material_override = ExtResource("1_avklc")
+material_override = ExtResource("24_aj4t6")
 mesh = ExtResource("21_ildox")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Arena Mesh" unique_id=1411054581]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Arena Mesh/StaticBody3D" unique_id=1712876197]
+visible = false
 shape = SubResource("ConcavePolygonShape3D_rvs67")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="Arena Mesh" unique_id=2130061126]
@@ -801,10 +809,13 @@ transitions = Array[ExtResource("36_wjyu7")]([SubResource("Resource_3vinj"), Sub
 
 [node name="NavLine 03" parent="NavManager/Half Pipes" unique_id=924761743 instance=ExtResource("37_kmdua")]
 transform = Transform3D(0.7497073, 0, 0.97766304, 0, 1, 0, -0.6617695, 0, 1.1075777, 11.295706, 4.045267, -6.8104076)
-transitions = Array[ExtResource("36_wjyu7")]([SubResource("Resource_uhkjh")])
+transitions = Array[ExtResource("36_wjyu7")]([SubResource("Resource_uhkjh"), SubResource("Resource_2gemd")])
 
 [node name="NavLine 04" parent="NavManager/Half Pipes" unique_id=1863244121 instance=ExtResource("37_kmdua")]
 transform = Transform3D(0.2873885, 0, 1.0561823, 0, 1, 0, -0.957814, 0, 0.3169035, 6.064945, 4.045267, -10.445219)
+
+[node name="NavLine 05" parent="NavManager/Half Pipes" unique_id=1009695338 instance=ExtResource("37_kmdua")]
+transform = Transform3D(-4.371138e-08, 0, 1.8841767, 0, 1, 0, -0.9999998, 0, -8.235998e-08, 0, 4.045, -11.323641)
 
 [node name="NavPoint 01" parent="." unique_id=1945800379 instance=ExtResource("37_aj4t6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.391394, 11.275692, 3.5086412)
@@ -813,7 +824,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.391394, 11.275692, 3.50864
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.391394, 11.329647, -2.1839132)
 
 [node name="NavPoint 03" parent="." unique_id=425188281 instance=ExtResource("37_aj4t6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.889467, 9.49569, -9.048212)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.018202, 8.922786, -9.125453)
+
+[node name="NavPoint 04" parent="." unique_id=930240013 instance=ExtResource("37_aj4t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.80299, 9.792042, -11.828874)
+
+[node name="NavPoint 05" parent="." unique_id=737105688 instance=ExtResource("37_aj4t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.359991, 11.329647, -12.725032)
+
+[node name="NavPoint 06" parent="." unique_id=1600071446 instance=ExtResource("37_aj4t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.068006516, 11.329647, -13.378745)
 
 [connection signal="area_entered" from="Boost Region 01" to="Boost Region 01" method="OnBallEnteredThis"]
 [connection signal="area_exited" from="Boost Region 01" to="Boost Region 01" method="OnBallExitedThis"]

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://o2o8v1mwmh8q"]
+
+[ext_resource type="Shader" uid="uid://bw636amke8bat" path="res://Art/Shaders/S_DevEnv_02.gdshader" id="1_36kb3"]
+[ext_resource type="Texture2D" uid="uid://diwwxtv6i6y3y" path="res://Art/Textures/T_DevEnv_01.png" id="2_ca4ja"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_36kb3")
+shader_parameter/devTexture = ExtResource("2_ca4ja")
+shader_parameter/textureScale = 1.5
+shader_parameter/blendFactor = 50.0
+shader_parameter/roughness = 0.53999998792992
+shader_parameter/roughnessAdjust = 0.25999999418848
+shader_parameter/metallic = 0.25999999418848
+shader_parameter/color = Color(0.37, 0.30784002, 0.2664, 1)
+shader_parameter/ringRadiusMultiply = 0.95
+shader_parameter/ringThreshold = 0.4
+shader_parameter/outsideRingBrightness = 0.2999999932944
