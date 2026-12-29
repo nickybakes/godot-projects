@@ -5,6 +5,8 @@ class_name LobbyView
 @onready var insideLobbyMember: Control = $"Inside Lobby Member"
 @onready var insideLobby: Control = $"Inside Lobby"
 
+@export var playerJoiner : PlayerJoiner;
+
 var gameStarted := false;
 
 
@@ -22,7 +24,7 @@ func _process(delta: float) -> void:
 func CheckForStartGameInput():
 	if(LobbyManager.Lobby):
 		for playerToken in LobbyManager.Lobby.playerTokens:
-			if(playerToken.inputDevice):
+			if(!playerToken.isDummy && playerToken.inputDevice && playerToken.mode == PlayerToken.Mode.Player):
 				if(playerToken.inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.StartGame)):
 					if(Network.IsHost()):
 						RequestStartGame();
@@ -58,6 +60,16 @@ func OnJoinSuccess():
 	insideLobbyHost.visible = false;
 	insideLobbyMember.visible = true;
 	insideLobby.visible = true;
+	pass;
+
+func AddBotButton():
+	if(Network.IsHost()):
+		playerJoiner.RequestAddBot();
+	else:
+		playerJoiner.rpc_id(1, 'RequestAddBot');
+	pass;
+	
+func RemoveBotButton():
 	pass;
 
 func stopHostButton():

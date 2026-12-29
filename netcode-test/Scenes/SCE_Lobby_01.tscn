@@ -90,7 +90,7 @@ curve = SubResource("Curve_xbyjf")
 script = ExtResource("1_gp2lw")
 metadata/_custom_type_script = "uid://cot4hd21yd7ka"
 
-[node name="Lobby View" type="Control" parent="." unique_id=298920046]
+[node name="Lobby View" type="Control" parent="." unique_id=298920046 node_paths=PackedStringArray("playerJoiner")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -99,10 +99,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_d28wa")
-mapSelectionToSceneDict = Dictionary[int, int]({
-0: 2,
-1: 3
-})
+playerJoiner = NodePath("../Player Joiner")
 
 [node name="Name Label" type="Label" parent="Lobby View" unique_id=616428234]
 visible = false
@@ -164,6 +161,24 @@ offset_right = 1198.875
 offset_bottom = 1032.0
 theme_override_font_sizes/font_size = 54
 text = "Spawn Ball"
+
+[node name="Add Bot Button" type="Button" parent="Lobby View/Inside Lobby" unique_id=1304648988]
+layout_mode = 0
+offset_left = 1420.0
+offset_top = 80.0
+offset_right = 1617.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 37
+text = "Add Bot"
+
+[node name="Remove Bot Button" type="Button" parent="Lobby View/Inside Lobby" unique_id=1571175155]
+layout_mode = 0
+offset_left = 1647.0
+offset_top = 80.0
+offset_right = 1870.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 37
+text = "Remove Bot"
 
 [node name="Cursor Hub Element" parent="Lobby View" unique_id=1590757279 instance=ExtResource("3_y7pk7")]
 visible = false
@@ -1947,3 +1962,5 @@ outline_size = 39
 [connection signal="pressed" from="Lobby View/Inside Lobby Host/Stop Host Button" to="Lobby View" method="stopHostButton"]
 [connection signal="pressed" from="Lobby View/Inside Lobby Member/Leave Button" to="Lobby View" method="leaveLobbyButton"]
 [connection signal="pressed" from="Lobby View/Inside Lobby/Spawn Ball Button" to="Lobby View" method="spawnBallButton"]
+[connection signal="pressed" from="Lobby View/Inside Lobby/Add Bot Button" to="Lobby View" method="AddBotButton"]
+[connection signal="pressed" from="Lobby View/Inside Lobby/Remove Bot Button" to="Lobby View" method="RemoveBotButton"]

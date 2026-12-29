@@ -28,25 +28,18 @@ func _ready() -> void:
 	cursorVerticalTime = max(cursorVerticalTime, .0001);
 	normalizedCursorSpeed = 1/cursorVerticalTime;
 	aspectRatio = width/height;
-	LobbyManager.Lobby.PlayerJoinAccepted.connect(PlayerJoinAccepted);
-	LobbyManager.Lobby.PlayerRemoved.connect(PlayerRemoved);
+	LobbyManager.Lobby.PlayerTokenCreatedSignal.connect(PlayerTokenCreated);
 	RecreateCursors();
 	
 func _exit_tree() -> void:
 	if(LobbyManager.Lobby):
-		LobbyManager.Lobby.PlayerJoinAccepted.disconnect(PlayerJoinAccepted);
-		LobbyManager.Lobby.PlayerRemoved.disconnect(PlayerRemoved);
+		LobbyManager.Lobby.PlayerTokenCreatedSignal.disconnect(PlayerTokenCreated);
 
-func PlayerJoinAccepted(playerToken : PlayerToken):
-	if(playerToken.originalOwnerId == Network.myId):
+func PlayerTokenCreated(playerToken : PlayerToken):
+	if(playerToken.ownerId == Network.myId):
 		Network.LogStr("Cursor create for P", playerToken.playerNumber);
 		var spawnParams = {"playerNumber": playerToken.playerNumber, "normalizedPosition": CursorManager.Manager.GetStartNormalizedPositionByPlayerNumber(playerToken.playerNumber)};
 		GameNetManager.GameNet.netObjectManager.SpawnNetObject(cursorPath, spawnParams, true);
-	pass;
-	
-func PlayerRemoved(playerNumber : int, clientId : int, inputDevice : int):
-	if(cursors.has(playerNumber) && cursors[playerNumber] != null && cursors[playerNumber].ownerId == Network.myId):
-		GameNetManager.GameNet.netObjectManager.DestroyNetObject(cursors[playerNumber].id);
 	pass;
 	
 func CursorAdded(playerNumber : int, cursor : Cursor):
@@ -61,7 +54,7 @@ func RecreateCursors():
 	if(LobbyManager.Lobby):
 		for playerToken in LobbyManager.Lobby.playerTokens:
 			Network.LogStr("Recreate: ", playerToken.playerNumber);
-			PlayerJoinAccepted(playerToken);
+			PlayerTokenCreated(playerToken);
 	
 func DestroyAllCursors():
 	for playerNumber in cursors.keys():

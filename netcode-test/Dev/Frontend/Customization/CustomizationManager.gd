@@ -13,21 +13,15 @@ func _ready() -> void:
 	if(Network.IsHost()):
 		for token in LobbyManager.Lobby.playerTokens:
 			playerNumberToColorIndex.set(token.playerNumber, token.customization.colorIndex);
-		LobbyManager.Lobby.PlayerJoinAccepted.connect(OnPlayerJoined);
-		LobbyManager.Lobby.PlayerRemoved.connect(OnPlayerRemoved);
+		LobbyManager.Lobby.PlayerTokenCreatedSignal.connect(OnPlayerTokenCreated);
 
-func OnPlayerJoined(playerToken : PlayerToken):
+func OnPlayerTokenCreated(playerToken : PlayerToken):
 	playerNumberToColorIndex.set(playerToken.playerNumber, playerToken.customization.colorIndex);
-	pass;
-	
-func OnPlayerRemoved(playerNumber : int, clientId : int, inputDevice : int):
-	playerNumberToColorIndex.erase(playerNumber);
 	pass;
 	
 func _exit_tree() -> void:
 	if(LobbyManager.Lobby && Network.IsHost()):
-		LobbyManager.Lobby.PlayerJoinAccepted.disconnect(OnPlayerJoined);	
-		LobbyManager.Lobby.PlayerRemoved.disconnect(OnPlayerRemoved);	
+		LobbyManager.Lobby.PlayerTokenCreatedSignal.disconnect(OnPlayerTokenCreated);	
 
 func CycleColor(currentColor : int, direction : int, playerNumber : int):
 	if(Network.IsHost()):
@@ -40,32 +34,28 @@ func CycleColor(currentColor : int, direction : int, playerNumber : int):
 func RequestCycleColor(currentColor : int, direction : int, playerNumber : int):
 	var newColorIndex : int = GetNextAvailableColor(currentColor, direction);
 	
+	#print(playerNumber, ": ", newColorIndex);
 	playerNumberToColorIndex[playerNumber] = newColorIndex;
-	rpc('ConfirmColorChange', newColorIndex, playerNumber);
+	var token = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(playerNumber);
+	token.customization.colorIndex = newColorIndex;
+	token.ChangeCustomization.rpc(token.customization.GetParams());
 	pass;
 	
 func GetNextAvailableColor(currentColor : int, direction : int) -> int:
 	var newColorIndex : int = currentColor;
 	var conflict : bool = true;
 	while(conflict):
+		newColorIndex = wrapi(newColorIndex, 0, cursorCustomization.cursorColors.size());
+		
 		conflict = false;
 		
 		for conflictNumber in playerNumberToColorIndex.keys():
-			if(newColorIndex == playerNumberToColorIndex[conflictNumber]):
+			var token = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(conflictNumber);
+			if(token.mode == PlayerToken.Mode.Player && newColorIndex == playerNumberToColorIndex[conflictNumber]):
 				conflict = true;
 		
 		if(conflict):
 			newColorIndex += direction;
-			newColorIndex = newColorIndex % cursorCustomization.cursorColors.size();
 					
 	return newColorIndex;
 	
-@rpc("authority", "call_local")
-func ConfirmColorChange(newColorIndex : int, playerNumber : int):
-	var token = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(playerNumber);
-	if(!token.isDummy):
-		token.customization.colorIndex = newColorIndex;
-		if(CursorManager.Manager):
-			CursorManager.Manager.cursors[playerNumber].requestedColorCycle = false;
-		pass;
-	pass;

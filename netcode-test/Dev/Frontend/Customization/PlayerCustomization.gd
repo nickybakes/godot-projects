@@ -5,7 +5,6 @@ class_name PlayerCustomization
 
 @export var colorIndex : int;
 
-
 func LoadFromParams(params : Dictionary):
 	if(params.has("invertChargeAim")):
 		invertChargeAim = params["invertChargeAim"];

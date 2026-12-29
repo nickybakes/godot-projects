@@ -117,11 +117,16 @@ func SpawnGameModeController():
 
 func SpawnPlayerBalls():
 	if(LobbyManager.Lobby):
-		var tokenArray : Array[PlayerToken] = LobbyManager.Lobby.playerTokens.duplicate();
-		var totalPlayers = tokenArray.size();
+		var playerTokenArray : Array[PlayerToken] = [];
+		for token in LobbyManager.Lobby.playerTokens:
+			if(token.mode != PlayerToken.Mode.Disabled):
+				playerTokenArray.push_back(token);
+		
+		var totalPlayers = playerTokenArray.size();
+		
 		for tokenNum in totalPlayers:
-			var pickedPlayerToken : PlayerToken = tokenArray.pick_random();
-			tokenArray.erase(pickedPlayerToken);
+			var pickedPlayerToken : PlayerToken = playerTokenArray.pick_random();
+			playerTokenArray.erase(pickedPlayerToken);
 			var ballPosition = GameSceneSetup.GSS.GetSpawnPosition(tokenNum, totalPlayers);
 			var spawnParams = {"playerNumber": pickedPlayerToken.playerNumber, "position": ballPosition, "velocity": Vector3.ZERO, "lives": numLives};
 			GameNetManager.GameNet.netObjectManager.SpawnNetObjectWithOwnerId(ballPrefabPath, spawnParams, pickedPlayerToken.ownerId);

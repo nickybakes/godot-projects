@@ -25,7 +25,13 @@ font_size = 25
 outline_size = 7
 outline_color = Color(0, 0, 0, 1)
 
-[node name="Cursor Hub Element" type="Control" unique_id=1590757279 node_paths=PackedStringArray("colorBar", "playerNumberLabel", "lineTrackerStartPoint", "accountDisplay", "trackerLine", "invertChargeAim")]
+[sub_resource type="LabelSettings" id="LabelSettings_kuw2l"]
+font = ExtResource("4_kuw2l")
+font_size = 78
+outline_size = 21
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Cursor Hub Element" type="Control" unique_id=1590757279 node_paths=PackedStringArray("playerContainer", "botContainer", "botNumberLabel", "colorBar", "playerNumberLabel", "lineTrackerStartPoint", "accountDisplay", "trackerLine", "invertChargeAim")]
 custom_minimum_size = Vector2(235, 127)
 layout_mode = 3
 anchor_left = 0.411
@@ -39,23 +45,35 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_e3ono")
-colorBar = NodePath("Color Bar")
-playerNumberLabel = NodePath("Player Number Label")
-lineTrackerStartPoint = NodePath("Line Tracker Start Point")
-accountDisplay = NodePath("Account Display")
-trackerLine = NodePath("PRE_TrackerLine_01")
+playerContainer = NodePath("Player")
+botContainer = NodePath("Bot")
+botNumberLabel = NodePath("Bot/Player Number Label")
+colorBar = NodePath("Player/Color Bar")
+playerNumberLabel = NodePath("Player/Player Number Label")
+lineTrackerStartPoint = NodePath("Player/Line Tracker Start Point")
+accountDisplay = NodePath("Player/Account Display")
+trackerLine = NodePath("Player/PRE_TrackerLine_01")
 customization = ExtResource("2_da7sq")
 speedAlphaMultiply = 30000.0
-invertChargeAim = NodePath("Inverted Charge Aim")
+invertChargeAim = NodePath("Player/Inverted Charge Aim")
 metadata/_custom_type_script = "uid://bvxfcpu055diw"
 
-[node name="Account Display" type="Node" parent="." unique_id=345427350 node_paths=PackedStringArray("avatarDisplay", "nameDisplay")]
+[node name="Player" type="Control" parent="." unique_id=12426670]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Account Display" type="Node" parent="Player" unique_id=345427350 node_paths=PackedStringArray("avatarDisplay", "nameDisplay")]
 script = ExtResource("2_e3ono")
 avatarDisplay = NodePath("../Avatar Display")
 nameDisplay = NodePath("../Name Label")
 metadata/_custom_type_script = "uid://napor4at8qyp"
 
-[node name="Color Bar" type="ColorRect" parent="." unique_id=1147522623]
+[node name="Color Bar" type="ColorRect" parent="Player" unique_id=1147522623]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -65,7 +83,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Name Label" type="Label" parent="." unique_id=798249585]
+[node name="Name Label" type="Label" parent="Player" unique_id=798249585]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.425
@@ -80,7 +98,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
 
-[node name="Player Number Label" type="Label" parent="." unique_id=680885999]
+[node name="Player Number Label" type="Label" parent="Player" unique_id=680885999]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -97,7 +115,7 @@ text = "P2"
 label_settings = SubResource("LabelSettings_mfcfy")
 vertical_alignment = 1
 
-[node name="Avatar Display" type="TextureRect" parent="." unique_id=1270017855]
+[node name="Avatar Display" type="TextureRect" parent="Player" unique_id=1270017855]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -113,7 +131,7 @@ grow_vertical = 2
 texture = ExtResource("5_kuw2l")
 expand_mode = 1
 
-[node name="Line Tracker Start Point" type="Control" parent="." unique_id=727064269]
+[node name="Line Tracker Start Point" type="Control" parent="Player" unique_id=727064269]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -123,21 +141,89 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PRE_TrackerLine_01" parent="." unique_id=946806820 instance=ExtResource("4_ygx0c")]
+[node name="PRE_TrackerLine_01" parent="Player" unique_id=946806820 instance=ExtResource("4_ygx0c")]
 visible = false
 zDepth = 13.0
 endPoint3DOffset = Vector3(0.656, -1.219, 0)
 
-[node name="Inverted Charge Aim" type="Label" parent="." unique_id=1844112269]
+[node name="Inverted Charge Aim" type="Label" parent="Player" unique_id=1844112269]
 visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 3.0
-offset_top = -87.0
-offset_right = 50.0
+offset_top = -89.0
+offset_right = 80.0
 offset_bottom = -64.0
 grow_vertical = 0
 text = "Invert"
 label_settings = SubResource("LabelSettings_da7sq")
+
+[node name="Bot" type="Control" parent="." unique_id=1381107674]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Avatar Display" type="TextureRect" parent="Bot" unique_id=1298008525]
+self_modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -85.5
+offset_right = 62.0
+offset_bottom = 38.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.93732035, 0.93732035)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("5_kuw2l")
+expand_mode = 1
+
+[node name="BOT Label" type="Label" parent="Bot" unique_id=457534148]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.5
+offset_top = -16.50003
+offset_right = 87.5
+offset_bottom = 88.49997
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.06337504
+scale = Vector2(0.5285459, 0.5285459)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "BOT"
+label_settings = SubResource("LabelSettings_kuw2l")
+vertical_alignment = 1
+
+[node name="Player Number Label" type="Label" parent="Bot" unique_id=1756024462]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.5
+offset_top = -57.5
+offset_right = 99.5
+offset_bottom = 47.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.06529288
+scale = Vector2(0.41688728, 0.41688728)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "P2"
+label_settings = SubResource("LabelSettings_mfcfy")
+vertical_alignment = 1

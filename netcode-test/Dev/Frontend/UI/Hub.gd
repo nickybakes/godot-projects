@@ -4,6 +4,8 @@ class_name Hub
 @export var hubElementPrefab : HubElement;
 @export var hubProfile : HubProfile;
 
+
+
 var elements : Dictionary[int, HubElement];
 
 # Called when the node enters the scene tree for the first time.
@@ -17,11 +19,11 @@ func AddElement(newElement : HubElement):
 	elements.set(newElement.id, newElement);
 	ReorderElements();
 	
-func SpawnElement(id : int) -> HubElement:
+func SpawnElement(id : int, params := {}) -> HubElement:
 	var newElement : HubElement = hubElementPrefab.duplicate();
 	self.add_child(newElement);
-	newElement.Setup(id);
 	newElement.visible = true;
+	newElement.Setup(id, self, params);
 	elements.set(id, newElement);
 	ReorderElements();
 	return newElement;
@@ -34,8 +36,12 @@ func RemoveElement(id : int):
 	pass;
 
 func ReorderElements():
-	for element in elements.values():
-		move_child(element, min(get_child_count(), element.id - 1));
+	var size : int = 0;
+	
+	for element : HubElement in elements.values():
+		if(element.visible):
+			move_child(element, min(get_child_count(), element.id - 1));
+			size += 1;
 		
-	add_theme_constant_override("separation", hubProfile.GetSeparationAmount(elements.size()));
+	add_theme_constant_override("separation", hubProfile.GetSeparationAmount(size));
 	pass;

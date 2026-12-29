@@ -46,8 +46,8 @@ var healthBlinkTimer : float = 0.0;
 var staminaBlinkTimer : float = 0.0;
 var ballController : BallMCC;
 
-func Setup(id : int):
-	super(id);
+func Setup(id : int, hub : Hub, params := {}):
+	super(id, hub, params);
 	playerNumberLabel.text = str("P", id);
 	
 	ballController = GameManager.Manager.balls[id].ballController;

@@ -14,20 +14,41 @@ func _exit_tree() -> void:
 	if(LobbyManager.Lobby):
 		LobbyManager.Lobby.PlayerJoinAccepted.disconnect(PlayerJoinAccepted);
 	
+@rpc("any_peer", "call_remote")	
+func RequestAddBot():
+	if(LobbyManager.Lobby.CanPlayerJoin() && LobbyManager.Lobby.playerTokens.size() < LobbyManager.Lobby.MAX_PLAYERS):
+		var spawnParams = {"playerNumber": LobbyManager.Lobby.GetNextAvailablePlayerNumber(-1, true), "isBot": true, "deviceId": -1};
+		var customizationParams = {"invertChargeAim" : false, "colorIndex": -1};
+		spawnParams.set("customization", customizationParams);
+		GameNetManager.GameNet.netObjectManager.SpawnNetObject(playerTokenPath, spawnParams, true);
+		pass;
+	pass;
+	
 @rpc("any_peer", "call_remote")
 func RequestPlayerJoin(clientId : int, inputDevice : int):
 	if(LobbyManager.Lobby.CanPlayerJoin()):
-		var spawnParams = {"playerNumber": LobbyManager.Lobby.GetNextAvailablePlayerNumber(), "deviceId": inputDevice};
-		var customizationParams = {"invertChargeAim" : false, "colorIndex": CustomizationManager.Manager.GetNextAvailableColor(0, 1)};
-		spawnParams.set("customization", customizationParams);
-		GameNetManager.GameNet.netObjectManager.SpawnNetObjectWithOwnerId(playerTokenPath, spawnParams, clientId);
+		var newPlayerNumber = LobbyManager.Lobby.GetNextAvailablePlayerNumber();
+		var playerToken = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(newPlayerNumber);
+		
+		var customizationParams = {"invertChargeAim" : false, "colorIndex": CustomizationManager.Manager.GetNextAvailableColor(playerToken.playerNumber - 1, 1)};
+		
+		playerToken.SetHuman.rpc(clientId, inputDevice, customizationParams);
+		
+		# Move all bot numbers down 
+		#for botToken : PlayerToken in LobbyManager.Lobby.botTokens:
+			#GameNetManager.GameNet.netObjectManager.DestroyNetObject(botToken.id);
+			#if(botToken.playerNumber == LobbyManager.Lobby.MAX_PLAYERS):
+				#GameNetManager.GameNet.netObjectManager.DestroyNetObject(botToken.id);
+			#else:
+				#botToken.ChangePlayerNumber.rpc(LobbyManager.Lobby.GetNextAvailablePlayerNumber(newPlayerNumber, true));
 	else:
 		rpc_id(clientId, 'PlayerJoinRejected', inputDevice);
 		pass;
 	pass;
 
 func PlayerJoinAccepted(playerToken : PlayerToken):
-	if(playerToken.originalOwnerId == Network.myId):
+	if(playerToken.ownerId == Network.myId):
+		print(playerToken.deviceId);
 		inputDeviceRequestedToJoin.erase(playerToken.deviceId);
 	pass;
 	
@@ -42,7 +63,7 @@ func RequestPlayerLeave(playerNumber : int, clientId : int, inputDevice : int):
 	if(LobbyManager.Lobby.CanPlayerLeave()):
 		Network.LogStr("Request player leave: ", playerNumber);
 		var playerToken = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(playerNumber);
-		GameNetManager.GameNet.netObjectManager.DestroyNetObject(playerToken.id);
+		playerToken.SetDisabled.rpc();
 	pass;
 
 func _process(delta: float) -> void:
@@ -51,12 +72,12 @@ func _process(delta: float) -> void:
 		CheckInputJoin(joypadDevice);
 		
 	for playerToken in LobbyManager.Lobby.playerTokens:
-		if(playerToken.originalOwnerId == Network.myId):
+		if(!playerToken.isDummy && playerToken.inputDevice && playerToken.mode == PlayerToken.Mode.Player):
 			if(playerToken.inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.Leave)):
 				if(Network.IsHost()):
-					RequestPlayerLeave(playerToken.playerNumber, playerToken.originalOwnerId, playerToken.deviceId);
+					RequestPlayerLeave(playerToken.playerNumber, playerToken.ownerId, playerToken.deviceId);
 				else:
-					rpc_id(1, 'RequestPlayerLeave', playerToken.playerNumber, playerToken.originalOwnerId, playerToken.deviceId);
+					rpc_id(1, 'RequestPlayerLeave', playerToken.playerNumber, playerToken.ownerId, playerToken.deviceId);
 	
 	pass;
 	

@@ -5,13 +5,19 @@ static var Lobby : LobbyManager;
 
 const MAX_PLAYERS = 8;
 
-var playerTokens : Array[PlayerToken] = [];
+var playerTokenPath = "uid://4buqgu3qs5hk";
 
-signal PlayerJoinAccepted(playerToken : PlayerToken)
-signal PlayerRemoved(playerNumber : int, clientId : int, inputDevice : int)
+var playerTokens : Array[PlayerToken] = [];
+var botTokens : Array[PlayerToken] = [];
+
+signal PlayerTokenCreatedSignal(playerToken : PlayerToken);
+
+signal PlayerJoinAccepted(playerToken : PlayerToken);
 
 var canPlayersJoin = true;
 var canPlayersLeave = true;
+
+var tokensSpawned : bool = false;
 
 var matchOptions : Dictionary[Enums.MatchOption, int];
 var actualMatchOptions : Dictionary[Enums.MatchOption, int];
@@ -28,30 +34,47 @@ func _ready() -> void:
 	if(!Network.IsHost()):
 		rpc_id(1, "RequestHostMatchOptionsSync", Network.myId);
 
-
 func RequestPlayerJoin():
 	Network.Log("Player requested to join!");
 	pass;
 	
 func CanPlayerJoin() -> bool:
-	if(playerTokens.size() >= MAX_PLAYERS):
+	if(GetNumberOfHumanPlayers() >= MAX_PLAYERS):
 		return false;
 	if(!canPlayersJoin):
 		return false;
 	return true;
+
+func GetNumberOfHumanAndBotPlayers() -> int:
+	var number = 0;
+	for playerToken : PlayerToken in playerTokens:
+		if(playerToken.mode == PlayerToken.Mode.Player || playerToken.mode == PlayerToken.Mode.Bot):
+			number += 1;
+	return number;
+
+func GetNumberOfHumanPlayers() -> int:
+	var number = 0;
+	for playerToken : PlayerToken in playerTokens:
+		if(playerToken.mode == PlayerToken.Mode.Player):
+			number += 1;
+	return number;
 	
 func CanPlayerLeave() -> bool:
 	if(!canPlayersLeave):
 		return false;
 	return true;
 	
-func GetNextAvailablePlayerNumber() -> int:
+func GetNextAvailablePlayerNumber(skipNumber : int = -1, includeBots : bool = false) -> int:
 	var number = 1;
 	var isUnique = false;
 	while(!isUnique):
 		isUnique = true;
 		for playerToken : PlayerToken in playerTokens:
-			if(number == playerToken.playerNumber):
+			if(playerToken.mode == PlayerToken.Mode.Disabled):
+				continue;
+			#if(!includeBots && playerToken.isBot):
+				#continue;
+			if(number == playerToken.playerNumber || number == skipNumber):
 				isUnique = false;
 				number += 1;
 				break;
@@ -61,15 +84,14 @@ func GetNextAvailablePlayerNumber() -> int:
 
 func PlayerTokenCreated(playerToken : PlayerToken):
 	playerTokens.push_back(playerToken);
+	PlayerTokenCreatedSignal.emit(playerToken);
+	
+func PlayerJoined(playerToken : PlayerToken):
 	PlayerJoinAccepted.emit(playerToken)
 	
-func PlayerTokenDestroyed(playerToken : PlayerToken):
-	playerTokens.erase(playerToken);
-	PlayerRemoved.emit(playerToken.playerNumber, playerToken.originalOwnerId, playerToken.deviceId);
-
 func HasLocalPlayerWithInputDevice(inputDevice : InputDevice) -> bool:
 	for playerToken in playerTokens:
-		if(playerToken.originalOwnerId == Network.myId && playerToken.deviceId == inputDevice.device):
+		if(playerToken.ownerId == Network.myId && playerToken.deviceId == inputDevice.device && playerToken.mode == PlayerToken.Mode.Player):
 			return true;
 		pass;
 	return false;
@@ -82,6 +104,16 @@ func GetPlayerTokenByPlayerNumber(playerNumber : int) -> PlayerToken:
 	return playerToken;
 
 func _process(delta: float) -> void:
+	if(!tokensSpawned && Network.IsHost()):
+		if(GameNetManager.GameNet.netObjectManager != null):
+			tokensSpawned = true;
+			var number = 1;
+			while number <= LobbyManager.Lobby.MAX_PLAYERS:
+				var spawnParams = {"playerNumber": number, "deviceId": -1, "mode": PlayerToken.Mode.Disabled};
+				var customizationParams = {"invertChargeAim" : false, "colorIndex": 0};
+				spawnParams.set("customization", customizationParams);
+				GameNetManager.GameNet.netObjectManager.SpawnNetObject(playerTokenPath, spawnParams, true);
+				number += 1;
 	pass;
 	
 @rpc("authority", "call_local")

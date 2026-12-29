@@ -9,13 +9,8 @@ class_name Cursor
 @export var normalizedPosition : Vector2;
 var currentNormalizedPosition : Vector2;
 
-var hubElement : CursorHubElement;
-
-var currentColorIndex : int = -1;
-
 var playerNumber : int;
 var playerToken : PlayerToken;
-var inputDevice : InputDevice;
 
 var requestedColorCycle : bool;
 
@@ -37,9 +32,17 @@ func DoSpawnParams():
 	
 	UpdateColor();
 	
-	if(!isDummy):
-		inputDevice = playerToken.inputDevice;
-		
+	UpdateMode(playerToken.mode);
+	playerToken.ModeChanged.connect(UpdateMode);
+	UpdateCustomization(playerToken.customization.GetParams());
+	playerToken.CustomizationChanged.connect(UpdateCustomization);
+	
+	playerToken.OwnerChanged.connect(ChangeOwner);
+	
+	pass;
+
+func ChangeOwner(oldOwner : int, newOwner : int):
+	GameNetManager.GameNet.netObjectManager.ChangeNetObjectOwner.rpc(id, newOwner, false);
 	pass;
 
 func _process(delta: float) -> void:
@@ -49,30 +52,46 @@ func _process(delta: float) -> void:
 	if(CursorManager.Manager != null):
 		if(isDummy):
 			currentNormalizedPosition = lerp(currentNormalizedPosition, normalizedPosition, .5);
-		elif(inputDevice != null):
-			currentNormalizedPosition = CursorManager.Manager.MoveNormalizedPosition(currentNormalizedPosition, inputDevice.moveInput, delta);
+		elif(playerToken.mode == PlayerToken.Mode.Player && playerToken.inputDevice != null):
+			currentNormalizedPosition = CursorManager.Manager.MoveNormalizedPosition(currentNormalizedPosition, playerToken.inputDevice.moveInput, delta);
 			normalizedPosition = currentNormalizedPosition;
 			#if(inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.ToggleInvert, 1)):
 				#playerToken.customization.invertChargeAim = !playerToken.customization.invertChargeAim;
 				#pass;
-			if(!requestedColorCycle && inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.CycleColorNext, 1)):
+			if(!requestedColorCycle && playerToken.inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.CycleColorNext, 1)):
 				requestedColorCycle = true;
 				CustomizationManager.Manager.CycleColor(playerToken.customization.colorIndex, 1, playerNumber);
 				pass;
-			if(!requestedColorCycle && inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.CycleColorPrev, 1)):
+			if(!requestedColorCycle && playerToken.inputDevice.inputBuffer.IsActionJustPressedThisFrame(Enums.InputAction.CycleColorPrev, 1)):
 				requestedColorCycle = true;
 				CustomizationManager.Manager.CycleColor(playerToken.customization.colorIndex, -1, playerNumber);
 				pass;
 			
 		CursorManager.Manager.SetTransformFromNormalizedPosition(currentNormalizedPosition, transform);
-		if(playerToken.customization.colorIndex != currentColorIndex):
-			UpdateColor();
+
+func UpdateMode(newMode : PlayerToken.Mode):
+	match(newMode):
+		PlayerToken.Mode.Disabled:
+			transform.visible = false;
+			ResetPosition();
+		PlayerToken.Mode.Player:
+			ResetPosition();
+			transform.visible = true;
+		PlayerToken.Mode.Bot:
+			transform.visible = false;
+			
+func UpdateCustomization(customizationParams : Dictionary):
+	UpdateColor();
 
 func UpdateColor():
 	if(CursorManager.Manager):
-		currentColorIndex = playerToken.customization.colorIndex;
 		sprite.modulate = CursorManager.Manager.cursorCustomizationDirectory.cursorColors[playerToken.customization.colorIndex];
-		hubElement.UpdateColor();
+	requestedColorCycle = false;
+
+func ResetPosition():
+	if(spawnParams.has("normalizedPosition")):
+		normalizedPosition = spawnParams["normalizedPosition"];
+		currentNormalizedPosition = spawnParams["normalizedPosition"];
 
 func _exit_tree() -> void:
 	if(CursorManager.Manager != null):

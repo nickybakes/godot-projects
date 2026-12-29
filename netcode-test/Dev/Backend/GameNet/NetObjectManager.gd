@@ -8,7 +8,7 @@ var netObjects : Dictionary[int, NetObject];
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	netObjects = {};
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		Network.currentLobby.PeerDisconnectedFromMe.connect(PeerDisconnectedFromMe);
 		pass;
 	else:
@@ -36,7 +36,7 @@ func RequestHostNetObjectSync(requesterId : int):
 	pass;
 	
 func SpawnNetObject(path : String, spawnParams : Dictionary, ownedByMe : bool):
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		RequestHostSpawnNetObject(path, spawnParams, 1);
 	else:
 		if(ownedByMe):
@@ -45,7 +45,7 @@ func SpawnNetObject(path : String, spawnParams : Dictionary, ownedByMe : bool):
 			rpc_id(1, 'RequestHostSpawnNetObject', path, spawnParams, 1);
 
 func SpawnNetObjectWithOwnerId(path : String, spawnParams : Dictionary, ownerId : int):
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		RequestHostSpawnNetObject(path, spawnParams, ownerId);
 	else:
 		rpc_id(1, 'RequestHostSpawnNetObject', path, spawnParams, ownerId);
@@ -69,7 +69,7 @@ func ChangeNetObjectOwner(objectId : int, newOwnerId : int, isDisconnect : bool)
 	if(netObjects[objectId] != null):
 		var netObject : NetObject = netObjects[objectId];
 		netObject.SetOwner(newOwnerId);
-		if(Network.currentLobby.isHost && isDisconnect):
+		if(Network.IsHost() && isDisconnect):
 			netObject.OwnerDisconnected();
 	
 @rpc("any_peer","call_local")
@@ -79,7 +79,7 @@ func ConfirmSpawnNetObject(objectId : int, senderId : int):
 		netObjects[objectId].syncedIds.push_back(senderId);
 		
 func DestroyNetObject(objectId : int):
-	if(Network.currentLobby.isHost):
+	if(Network.IsHost()):
 		RequestHostDestroyNetObject(objectId);
 	else:
 		rpc_id(1, 'RequestHostDestroyNetObject', objectId);
