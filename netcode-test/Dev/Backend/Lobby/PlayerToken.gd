@@ -24,20 +24,20 @@ var inputDevice : InputDevice;
 
 @rpc("authority", "call_local")
 func SetHuman(clientId : int, newDeviceId : int, customizationParams : Dictionary):
+	ChangeMode(PlayerToken.Mode.Player);
 	SetOwner(clientId);
 	if(Network.myId == clientId):
 		SetInputDevice(newDeviceId);
 	ChangeCustomization(customizationParams);
-	ChangeMode(PlayerToken.Mode.Player);
 	LobbyManager.Lobby.PlayerJoinAccepted.emit(self);
 	CustomizationManager.Manager.playerNumberToColorIndex.set(playerNumber, customization.colorIndex);
 	pass;
 
 @rpc("any_peer", "call_local")
 func SetDisabled():
+	ChangeMode(PlayerToken.Mode.Disabled);
 	SetOwner(1);
 	SetInputDevice(-1);
-	ChangeMode(PlayerToken.Mode.Disabled);
 	pass;
 
 @rpc("any_peer", "call_local")
@@ -77,13 +77,6 @@ func DoSpawnParams() -> void:
 	if(spawnParams.has("isBot")):
 		isBot = spawnParams["isBot"];
 	originalOwnerId = ownerId;
-	#if(originalOwnerId == Network.myId && deviceId != -1):
-		#if(isBot):
-			#inputDevice = InputDeviceBot.new();
-			#add_child(inputDevice);
-			#pass;
-		#else:
-			#inputDevice = InputManager.GetInputDevice(deviceId);
 		
 	Network.LogStr("Player joined: ", playerNumber);
 	

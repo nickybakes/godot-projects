@@ -48,7 +48,6 @@ func RequestPlayerJoin(clientId : int, inputDevice : int):
 
 func PlayerJoinAccepted(playerToken : PlayerToken):
 	if(playerToken.ownerId == Network.myId):
-		print(playerToken.deviceId);
 		inputDeviceRequestedToJoin.erase(playerToken.deviceId);
 	pass;
 	

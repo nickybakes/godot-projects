@@ -97,11 +97,15 @@ func UpdateMode(newMode : PlayerToken.Mode):
 	parentHub.ReorderElements();
 
 func UpdateAccount(oldOwner : int, newOwner : int):
-	if(playerToken.ownerId != 0):
-		var connection : Connection = Network.currentLobby.connections[playerToken.ownerId];
-		var accountId : int = connection.accountId;
-		accountDisplay.Setup(accountId);
-
+	if(playerToken.ownerId != 0 && Network.currentLobby && playerToken != null):
+		if(Network.currentLobby.isLocal || playerToken.mode == PlayerToken.Mode.Disabled):
+			accountDisplay.SetAvatarTexture(AccountManager.PLACEHOLDER_AVATAR);
+			accountDisplay.SetDisplayName(AccountManager.GetLocalAccountName(playerToken.playerNumber));
+		elif(playerToken.mode == PlayerToken.Mode.Player):
+			var connection : Connection = Network.currentLobby.connections[playerToken.ownerId];
+			var accountId : int = connection.accountId;
+			accountDisplay.Setup(accountId);
+			
 func PlayerNumberChanged(oldNumber : int, newNumber : int):
 	id = newNumber;
 	botNumberLabel.text = str("P", id);

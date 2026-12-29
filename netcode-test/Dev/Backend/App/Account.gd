@@ -16,8 +16,9 @@ func RegisterAccountDisplay(display : AccountDisplay):
 	
 func RefreshAccountDisplays():
 	for accountDisplay in accountDisplays:
-		accountDisplay.SetDisplayName(displayName);
-		accountDisplay.SetAvatarTexture(avatar);
+		if(accountDisplay):
+			accountDisplay.SetDisplayName(displayName);
+			accountDisplay.SetAvatarTexture(avatar);
 		pass;
 
 func SetDisplayName(newDisplayName : String):
