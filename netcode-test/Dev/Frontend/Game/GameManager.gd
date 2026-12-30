@@ -19,6 +19,11 @@ var gameTime : float;
 @export var gameFinishedMessage : Control;
 @export var resultsView : ResultsView;
 
+@export var cameraShakeScalarPerAlivePlayer : Array[float];
+@export var healthRegenScalarPerAlivePlayer : Array[float];
+@export var healthRegenCooldownScalarPerAlivePlayer : Array[float];
+@export var healthCollectibleSpawnTimeScalarPerAlivePlayer : Array[float];
+
 var gameFinished : bool;
 var finishedSubState : SubState;
 
@@ -142,6 +147,9 @@ func BallAdded(playerNumber : int, ball : NetBall):
 	var newLog = GamePlayerLog.new(playerNumber);
 	gamePlayerLogs.set(playerNumber, newLog);
 	
+	CameraManager.CM.shaker.shakeScalar = GetCameraShakeScalar();
+	collectibleManager.collectibleSpawnTimeScale = GetHealthCollectibleSpawnTimeScalar();
+	
 func BallRemoved(playerNumber : int):
 	numPlayersAlive -= 1;
 	balls.erase(playerNumber);
@@ -208,8 +216,23 @@ func LogKnockOut(activator : int, victim : int):
 @rpc("any_peer", "call_local")
 func LogElimination(activator : int, victim : int):
 	numPlayersAlive -= 1;
+	CameraManager.CM.shaker.shakeScalar = GetCameraShakeScalar();
+	collectibleManager.collectibleSpawnTimeScale = GetHealthCollectibleSpawnTimeScalar();
 	if(activator != -1):
 		gamePlayerLogs[activator].eliminationsDoneByMe[victim] += 1;
 		gamePlayerLogs[victim].eliminatedBy = activator;
 	gameModeController.OnElimination(activator, victim);
 	pass;
+
+
+func GetCameraShakeScalar() -> float:
+	return cameraShakeScalarPerAlivePlayer[clamp(numPlayersAlive, 0, cameraShakeScalarPerAlivePlayer.size() - 1)];
+	
+func GetHealthRegenScalar() -> float:
+	return healthRegenScalarPerAlivePlayer[clamp(numPlayersAlive, 0, healthRegenScalarPerAlivePlayer.size() - 1)];
+
+func GetHealthRegenCooldownScalar() -> float:
+	return healthRegenCooldownScalarPerAlivePlayer[clamp(numPlayersAlive, 0, healthRegenCooldownScalarPerAlivePlayer.size() - 1)];
+	
+func GetHealthCollectibleSpawnTimeScalar() -> float:
+	return healthCollectibleSpawnTimeScalarPerAlivePlayer[clamp(numPlayersAlive, 0, healthCollectibleSpawnTimeScalarPerAlivePlayer.size() - 1)];

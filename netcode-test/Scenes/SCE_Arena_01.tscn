@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dfe26cy4cjnly"]
 
 [ext_resource type="Script" uid="uid://cot4hd21yd7ka" path="res://Dev/Backend/App/Scene.gd" id="1_0hxaj"]
-[ext_resource type="Material" uid="uid://dsqom3ceceiyc" path="res://Art/Materials/M_DevEnv_01.tres" id="1_avklc"]
 [ext_resource type="PackedScene" uid="uid://b1ecrfy4c5l5v" path="res://Dev/Frontend/Objects/Spawn Point.tscn" id="2_b4p5q"]
 [ext_resource type="Script" uid="uid://n8hbkua4cygf" path="res://Dev/Frontend/Game/GamerView.gd" id="3_fg3k8"]
 [ext_resource type="Script" uid="uid://m3l5b2c2wr0k" path="res://Dev/Frontend/Camera/CameraFocuser.gd" id="4_2j8qv"]
@@ -652,7 +651,7 @@ visible = false
 navigation_mesh = SubResource("NavigationMesh_b4p5q")
 
 [node name="Arena Mesh OOB" type="MeshInstance3D" parent="." unique_id=996962271]
-material_override = ExtResource("1_avklc")
+material_override = ExtResource("24_aj4t6")
 mesh = ExtResource("22_vbxp2")
 
 [node name="Arena Boundary Mesh" type="MeshInstance3D" parent="." unique_id=1058765207]

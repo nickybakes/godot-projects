@@ -59,3 +59,18 @@ func GetNextAvailableColor(currentColor : int, direction : int) -> int:
 					
 	return newColorIndex;
 	
+func GetAvailableColors() -> Array[int]:
+	var result : Array[int] = [];
+	for colorIndex in cursorCustomization.cursorColors.size():
+		var conflict = false;
+		
+		for conflictNumber in playerNumberToColorIndex.keys():
+			var token = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(conflictNumber);
+			if(token.mode == PlayerToken.Mode.Player && colorIndex == playerNumberToColorIndex[conflictNumber]):
+				conflict = true;
+				break;
+		
+		if(!conflict):
+			result.push_back(colorIndex);
+		
+	return result;

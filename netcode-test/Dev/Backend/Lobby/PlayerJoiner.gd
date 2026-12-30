@@ -16,12 +16,19 @@ func _exit_tree() -> void:
 	
 @rpc("any_peer", "call_remote")	
 func RequestAddBot():
-	if(LobbyManager.Lobby.CanPlayerJoin() && LobbyManager.Lobby.playerTokens.size() < LobbyManager.Lobby.MAX_PLAYERS):
-		var spawnParams = {"playerNumber": LobbyManager.Lobby.GetNextAvailablePlayerNumber(-1, true), "isBot": true, "deviceId": -1};
-		var customizationParams = {"invertChargeAim" : false, "colorIndex": -1};
-		spawnParams.set("customization", customizationParams);
-		GameNetManager.GameNet.netObjectManager.SpawnNetObject(playerTokenPath, spawnParams, true);
+	if(LobbyManager.Lobby.CanBotJoin()):
+		var newPlayerNumber = LobbyManager.Lobby.GetNextAvailablePlayerNumber(true);
+		var playerToken = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(newPlayerNumber);
+		playerToken.SetBot.rpc();
 		pass;
+	pass;
+	
+@rpc("any_peer", "call_remote")	
+func RequestRemoveBot():
+	var botPlayerNumber = LobbyManager.Lobby.GetLastBotPlayerNumber();
+	if(botPlayerNumber != -1):
+		var playerToken = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(botPlayerNumber);
+		playerToken.SetDisabled.rpc();
 	pass;
 	
 @rpc("any_peer", "call_remote")
@@ -30,17 +37,13 @@ func RequestPlayerJoin(clientId : int, inputDevice : int):
 		var newPlayerNumber = LobbyManager.Lobby.GetNextAvailablePlayerNumber();
 		var playerToken = LobbyManager.Lobby.GetPlayerTokenByPlayerNumber(newPlayerNumber);
 		
+		if(playerToken.mode == PlayerToken.Mode.Bot):
+			RequestAddBot();
+			pass
+		
 		var customizationParams = {"invertChargeAim" : false, "colorIndex": CustomizationManager.Manager.GetNextAvailableColor(playerToken.playerNumber - 1, 1)};
 		
 		playerToken.SetHuman.rpc(clientId, inputDevice, customizationParams);
-		
-		# Move all bot numbers down 
-		#for botToken : PlayerToken in LobbyManager.Lobby.botTokens:
-			#GameNetManager.GameNet.netObjectManager.DestroyNetObject(botToken.id);
-			#if(botToken.playerNumber == LobbyManager.Lobby.MAX_PLAYERS):
-				#GameNetManager.GameNet.netObjectManager.DestroyNetObject(botToken.id);
-			#else:
-				#botToken.ChangePlayerNumber.rpc(LobbyManager.Lobby.GetNextAvailablePlayerNumber(newPlayerNumber, true));
 	else:
 		rpc_id(clientId, 'PlayerJoinRejected', inputDevice);
 		pass;

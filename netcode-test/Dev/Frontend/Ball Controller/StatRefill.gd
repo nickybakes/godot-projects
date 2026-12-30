@@ -26,10 +26,10 @@ func Reset() -> void:
 	value = lerp(minValue, maxValue, startingPercent);
 	CalcPercent();
 
-func Process(delta : float):
-	cooldown = move_toward(cooldown, 0, delta);
+func Process(delta : float, fillSpeedScalar : float = 1.0, cooldownSpeedScalar : float = 1.0):
+	cooldown = move_toward(cooldown, 0, delta * cooldownSpeedScalar);
 	if(cooldown == 0 && value <= maxValue):
-		value = move_toward(value, maxValue, fillSpeed * delta);
+		value = move_toward(value, maxValue, fillSpeed * delta * fillSpeedScalar);
 	elif(value > maxValue):
 		value = move_toward(value, maxValue, overMaxDecaySpeed * delta);
 		

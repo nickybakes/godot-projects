@@ -38,7 +38,7 @@ void fragment() {
 	
 	vec3 sampledColor = adjustedColor * sampledValue;
 	
-	float outsideRing = saturate(map(distance(WORLD_POS.xz, ringPosition) - (ringRadius * ringRadiusMultiply), 0.0, ringThreshold, 0.0, 1.0));
+	float outsideRing = saturate(map(dist_sqrd(WORLD_POS.xz, ringPosition) - (ringRadius * ringRadius * ringRadiusMultiply), 0.0, ringThreshold, 0.0, 1.0));
 	
 	ALBEDO = mix(sampledColor, sampledColor * outsideRingBrightness, outsideRing);
 	ROUGHNESS = roughness * clamp(sampledValue + roughnessAdjust, 0, 1);

@@ -42,38 +42,6 @@ func Setup(id : int, hub : Hub, params := {}):
 	
 	UpdateCustomization(playerToken.customization.GetParams());
 	playerToken.CustomizationChanged.connect(UpdateCustomization);
-	
-	#if(playerToken.isBot):
-		#playerContainer.visible = false;
-		#botContainer.visible = true;
-		#
-		#trackerLine.visible = false;
-		#
-		#botNumberLabel.text = str("P", id);
-		#
-		#pass;
-	#else:
-		#playerContainer.visible = true;
-		#botContainer.visible = false;
-		#
-		#playerNumberLabel.text = str("P", id);
-		#
-		#cursor = CursorManager.Manager.cursors[id];
-		#cursor.hubElement = self;
-		#
-		#var connection : Connection = Network.currentLobby.connections[playerToken.ownerId];
-		#var accountId : int = connection.accountId;
-		#accountDisplay.Setup(accountId);
-		#
-		#trackerLine.visible = true;
-		#trackerLine.Setup(id);
-		#trackerLine.startPointTarget = lineTrackerStartPoint;
-		#trackerLine.endPointTarget = cursor.transform;
-		#trackerLine.heartbeat = 1.0;
-		#trackerLine.alphaMultiply = 8.0;
-		#
-	#UpdateColor();
-	
 	pass;
 
 func UpdateMode(newMode : PlayerToken.Mode):

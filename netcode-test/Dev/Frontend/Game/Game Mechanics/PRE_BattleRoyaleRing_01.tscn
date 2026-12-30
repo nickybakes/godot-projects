@@ -20,10 +20,10 @@ properties/2/path = NodePath(".:enabled")
 properties/2/spawn = true
 properties/2/replication_mode = 1
 
-[sub_resource type="Curve" id="Curve_7m3o5"]
+[sub_resource type="Curve" id="Curve_g3jvh"]
 _limits = [0.0, 1.0, 0.0, 30.0]
-_data = [Vector2(6.9230766, 1), 0.0, 0.0, 0, 0, Vector2(30, 0), 0.0, 0.0, 0, 0]
-point_count = 2
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1.9908468, 1), 0.0, 0.0, 0, 0, Vector2(6.9230766, 1), 0.0, 0.0, 0, 0, Vector2(30, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="Curve" id="Curve_htx88"]
 _limits = [0.0, 1.0, 0.0, 10.0]
@@ -50,7 +50,7 @@ script = ExtResource("1_07t8c")
 mainRingTime = 50.0
 ringVisual = NodePath("PRE_RingOfFireVisual_01")
 cameraTarget = NodePath("PRE_RingOfFireVisual_01/CameraTarget")
-radiusToCameraTargetStrength = SubResource("Curve_7m3o5")
+radiusToCameraTargetStrength = SubResource("Curve_g3jvh")
 metadata/_custom_type_script = "uid://dpi2di0jqws8v"
 
 [node name="PRE_RingOfFireVisual_01" type="Node3D" parent="." unique_id=773375558 node_paths=PackedStringArray("decalContainer", "emberPrefab", "emberContainer")]

@@ -17,6 +17,8 @@ var currentCos : float;
 var sinOffset : float;
 var cosOffset : float;
 
+var shakeScalar : float = 1;
+
 var newPosition : Vector3 = Vector3.ZERO;
 
 var time : float;
@@ -31,8 +33,8 @@ func Shake(amount : float):
 
 func _process(delta: float) -> void:
 	time += delta;
-	currentSin = sin(time * profile.speed + sinOffset);
-	currentCos = cos(time * profile.speed + sinOffset);
+	currentSin = sin(time * profile.speed + sinOffset) * shakeScalar;
+	currentCos = cos(time * profile.speed + sinOffset) * shakeScalar;
 	
 	match(axis):
 		ShakeAxis.XY:

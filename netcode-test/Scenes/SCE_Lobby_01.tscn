@@ -90,7 +90,7 @@ curve = SubResource("Curve_xbyjf")
 script = ExtResource("1_gp2lw")
 metadata/_custom_type_script = "uid://cot4hd21yd7ka"
 
-[node name="Lobby View" type="Control" parent="." unique_id=298920046 node_paths=PackedStringArray("playerJoiner")]
+[node name="Lobby View" type="Control" parent="." unique_id=298920046 node_paths=PackedStringArray("zeroPlayersInstructions", "hub", "playerJoiner")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -99,6 +99,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_d28wa")
+zeroPlayersInstructions = NodePath("../Menu Items 2/Join Instructions")
+hub = NodePath("Cursor Hub")
 playerJoiner = NodePath("../Player Joiner")
 
 [node name="Name Label" type="Label" parent="Lobby View" unique_id=616428234]
@@ -1946,18 +1948,26 @@ outline_size = 26
 horizontal_alignment = 0
 
 [node name="Join Instructions" type="Node3D" parent="Menu Items 2" unique_id=637737469]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4872144, -2.105)
-visible = false
+transform = Transform3D(0.485, 0, 0, 0, 0.485, 0, 0, 0, 0.485, 0, -0.4872144, -2.105)
 
-[node name="Label" type="Label3D" parent="Menu Items 2/Join Instructions" unique_id=1279585425]
-pixel_size = 0.002
+[node name="Label 1" type="Label3D" parent="Menu Items 2/Join Instructions" unique_id=138821769]
+transform = Transform3D(0.90400004, 0, 0, 0, 0.90400004, 0, 0, 0, 0.90400004, 0.102, -1.271, 0)
 render_priority = -2
 outline_render_priority = -3
-outline_modulate = Color(0.12, 0.12, 0.12, 1)
-text = "Press A or SPACE to join!"
+text = "Up to 8 players can play!"
 font = ExtResource("11_i0gx5")
-font_size = 95
-outline_size = 39
+font_size = 85
+outline_size = 48
+
+[node name="Shadow 1" type="Label3D" parent="Menu Items 2/Join Instructions/Label 1" unique_id=1651644640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06991053, 0)
+render_priority = -3
+outline_render_priority = -4
+modulate = Color(0, 0, 0, 1)
+text = "Up to 8 players can play!"
+font = ExtResource("11_i0gx5")
+font_size = 85
+outline_size = 48
 
 [connection signal="pressed" from="Lobby View/Inside Lobby Host/Stop Host Button" to="Lobby View" method="stopHostButton"]
 [connection signal="pressed" from="Lobby View/Inside Lobby Member/Leave Button" to="Lobby View" method="leaveLobbyButton"]

@@ -22,8 +22,8 @@ properties/2/replication_mode = 1
 
 [sub_resource type="Curve" id="Curve_7m3o5"]
 _limits = [0.0, 1.0, 0.0, 30.0]
-_data = [Vector2(6.9230766, 1), 0.0, 0.0, 0, 0, Vector2(30, 0), 0.0, 0.0, 0, 0]
-point_count = 2
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1.9908468, 1), 0.0, 0.0, 0, 0, Vector2(6.9230766, 1), 0.0, 0.0, 0, 0, Vector2(30, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="Curve" id="Curve_htx88"]
 _limits = [0.0, 1.0, 0.0, 10.0]

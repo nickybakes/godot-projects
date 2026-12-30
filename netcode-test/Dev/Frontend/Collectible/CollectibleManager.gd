@@ -11,6 +11,7 @@ class_name CollectibleManager
 
 var collectibles : Array[Collectible] = [];
 var collectibleSpawnTimer : float = 0.0;
+var collectibleSpawnTimeScale : float = 1.0;
 var initialAmountSpawned : bool = false;
 var enabledCollectibles : Array[Collectible] = [];
 
@@ -42,7 +43,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if(Network.IsHost()):
 		collectibleSpawnTimer += delta;
-		if(collectibleSpawnTimer >= collectibleSpawnTime):
+		if(collectibleSpawnTimer >= collectibleSpawnTime * collectibleSpawnTimeScale):
 			collectibleSpawnTimer = 0.0;
 			if(enabledCollectibles.size() < collectibleLimit):
 				var collectible = GetInactiveCollectible(collectibles);

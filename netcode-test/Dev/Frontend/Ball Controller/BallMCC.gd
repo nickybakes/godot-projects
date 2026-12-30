@@ -211,7 +211,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	CalculateBasicStats(delta);
 	autoAimCooldown += delta;
-	if(updatePhysics):
+	if(updatePhysics && GameManager.Manager):
 		currentState.ProcessPhysics(delta);
 	pass;
 	

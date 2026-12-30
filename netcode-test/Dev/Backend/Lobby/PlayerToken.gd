@@ -12,8 +12,6 @@ var mode : Mode;
 var deviceId : int;
 var originalOwnerId : int;
 
-var isBot : bool;
-
 signal CustomizationChanged(customizationParams : Dictionary);
 signal PlayerNumberChanged(oldNumber : int, newNumber : int);
 signal ModeChanged(newMode : PlayerToken.Mode);
@@ -29,8 +27,17 @@ func SetHuman(clientId : int, newDeviceId : int, customizationParams : Dictionar
 	if(Network.myId == clientId):
 		SetInputDevice(newDeviceId);
 	ChangeCustomization(customizationParams);
-	LobbyManager.Lobby.PlayerJoinAccepted.emit(self);
 	CustomizationManager.Manager.playerNumberToColorIndex.set(playerNumber, customization.colorIndex);
+	LobbyManager.Lobby.PlayerJoinAccepted.emit(self);
+	LobbyManager.Lobby.PlayerListUpdated.emit();
+	pass;
+
+@rpc("authority", "call_local")	
+func SetBot():
+	ChangeMode(PlayerToken.Mode.Bot);
+	SetOwner(1);
+	SetInputDevice(-1);
+	LobbyManager.Lobby.PlayerListUpdated.emit();
 	pass;
 
 @rpc("any_peer", "call_local")
@@ -38,6 +45,7 @@ func SetDisabled():
 	ChangeMode(PlayerToken.Mode.Disabled);
 	SetOwner(1);
 	SetInputDevice(-1);
+	LobbyManager.Lobby.PlayerListUpdated.emit();
 	pass;
 
 @rpc("any_peer", "call_local")
@@ -74,17 +82,15 @@ func DoSpawnParams() -> void:
 		mode = spawnParams["mode"];
 	if(spawnParams.has("customization")):
 		customization.LoadFromParams(spawnParams["customization"]);
-	if(spawnParams.has("isBot")):
-		isBot = spawnParams["isBot"];
 	originalOwnerId = ownerId;
-		
+	
+	LobbyManager.Lobby.PlayerListUpdated.emit();	
 	Network.LogStr("Player joined: ", playerNumber);
 	
 func GetSpawnParams():
 	spawnParams.set("customization", customization.GetParams());
 	spawnParams.set("playerNumber", playerNumber);
 	spawnParams.set("mode", mode);
-	spawnParams.set("isBot", isBot);
 	return spawnParams;
 
 func OwnerDisconnected():

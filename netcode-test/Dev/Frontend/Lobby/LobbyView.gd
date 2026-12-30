@@ -5,6 +5,10 @@ class_name LobbyView
 @onready var insideLobbyMember: Control = $"Inside Lobby Member"
 @onready var insideLobby: Control = $"Inside Lobby"
 
+
+@export var zeroPlayersInstructions : Node3D;
+@export var hub : Hub;
+
 @export var playerJoiner : PlayerJoiner;
 
 var gameStarted := false;
@@ -15,11 +19,25 @@ func _ready():
 		OnHostSuccess();
 	else:
 		OnJoinSuccess();
+	LobbyManager.Lobby.PlayerListUpdated.connect(UpdatePlayerList);
+	UpdatePlayerList();
+	
 		
 func _process(delta: float) -> void:
 	CheckForStartGameInput();
 	pass;
-	
+
+func _exit_tree() -> void:
+	if(LobbyManager.Lobby):
+		LobbyManager.Lobby.PlayerListUpdated.disconnect(UpdatePlayerList);
+
+func UpdatePlayerList():
+	if(LobbyManager.Lobby.GetNumberOfHumanAndBotPlayers() == 0):
+		zeroPlayersInstructions.visible = true;
+		hub.visible = false;
+	else:
+		zeroPlayersInstructions.visible = false;
+		hub.visible = true;
 	
 func CheckForStartGameInput():
 	if(LobbyManager.Lobby):
@@ -39,6 +57,15 @@ func RequestStartGame():
 		gameStarted = true;
 		LobbyManager.Lobby.StartGame.rpc();
 		CursorManager.Manager.DestroyAllCursors();
+		
+		# Give random colors to bots
+		var availableColors = CustomizationManager.Manager.GetAvailableColors();
+		for playerToken in LobbyManager.Lobby.playerTokens:
+			if(playerToken.mode == PlayerToken.Mode.Bot):
+				var colorIndex = availableColors.pick_random();
+				availableColors.erase(colorIndex);
+				playerToken.customization.colorIndex = colorIndex;
+				playerToken.ChangeCustomization.rpc(playerToken.customization.GetParams());
 		
 		var chosenMap = LobbyManager.Lobby.matchOptions[Enums.MatchOption.Map];
 			
@@ -70,6 +97,10 @@ func AddBotButton():
 	pass;
 	
 func RemoveBotButton():
+	if(Network.IsHost()):
+		playerJoiner.RequestRemoveBot();
+	else:
+		playerJoiner.rpc_id(1, 'RequestRemoveBot');
 	pass;
 
 func stopHostButton():

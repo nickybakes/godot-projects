@@ -7,12 +7,16 @@ const MAX_PLAYERS = 8;
 
 var playerTokenPath = "uid://4buqgu3qs5hk";
 
+@export var desiredNumPlayers : int = 4;
+
+var isInitialBotAdd : bool = true;
+
 var playerTokens : Array[PlayerToken] = [];
-var botTokens : Array[PlayerToken] = [];
 
 signal PlayerTokenCreatedSignal(playerToken : PlayerToken);
 
 signal PlayerJoinAccepted(playerToken : PlayerToken);
+signal PlayerListUpdated();
 
 var canPlayersJoin = true;
 var canPlayersLeave = true;
@@ -44,6 +48,11 @@ func CanPlayerJoin() -> bool:
 	if(!canPlayersJoin):
 		return false;
 	return true;
+	
+func CanBotJoin() -> bool:
+	if(GetNumberOfHumanAndBotPlayers() >= MAX_PLAYERS):
+		return false;
+	return CanPlayerJoin();
 
 func GetNumberOfHumanAndBotPlayers() -> int:
 	var number = 0;
@@ -64,21 +73,25 @@ func CanPlayerLeave() -> bool:
 		return false;
 	return true;
 	
-func GetNextAvailablePlayerNumber(skipNumber : int = -1, includeBots : bool = false) -> int:
+func GetNextAvailablePlayerNumber(botsArePlayers := false) -> int:
 	var number = 1;
 	var isUnique = false;
 	while(!isUnique):
 		isUnique = true;
 		for playerToken : PlayerToken in playerTokens:
-			if(playerToken.mode == PlayerToken.Mode.Disabled):
-				continue;
-			#if(!includeBots && playerToken.isBot):
-				#continue;
-			if(number == playerToken.playerNumber || number == skipNumber):
-				isUnique = false;
-				number += 1;
-				break;
-		
+			if(playerToken.mode == PlayerToken.Mode.Player || (botsArePlayers && playerToken.mode == PlayerToken.Mode.Bot)):
+				if(number == playerToken.playerNumber):
+					isUnique = false;
+					number += 1;
+					break;
+	
+	return number;
+
+func GetLastBotPlayerNumber() -> int:
+	var number = -1;
+	for playerToken : PlayerToken in playerTokens:
+		if(playerToken.mode == PlayerToken.Mode.Bot && playerToken.playerNumber > number):
+			number = playerToken.playerNumber;
 	
 	return number;
 

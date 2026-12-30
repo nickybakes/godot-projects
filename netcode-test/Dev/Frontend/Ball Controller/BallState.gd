@@ -15,7 +15,7 @@ func StartStatePhysics(params : Dictionary = {}):
 
 func ProcessPhysics(delta : float):
 	mcc.staminaStat.Process(delta);
-	mcc.healthStat.Process(delta);
+	mcc.healthStat.Process(delta, GameManager.Manager.GetHealthRegenScalar(), GameManager.Manager.GetHealthRegenCooldownScalar());
 	mcc.electricStat.Process(delta);
 	mcc.invulnStat.Process(delta);
 	super(delta);
