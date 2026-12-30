@@ -46,8 +46,96 @@ outline_size = 15
 outline_color = Color(0, 0, 0, 1)
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(10, 10)
-stacked_outline_count = 1
-stacked_outline_0/color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_5vxlf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Health Label Container:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_swkup"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Health Label Container:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qa3fw"]
+resource_name = "pulse"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6509804), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Health Label Container:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.23, 1.23), Vector2(1.054, 1.054), Vector2(1.23, 1.23)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mddbx"]
+_data = {
+&"RESET": SubResource("Animation_5vxlf"),
+&"idle": SubResource("Animation_swkup"),
+&"pulse": SubResource("Animation_qa3fw")
+}
 
 [sub_resource type="FontVariation" id="FontVariation_6gu6k"]
 base_font = ExtResource("5_wri1x")
@@ -55,8 +143,8 @@ variation_embolden = 0.93
 
 [sub_resource type="LabelSettings" id="LabelSettings_5ud67"]
 font = SubResource("FontVariation_6gu6k")
-font_size = 21
-outline_size = 11
+font_size = 25
+outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_mnpx0"]
@@ -162,7 +250,7 @@ _data = {
 &"scoreChangePositive": ExtResource("14_5vxlf")
 }
 
-[node name="Ball Hub Element" type="Control" unique_id=190371458 node_paths=PackedStringArray("colorBar", "playerNumberLabel", "alive", "respawning", "respawningClockLabel", "eliminated", "livesDisplay", "lineTrackerStartPoint", "trackerLine", "healthLabel", "healthIcon", "staminaBar", "invertChargeAim", "scoreChangeVisual", "scoreChangeLabel", "scoreChangeAnimator")]
+[node name="Ball Hub Element" type="Control" unique_id=190371458 node_paths=PackedStringArray("colorBar", "playerNumberLabel", "alive", "respawning", "respawningClockLabel", "eliminated", "livesDisplay", "lineTrackerStartPoint", "trackerLine", "healthAnimationPlayer", "healthLabel", "healthIcon", "staminaBar", "invertChargeAim", "scoreChangeVisual", "scoreChangeLabel", "scoreChangeAnimator")]
 custom_minimum_size = Vector2(235, 127)
 layout_mode = 3
 anchor_left = 0.411
@@ -186,7 +274,10 @@ eliminated = NodePath("Eliminated")
 livesDisplay = NodePath("Lives Display")
 lineTrackerStartPoint = NodePath("Line Tracker Start Point")
 trackerLine = NodePath("PRE_TrackerLine_01")
-healthLabel = NodePath("Alive/Health Label")
+healthAnimationPlayer = NodePath("Alive/CanvasGroup/Health Animator")
+healthIdleAnimationName = "idle"
+healthPulseAnimationName = "pulse"
+healthLabel = NodePath("Alive/CanvasGroup/Health Label Container/Health Label")
 healthIcon = NodePath("Alive/Heart")
 healthLabelScaleMax = 1.499
 healthLabelBlinkOff = 0.08
@@ -308,25 +399,46 @@ mouse_filter = 2
 texture = ExtResource("6_wri1x")
 expand_mode = 1
 
-[node name="Health Label" type="Label" parent="Alive" unique_id=1567131960]
+[node name="CanvasGroup" type="CanvasGroup" parent="Alive" unique_id=548164015]
+
+[node name="Health Label Container" type="Control" parent="Alive/CanvasGroup" unique_id=723622610]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.17663574
+offset_top = -36.90091
+offset_right = 215.30164
+offset_bottom = 131.09909
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Health Label" type="Label" parent="Alive/CanvasGroup/Health Label Container" unique_id=1567131960]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -112.5
-offset_top = -107.5
-offset_right = 102.97827
-offset_bottom = 60.5
+offset_left = -100.49426
+offset_top = -91.06897
+offset_right = 114.98401
+offset_bottom = 76.93103
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -0.06432354
+pivot_offset = Vector2(0, 20)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "100"
 label_settings = SubResource("LabelSettings_6gu6k")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Health Animator" type="AnimationPlayer" parent="Alive/CanvasGroup" unique_id=1188909499]
+libraries/ = SubResource("AnimationLibrary_mddbx")
 
 [node name="Stamina" type="TextureRect" parent="Alive" unique_id=47910861]
 visible = false

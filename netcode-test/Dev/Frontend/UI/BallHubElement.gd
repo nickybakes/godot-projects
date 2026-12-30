@@ -17,6 +17,9 @@ class_name BallHubElement
 @export var trackerLine : TrackerLine;
 
 @export_group("Health")
+@export var healthAnimationPlayer : AnimationPlayer;
+@export var healthIdleAnimationName : String;
+@export var healthPulseAnimationName : String;
 @export var healthLabel : Label;
 @export var healthIcon : CanvasItem;
 @export var healthLabelScaleMin = 1.0;
@@ -46,6 +49,9 @@ var healthBlinkTimer : float = 0.0;
 var staminaBlinkTimer : float = 0.0;
 var ballController : BallMCC;
 
+var healthPulsing : bool = false;
+
+
 func Setup(id : int, hub : Hub, params := {}):
 	super(id, hub, params);
 	playerNumberLabel.text = str("P", id);
@@ -63,6 +69,8 @@ func Setup(id : int, hub : Hub, params := {}):
 	
 	if(GameManager.Manager.infiniteLives):
 		livesDisplay.visible = false;
+	
+	healthAnimationPlayer.play(healthIdleAnimationName);
 	
 	UpdateColor();
 	
@@ -86,10 +94,13 @@ func DisplayHealth(percent : float):
 	healthLabel.scale.y = newScale;
 	healthLabel.modulate = healthColor.sample(percent);
 	healthLabel.rotation_degrees = healthRotation.sample(percent);
-	if(percent <= healthLabelBlinkThreshold):
-		healthLabel.visible = healthBlinkTimer >= healthLabelBlinkTime * healthLabelBlinkOff;
-	else:
-		healthLabel.visible = true;
+	
+	if(!healthPulsing && percent <= healthLabelBlinkThreshold):
+		healthAnimationPlayer.play(healthPulseAnimationName);
+		healthPulsing = true;
+	elif(healthPulsing && percent > healthLabelBlinkThreshold):
+		healthAnimationPlayer.play(healthIdleAnimationName);
+		healthPulsing = false;
 
 func GetPercentageString(percent : float) -> String:
 	return "%.0f" % [percent * 100.0];
